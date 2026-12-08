@@ -111,6 +111,7 @@
     <button onclick="openTab('info')" class="tab-btn" style="background: none; border: none; color: #8b949e; padding: 15px; font-weight: bold; font-size: 14px; cursor: pointer;">Инфо</button>
 </div>
     <div class="container">
+        <div id="tab-main">
         
         <!-- Предупреждение -->
         <div class="alert">
@@ -181,7 +182,9 @@
                 <div class="day-temp">-9° / -12°</div>
                 <div class="day-desc">Облачно</div>
             </div>
-            
+            </div>
+             </div> 
+<div id="tab-map" style="display: none;">
      <!-- КАРТА ОСАДКОВ WINDY -->
 <div class="forecast" style="margin-top: 20px;">
     <h2 style="text-align: center; color: #c9d1d9; font-size: 16px; margin-bottom: 15px;">Карта осадков (Windy)</h2>
@@ -197,6 +200,7 @@
     <p style="text-align: center; color: #8b949e; font-size: 12px; margin-top: 10px;">Карта обновляется автоматически</p>
 </div>
 </div>
+       <div id="tab-info" style="display: none;">
         <!-- Кнопка О проекте и Модальное окно -->
 <div style="text-align: center; margin-bottom: 20px;">
     <button onclick="openAbout()" style="background-color: #30363d; color: #c9d1d9; border: 1px solid #58a6ff; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer;">
@@ -303,7 +307,8 @@
         document.getElementById('info-modal').style.display = 'none';
     }
 </script>
-<!-- Подвал -->
+    </div>
+        <!-- Подвал -->
 <footer class="footer">
     <p style="margin: 0 0 5px 0;">Данные с личной метеостанции в с. Шурышкары</p>
     
@@ -327,5 +332,29 @@
             closeAbout();
         }
     });
+</script>
+<script>
+    function openTab(tabName) {
+        // 1. Скрываем все вкладки
+        const tabs = ['main', 'map', 'info'];
+        tabs.forEach(tab => {
+            const element = document.getElementById('tab-' + tab);
+            if (element) element.style.display = 'none';
+        });
+        
+        // 2. Показываем нужную
+        const activeTab = document.getElementById('tab-' + tabName);
+        if (activeTab) activeTab.style.display = 'block';
+        
+        // 3. Меняем цвет кнопок
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => {
+            btn.style.color = '#8b949e';
+            btn.style.borderBottom = 'none';
+        });
+        
+        event.target.style.color = '#58a6ff';
+        event.target.style.borderBottom = '3px solid #58a6ff';
+    }
 </script></body>
 </html>
