@@ -173,82 +173,22 @@
                 <div class="day-temp">-15° / -21°</div>
                 <div class="day-desc">Ясно</div>
             </div>
-        
-  
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Погода — Шурышкары (Windy)</title>
-<style>
-  body {
-    margin: 0;
-    background: #0d1117;
-    font-family: system-ui, -apple-system, sans-serif;
-    color: #e6edf3;
-  }
-  .windy-wrapper {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 12px;
-  }
-  .windy-frame {
-    position: relative;
-    width: 100%;
-    height: 70vh;
-    min-height: 450px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid #30363d;
-    background: #0d1117;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
-  }
-  .windy-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .windy-caption {
-    padding: 10px 4px 0;
-    font-size: 12px;
-    color: #8b949e;
-  }
-  .windy-caption a {
-    color: #58a6ff;
-    text-decoration: none;
-  }
-  .windy-caption a:hover {
-    text-decoration: underline;
-  }
-  @media (max-width: 600px) {
-    .windy-frame { height: 65vh; }
-  }
-</style>
-</head>
-<body>
-
-<div class="windy-wrapper">
-  <div class="windy-frame">
-    <iframe
-      src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&zoom=7&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=65.900&detailLon=65.350&metricWind=default&metricTemp=default&radarRange=-1"
-      frameborder="0"
-      allowfullscreen
-      title="Погодный радар — Шурышкары">
-    </iframe>
-  </div>
-  <p class="windy-caption">
-    Данные: <a href="https://www.windy.com" target="_blank" rel="noopener">Windy.com</a>
-  </p>
-</div>
-
-</body>
-</html>
+     <!-- КАРТА ОСАДКОВ WINDY -->
+<div class="forecast" style="margin-top: 20px;">
+    <h2 style="text-align: center; color: #c9d1d9; font-size: 16px; margin-bottom: 15px;">Осадки в Шурышкарах (Windy)</h2>
+    <div style="border-radius: 8px; overflow: hidden; border: 1px solid #30363d; background-color: #161b22;">
+        <iframe 
+            src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&detailLat=65.900&detailLon=65.350&width=650&height=450&zoom=7&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" 
+            width="100%" 
+            height="350" 
+            style="border: none;" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p style="text-align: center; color: #8b949e; font-size: 12px; margin-top: 10px;">Карта обновляется автоматически</p>
+</div>   
 </div>
     <!-- Подвал -->
     <footer class="footer">
         Данные с личной метеостанции в с. Шурышкары
     </footer>
-
