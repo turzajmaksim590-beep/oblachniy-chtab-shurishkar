@@ -246,24 +246,15 @@
     }
 </style>
 
-<script>
-    function createSnow() {
-        const snowflake = document.createElement('div');
-        snowflake.classList.add('snowflake');
-        snowflake.innerHTML = '❅';
-        
-        snowflake.style.left = Math.random() * 100 + 'vw';
-        snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
-        snowflake.style.animationDuration = (Math.random() * 5 + 3) + 's';
-        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
-
-        document.body.appendChild(snowflake);
-
-        setTimeout(() => {
-            snowflake.remove();
-        }, 8000);
-    }
-
-    setInterval(createSnow, 200);
-</script></body>
+<!-- Подвал -->
+<footer class="footer">
+    <p style="margin: 0 0 5px 0;">Данные с личной метеостанции в с. Шурышкары</p>
+    
+    <!-- ВОТ ЭТУ СТРОЧКУ ТЫ БУДЕШЬ МЕНЯТЬ ВРУЧНУЮ -->
+    <p style="margin: 0 0 10px 0; font-size: 12px; color: #58a6ff; font-weight: bold;">
+        Последнее обновление: 9 декабря, 23:55
+    </p>
+    
+    <p style="margin: 0; font-size: 11px; color: #484f58;">© 2026 Метеодневник Шурышкар.</p>
+</footer></body>
 </html>
