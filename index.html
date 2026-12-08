@@ -176,6 +176,7 @@
                 <div class="day-temp">-15° / -21°</div>
                 <div class="day-desc">Ясно</div>
             </div>
+            
      <!-- КАРТА ОСАДКОВ WINDY -->
 <div class="forecast" style="margin-top: 20px;">
     <h2 style="text-align: center; color: #c9d1d9; font-size: 16px; margin-bottom: 15px;">Карта осадков (Windy)</h2>
@@ -191,34 +192,37 @@
     <p style="text-align: center; color: #8b949e; font-size: 12px; margin-top: 10px;">Карта обновляется автоматически</p>
 </div>
 </div>
-        <!-- Кнопка Поделиться -->
-<div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
-    <button onclick="shareSite()" style="background-color: #58a6ff; color: #ffffff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
-        📤 Поделиться сайтом
-    </button>
-</div>
+                <!-- Кнопка Поделиться -->
+        <div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
+            <button onclick="shareSite()" style="background-color: #58a6ff; color: #ffffff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                📤 Поделиться сайтом
+            </button>
+        </div>
 
-<!-- Скрипт для работы кнопки -->
-<script>
-    function shareSite() {
-        if (navigator.share) {
-            navigator.share({
-                title: 'Метеодневник Шурышкар',
-                text: 'Смотри, какая погода в Шурышкарах!',
-                url: window.location.href
-            }).catch(console.error);
-        } else {
-            // Если браузер не поддерживает (например, старый Android), просто копируем ссылку
-            navigator.clipboard.writeText(window.location.href).then(() => {
-                alert('Ссылка на сайт скопирована в буфер обмена!');
-            });
-        }
-    }
-</script>
-    
-</div>
-        </div/>
-        <!-- Подвал -->
+        <!-- Скрипт для кнопки Поделиться -->
+        <script>
+            function shareSite() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Метеодневник Шурышкар',
+                        text: 'Смотри, какая погода в Шурышкарах!',
+                        url: window.location.href
+                    }).catch(console.error);
+                } else {
+                    navigator.clipboard.writeText(window.location.href).then(() => {
+                        alert('Ссылка на сайт скопирована в буфер обмена!');
+                    });
+                }
+            }
+        </script>
+
+    </div> <!-- Закрываем основной контейнер -->
+
+    <!-- Подвал -->
     <footer class="footer">
-        Данные с личной метеостанции в с. Шурышкары
+        <p style="margin: 0 0 10px 0;">Данные с личной метеостанции в с. Шурышкары</p>
+        <p style="margin: 0; font-size: 11px; color: #484f58;">© 2026 Метеодневник Шурышкар.</p>
     </footer>
+
+</body>
+</html>
