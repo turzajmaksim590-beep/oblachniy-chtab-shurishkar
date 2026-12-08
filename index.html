@@ -1,0 +1,36 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Метеодневник Шурышкар</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #0b1a2a; color: #ffffff; margin: 0; padding: 20px; text-align: center; }
+        h1 { color: #4db8ff; }
+        .date { color: #a0c4e8; margin-bottom: 20px; }
+        .block { background-color: #172b3f; border-radius: 10px; padding: 15px; margin: 10px auto; max-width: 500px; text-align: left; border-left: 4px solid #4db8ff; }
+        .block h2 { color: #7ba7cc; font-size: 16px; margin: 0 0 5px 0; text-transform: uppercase; }
+        .block p { font-size: 20px; font-weight: bold; margin: 0; color: #4db8ff; }
+        .forecast { background-color: #172b3f; border-radius: 10px; padding: 15px; margin: 20px auto; max-width: 500px; text-align: left; }
+        .footer { color: #5a7d9e; font-size: 12px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <h1>Метеодневник Шурышкар</h1>
+    <div class="date">Сводка на: 8 декабря 2026, 19:00</div>
+
+    <div class="block"><h2>Температура</h2><p>-19 °C</p></div>
+    <div class="block"><h2>Ветер</h2><p>2 м/с</p></div>
+    <div class="block"><h2>Давление</h2><p>1000 гПа</p></div>
+    <div class="block"><h2>Влажность</h2><p>77 %</p></div>
+    <div class="block"><h2>Осадки</h2><p>0.0 мм</p></div>
+
+    <div class="forecast">
+        <h2 style="color: #7ba7cc; margin-top:0;">Прогноз по Шурышкарскому району</h2>
+        <p style="color: #fff; font-size: 16px;">Завтра ожидается до -26°C, осадков нет, облачности нет.</p>
+    </div>
+
+    <div class="footer">Данные с личной метеостанции в с. Шурышкары</div>
+</body>
+</html>
