@@ -188,6 +188,30 @@
     <p style="text-align: center; color: #8b949e; font-size: 12px; margin-top: 10px;">Карта обновляется автоматически</p>
 </div>   
 </div>
+        <!-- Кнопка Поделиться -->
+<div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
+    <button onclick="shareSite()" style="background-color: #58a6ff; color: #ffffff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        📤 Поделиться сайтом
+    </button>
+</div>
+
+<!-- Скрипт для работы кнопки -->
+<script>
+    function shareSite() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Метеодневник Шурышкар',
+                text: 'Смотри, какая погода в Шурышкарах!',
+                url: window.location.href
+            }).catch(console.error);
+        } else {
+            // Если браузер не поддерживает (например, старый Android), просто копируем ссылку
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('Ссылка на сайт скопирована в буфер обмена!');
+            });
+        }
+    }
+</script>
     <!-- Подвал -->
     <footer class="footer">
         Данные с личной метеостанции в с. Шурышкары
