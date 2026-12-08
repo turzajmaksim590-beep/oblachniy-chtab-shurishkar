@@ -297,7 +297,89 @@
         </button>
     </div>
 </div>
+<!-- ТАЙМЕР ДО ВЕСНЫ -->
+<div class="forecast" style="margin-top: 20px; text-align: center;">
+    <h2 style="color: #58a6ff; border-bottom: none; margin-bottom: 15px;">🌸 До весны осталось:</h2>
+    <div style="display: flex; justify-content: space-around; background-color: #0d1117; padding: 15px; border-radius: 8px; border: 1px solid #30363d;">
+        <div>
+            <div id="days" style="font-size: 24px; font-weight: bold; color: #ffffff;">0</div>
+            <div style="font-size: 11px; color: #8b949e; text-transform: uppercase;">Дней</div>
+        </div>
+        <div>
+            <div id="hours" style="font-size: 24px; font-weight: bold; color: #ffffff;">0</div>
+            <div style="font-size: 11px; color: #8b949e; text-transform: uppercase;">Часов</div>
+        </div>
+        <div>
+            <div id="minutes" style="font-size: 24px; font-weight: bold; color: #ffffff;">0</div>
+            <div style="font-size: 11px; color: #8b949e; text-transform: uppercase;">Минут</div>
+        </div>
+    </div>
+    <p style="font-size: 12px; color: #8b949e; margin-top: 10px;">Держитесь! Северное лето не за горами.</p>
+</div>
 
+<!-- КАЛЬКУЛЯТОР ОДЕЖДЫ -->
+<div class="forecast" style="margin-top: 20px; text-align: center;">
+    <h2 style="color: #58a6ff; border-bottom: none; margin-bottom: 15px;">🧥 Что надеть?</h2>
+    <p style="font-size: 14px; color: #c9d1d9; margin-bottom: 10px;">Впиши температуру на улице, и я подскажу!</p>
+    <div style="display: flex; justify-content: center; gap: 10px;">
+        <input type="number" id="temp-input" placeholder="Например: -20" style="padding: 10px; border-radius: 6px; border: 1px solid #30363d; background-color: #0d1117; color: white; width: 120px; text-align: center;">
+        <button onclick="checkClothes()" style="background-color: #2ea043; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer;">Узнать</button>
+    </div>
+    <p id="clothes-result" style="margin-top: 15px; font-size: 15px; font-weight: bold; color: #ffc107; min-height: 24px;"></p>
+</div>
+
+<script>
+    // Скрипт таймера до весны (до 1 марта)
+    function updateSpringTimer() {
+        const now = new Date();
+        let springYear = now.getFullYear();
+        let springDate = new Date(springYear, 2, 1); // 1 марта
+        
+        if (now > springDate) {
+            springDate = new Date(springYear + 1, 2, 1);
+        }
+        
+        const diff = springDate - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+    }
+    setInterval(updateSpringTimer, 1000);
+    updateSpringTimer();
+
+    // Скрипт калькулятора одежды
+    function checkClothes() {
+        const temp = parseInt(document.getElementById('temp-input').value);
+        const result = document.getElementById('clothes-result');
+        
+        if (isNaN(temp)) {
+            result.textContent = "Введи число!";
+            result.style.color = "#ff7b72";
+            return;
+        }
+
+        if (temp > 5) {
+            result.textContent = "Куртка, легкая шапка и хорошее настроение! 😎";
+            result.style.color = "#2ea043";
+        } else if (temp > -10) {
+            result.textContent = "Теплая куртка, шапка, шарф и перчатки. 🧣";
+            result.style.color = "#58a6ff";
+        } else if (temp > -25) {
+            result.textContent = "Пуховик, две пары носков, варежки и капюшон! ❄️";
+            result.style.color = "#ffc107";
+        } else if (temp > -40) {
+            result.textContent = "Термобелье, пуховик, унты, шарф на нос! Очень холодно! 🥶";
+            result.style.color = "#ff7b72";
+        } else {
+            result.textContent = "Лучше останься дома и пей горячий чай! На улице экстрим. 🔥☕";
+            result.style.color = "#f85149";
+        }
+    }
+</script>
 <!-- Скрипт для Метеоинфо -->
 <script>
     function openInfo() {
