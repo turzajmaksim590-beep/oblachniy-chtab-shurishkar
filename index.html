@@ -192,6 +192,33 @@
     <p style="text-align: center; color: #8b949e; font-size: 12px; margin-top: 10px;">Карта обновляется автоматически</p>
 </div>
 </div>
+        <!-- Кнопка О проекте и Модальное окно -->
+<div style="text-align: center; margin-bottom: 20px;">
+    <button onclick="openAbout()" style="background-color: #30363d; color: #c9d1d9; border: 1px solid #58a6ff; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer;">
+        ℹ️ О проекте
+    </button>
+</div>
+
+<!-- Всплывающее окно (скрыто по умолчанию) -->
+<div id="about-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
+    <div style="background-color: #161b22; border: 1px solid #30363d; padding: 25px; border-radius: 12px; max-width: 400px; margin: 20px; color: #c9d1d9; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative;">
+        
+        <h2 style="color: #58a6ff; margin-top: 0; font-size: 20px;">О проекте «Метеодневник»</h2>
+        <p style="font-size: 14px; line-height: 1.5;">
+            Этот сайт создан для жителей села Шурышкары и Шурышкарского района. 
+            Здесь вы можете посмотреть актуальную погоду, прогноз и карту осадков.
+        </p>
+        <p style="font-size: 14px; line-height: 1.5;">
+            <b>Автор:</b> МАКСИМ ТУРЗАЙ СОЗДАТЕЛЬ <br>
+            <b>Источник данных: </b> Личная метеостанция NicetyMeter 0360.<br>
+            <b>Технологии:</b> HTML, CSS, GitHub Pages.
+        </p>
+        
+        <button onclick="closeAbout()" style="background-color: #f85149; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 15px;">
+            Закрыть
+        </button>
+    </div>
+</div>
                 <!-- Кнопка Поделиться -->
         <div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
             <button onclick="shareSite()" style="background-color: #58a6ff; color: #ffffff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
@@ -250,5 +277,19 @@
     </p>
     
     <p style="margin: 0; font-size: 11px; color: #484f58;">© 2026 Метеодневник Шурышкар.</p>
-</footer></body>
+</footer>
+<!-- Скрипт для окна "О проекте" -->
+<script>
+    function openAbout() {
+        document.getElementById('about-modal').style.display = 'flex';
+    }
+    function closeAbout() {
+        document.getElementById('about-modal').style.display = 'none';
+    }
+    document.getElementById('about-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeAbout();
+        }
+    });
+</script></body>
 </html>
