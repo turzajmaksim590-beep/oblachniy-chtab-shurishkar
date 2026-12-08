@@ -266,7 +266,38 @@
         }
     }
 </style>
+<!-- Кнопка и Окно Метеоинфо -->
+<div style="text-align: center; margin-bottom: 20px;">
+    <button onclick="openInfo()" style="background-color: #30363d; color: #c9d1d9; border: 1px solid #58a6ff; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer;">
+        📖 Метеоинфо
+    </button>
+</div>
 
+<div id="info-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
+    <div style="background-color: #161b22; border: 1px solid #30363d; padding: 25px; border-radius: 12px; max-width: 400px; margin: 20px; color: #c9d1d9; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <h2 style="color: #58a6ff; margin-top: 0; font-size: 20px;">Полезная информация</h2>
+        <div style="font-size: 14px; line-height: 1.6;">
+            <p><b>Давление:</b> Норма — 1010-1015 гПа. Падает — жди снег, растет — жди мороз.</p>
+            <hr style="border-color: #30363d;">
+            <p><b>Ощущается как:</b> Температура с учетом ветра. При -20°C и сильном ветре можно обморозиться за 15 минут.</p>
+            <hr style="border-color: #30363d;">
+            <p><b>Карта Windy:</b> Нажмите Play, чтобы увидеть, откуда движутся тучи. Синий — снег, красный — сильный снегопад.</p>
+        </div>
+        <button onclick="closeInfo()" style="background-color: #f85149; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 15px;">
+            Закрыть
+        </button>
+    </div>
+</div>
+
+<!-- Скрипт для Метеоинфо -->
+<script>
+    function openInfo() {
+        document.getElementById('info-modal').style.display = 'flex';
+    }
+    function closeInfo() {
+        document.getElementById('info-modal').style.display = 'none';
+    }
+</script>
 <!-- Подвал -->
 <footer class="footer">
     <p style="margin: 0 0 5px 0;">Данные с личной метеостанции в с. Шурышкары</p>
