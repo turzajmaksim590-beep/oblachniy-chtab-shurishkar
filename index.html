@@ -253,26 +253,7 @@
         </script>
 
     </div> <!-- Закрываем основной контейнер -->
-
-<!-- АНИМИРОВАННЫЙ СНЕГ НА ФОНЕ -->
-<style>
-    .snowflake {
-        position: fixed;
-        top: -10px;
-        color: #ffffff;
-        font-size: 1.5em;
-        font-family: Arial;
-        text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
-        user-select: none;
-        pointer-events: none;
-        z-index: 9999;
-        animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-        to {
-            transform: translateY(105vh);
-        }
+        
     }
 </style>
 <!-- Кнопка и Окно Метеоинфо -->
@@ -297,7 +278,69 @@
         </button>
     </div>
 </div>
-<!-- ТАЙМЕР ДО ВЕСНЫ -->
+<!-- НАРОДНЫЙ ПОГОДНЫЙ ФОРУМ -->
+<div class="forecast" style="margin-top: 20px;">
+    <h2 style="color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 10px; margin-bottom: 15px;">🗣️ Народная сводка</h2>
+    <p style="font-size: 13px; color: #8b949e; margin-bottom: 15px;">Напиши, что происходит у тебя на улице прямо сейчас:</p>
+    
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+        <input type="text" id="community-input" placeholder="Например: На Оби сильный ветер..." style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #30363d; background-color: #0d1117; color: white;">
+        <button onclick="addMessage()" style="background-color: #58a6ff; color: white; border: none; padding: 10px 15px; border-radius: 6px; font-weight: bold; cursor: pointer;">Добавить</button>
+    </div>
+
+    <div id="message-board" style="display: flex; flex-direction: column; gap: 10px;">
+        <!-- Сюда будут добавляться сообщения -->
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', loadMessages);
+
+    function addMessage() {
+        const input = document.getElementById('community-input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        const message = { text: text, time: timeString };
+
+        let messages = JSON.parse(localStorage.getItem('weatherMessages')) || [];
+        messages.unshift(message);
+        localStorage.setItem('weatherMessages', JSON.stringify(messages));
+
+        input.value = '';
+        loadMessages();
+    }
+
+    function loadMessages() {
+        const board = document.getElementById('message-board');
+        board.innerHTML = '';
+        let messages = JSON.parse(localStorage.getItem('weatherMessages')) || [];
+
+        if (messages.length === 0) {
+            board.innerHTML = '<p style="color: #8b949e; font-size: 13px; text-align: center;">Пока сообщений нет. Будь первым!</p>';
+            return;
+        }
+
+        messages.forEach(msg => {
+            const div = document.createElement('div');
+            div.style.backgroundColor = '#0d1117';
+            div.style.padding = '10px';
+            div.style.borderRadius = '6px';
+            div.style.borderLeft = '3px solid #58a6ff';
+            div.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="font-size: 11px; color: #8b949e; font-weight: bold;">Житель</span>
+                    <span style="font-size: 11px; color: #8b949e;">${msg.time}</span>
+                </div>
+                <p style="margin: 0; font-size: 14px; color: #c9d1d9;">${msg.text}</p>
+            `;
+            board.appendChild(div);
+        });
+    }
+            </script>
+        <!-- ТАЙМЕР ДО ВЕСНЫ -->
 <div class="forecast" style="margin-top: 20px; text-align: center;">
     <h2 style="color: #58a6ff; border-bottom: none; margin-bottom: 15px;">🌸 До весны осталось:</h2>
     <div style="display: flex; justify-content: space-around; background-color: #0d1117; padding: 15px; border-radius: 8px; border: 1px solid #30363d;">
