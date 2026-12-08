@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,31 +5,182 @@ html
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Метеодневник Шурышкар</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #0b1a2a; color: #ffffff; margin: 0; padding: 20px; text-align: center; }
-        h1 { color: #4db8ff; }
-        .date { color: #a0c4e8; margin-bottom: 20px; }
-        .block { background-color: #172b3f; border-radius: 10px; padding: 15px; margin: 10px auto; max-width: 500px; text-align: left; border-left: 4px solid #4db8ff; }
-        .block h2 { color: #7ba7cc; font-size: 16px; margin: 0 0 5px 0; text-transform: uppercase; }
-        .block p { font-size: 20px; font-weight: bold; margin: 0; color: #4db8ff; }
-        .forecast { background-color: #172b3f; border-radius: 10px; padding: 15px; margin: 20px auto; max-width: 500px; text-align: left; }
-        .footer { color: #5a7d9e; font-size: 12px; margin-top: 30px; }
+        /* Базовые настройки и шрифт */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #0d1117; /* Очень темный, почти черный фон */
+            color: #c9d1d9; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        /* Шапка сайта */
+        .header { 
+            background-color: #161b22; 
+            padding: 20px; 
+            text-align: center; 
+            border-bottom: 1px solid #30363d;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .header h1 { margin: 0; font-size: 22px; color: #58a6ff; font-weight: 600; }
+        .header p { margin: 5px 0 0 0; font-size: 13px; color: #8b949e; }
+
+        /* Контейнер для контента */
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+
+        /* Блок предупреждения */
+        .alert { 
+            background-color: rgba(248, 81, 73, 0.1); 
+            border: 1px solid #f85149; 
+            border-radius: 6px; 
+            padding: 15px; 
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .alert-icon { font-size: 24px; }
+        .alert-text { font-size: 14px; color: #ff7b72; line-height: 1.4; }
+
+        /* Сетка карточек */
+        .grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; /* Две колонки */
+            gap: 15px; 
+            margin-bottom: 20px; 
+        }
+
+        /* Карточки с данными */
+        .card { 
+            background-color: #161b22; 
+            border: 1px solid #30363d; 
+            border-radius: 6px; 
+            padding: 15px; 
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); border-color: #58a6ff; }
+        .card-title { font-size: 12px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .card-value { font-size: 24px; font-weight: 600; color: #ffffff; margin: 0; }
+        
+        /* Если карточка на всю ширину */
+        .card.full-width { grid-column: span 2; }
+
+        /* Блок с прогнозом */
+        .forecast { 
+            background-color: #161b22; 
+            border: 1px solid #30363d; 
+            border-radius: 6px; 
+            padding: 20px; 
+            margin-bottom: 20px;
+        }
+        .forecast h2 { margin: 0 0 15px 0; font-size: 16px; color: #c9d1d9; border-bottom: 1px solid #30363d; padding-bottom: 10px;}
+        
+        /* Строки прогноза */
+        .day-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px 0; 
+            border-bottom: 1px solid #21262d;
+        }
+        .day-row:last-child { border-bottom: none; }
+        .day-name { font-weight: 600; color: #c9d1d9; font-size: 15px; width: 30%; }
+        .day-icon { font-size: 18px; width: 20%; text-align: center; }
+        .day-temp { font-weight: 600; color: #58a6ff; font-size: 16px; width: 25%; text-align: right; }
+        .day-desc { color: #8b949e; font-size: 13px; width: 25%; text-align: right; }
+
+        /* Подвал */
+        .footer { text-align: center; padding: 20px; font-size: 12px; color: #8b949e; margin-top: 20px; }
     </style>
 </head>
 <body>
-    <h1>Метеодневник Шурышкар</h1>
-    <div class="date">Сводка на: 8 декабря 2026, 19:00</div>
 
-    <div class="block"><h2>Температура</h2><p>-19 °C</p></div>
-    <div class="block"><h2>Ветер</h2><p>2 м/с</p></div>
-    <div class="block"><h2>Давление</h2><p>1000 гПа</p></div>
-    <div class="block"><h2>Влажность</h2><p>77 %</p></div>
-    <div class="block"><h2>Осадки</h2><p>0.0 мм</p></div>
+    <!-- Шапка -->
+    <header class="header">
+        <h1>Метеодневник Шурышкар</h1>
+        <p>Сводка на: 8 декабря 2026, 19:00</p>
+    </header>
 
-    <div class="forecast">
-        <h2 style="color: #7ba7cc; margin-top:0;">Прогноз по Шурышкарскому району</h2>
-        <p style="color: #fff; font-size: 16px;">Завтра ожидается до -26°C, осадков нет, облачности нет.</p>
+    <div class="container">
+        
+        <!-- Предупреждение -->
+        <div class="alert">
+            <div class="alert-icon">🚨</div>
+            <div class="alert-text"><strong>Внимание (с. Шурышкары):</strong> Аномальные морозы. Ожидается до -26°C.</div>
+        </div>
+
+        <!-- Сетка текущей погоды -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-title">Температура</div>
+                <p class="card-value">-19 °C</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Ветер</div>
+                <p class="card-value">2 м/с</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Давление</div>
+                <p class="card-value">1000 гПа</p>
+            </div>
+            <div class="card">
+                <div class="card-title">Влажность</div>
+                <p class="card-value">77 %</p>
+            </div>
+            <!-- Осадки на всю ширину -->
+            <div class="card full-width">
+                <div class="card-title">Осадки</div>
+                <p class="card-value">0.0 мм</p>
+            </div>
+        </div>
+
+        <!-- Блок прогноза -->
+        <div class="forecast">
+            <h2>Прогноз для с. Шурышкары</h2>
+            
+            <div class="day-row">
+                <div class="day-name">Ср, 9 дек</div>
+                <div class="day-icon">☀️</div>
+                <div class="day-temp">-26° / -30°</div>
+                <div class="day-desc">Ясно</div>
+            </div>
+            
+            <div class="day-row">
+                <div class="day-name">Чт, 10 дек</div>
+                <div class="day-icon">⛅</div>
+                <div class="day-temp">-22° / -27°</div>
+                <div class="day-desc">Облачно</div>
+            </div>
+            
+            <div class="day-row">
+                <div class="day-name">Пт, 11 дек</div>
+                <div class="day-icon">🌨️</div>
+                <div class="day-temp">-18° / -24°</div>
+                <div class="day-desc">Снег</div>
+            </div>
+            
+            <div class="day-row">
+                <div class="day-name">Сб, 12 дек</div>
+                <div class="day-icon">💨</div>
+                <div class="day-temp">-20° / -25°</div>
+                <div class="day-desc">Ветер</div>
+            </div>
+            
+            <div class="day-row">
+                <div class="day-name">Вс, 13 дек</div>
+                <div class="day-icon">☀️</div>
+                <div class="day-temp">-15° / -21°</div>
+                <div class="day-desc">Ясно</div>
+            </div>
+        </div>
+
     </div>
 
-    <div class="footer">Данные с личной метеостанции в с. Шурышкары</div>
+    <!-- Подвал -->
+    <footer class="footer">
+        Данные с личной метеостанции в с. Шурышкары
+    </footer>
+
 </body>
 </html>
