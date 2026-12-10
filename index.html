@@ -219,8 +219,8 @@
                 
                 <div class="card">
                     <div class="card-title">Ветер</div>
-                    <p class="card-value">4 м/с</p>
-                    <div class="card-sub">Северо-Западный</div>
+                    <p class="card-value">5 м/с</p>
+                    <div class="card-sub">Юго-западный</div>
                 </div>
                 
                 <div class="card">
@@ -239,10 +239,43 @@
                 </div>
             </div>
             
+            <!-- ===== ПРОГНОЗ НА 5 ДНЕЙ (СТАТИЧНЫЙ - ТЫ САМ МЕНЯЕШЬ) ===== -->
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
-                <div id="forecast-container">
-                    <div class="day-row"><div class="day-name">Загрузка...</div></div>
+                
+                <div class="day-row">
+                    <div class="day-name">Пт, 11 дек</div>
+                    <div class="day-icon">☀️</div>
+                    <div class="day-temp">-20° / -24°</div>
+                    <div class="day-desc">Ясно</div>
+                </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Сб, 12 дек</div>
+                    <div class="day-icon">☀️</div>
+                    <div class="day-temp">-22° / -25°</div>
+                    <div class="day-desc">Ясно</div>
+                </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Вс, 13 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-10° / -23°</div>
+                    <div class="day-desc">Малообл.</div>
+                </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Пн, 14 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-10° / -12°</div>
+                    <div class="day-desc">Малообл.</div>
+                </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Вт, 13 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-13° / -20°</div>
+                    <div class="day-desc">Малообл.</div>
                 </div>
             </div>
         </div>
@@ -250,6 +283,7 @@
         <!-- ВКЛАДКА 2: РАЙОН -->
         <div id="tab-district" class="tab-content">
             
+            <!-- Главные сёла -->
             <div class="forecast">
                 <h2>Шурышкарский район</h2>
                 <div class="cities-grid">
@@ -272,16 +306,17 @@
                 </div>
             </div>
 
+            <!-- Все 7 сёл района -->
             <div class="forecast">
-                <h2>🔍 Поиск по Тюменской области</h2>
+                <h2>🏘️ Сёла района</h2>
                 
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="city-search" class="search-input" placeholder="Введите название города..." autocomplete="off">
+                    <input type="text" id="city-search" class="search-input" placeholder="Найти село..." autocomplete="off">
                 </div>
 
                 <div id="search-results" class="search-results">
-                    <div class="no-results">Начните вводить название города</div>
+                    <div class="no-results">Нажмите на вкладку, чтобы загрузить</div>
                 </div>
                 <div id="last-update" class="last-update"></div>
             </div>
@@ -302,7 +337,7 @@
             <div class="forecast">
                 <h2>📖 Полезная информация</h2>
                 <div style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-top: 15px;">
-                    <p><b>Давление:</b> Норма для Шурышкара — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
+                    <p><b>Давление:</b> Норма для Шурышкар — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
                     <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
                     <p><b>Одежда:</b> При температуре ниже -25°C обязательно надевайте термобелье и пуховик.</p>
                 </div>
@@ -334,121 +369,96 @@
             btn.classList.add('active');
         }
 
-        // ===== БАЗА ГОРОДОВ =====
-        const tyumenCities = [
-            { name: 'Тюмень', lat: 57.15, lon: 65.53 },
-            { name: 'Тобольск', lat: 58.20, lon: 68.25 },
-            { name: 'Ишим', lat: 56.10, lon: 69.47 },
-            { name: 'Ялуторовск', lat: 56.65, lon: 66.30 },
-            { name: 'Заводоуковск', lat: 56.50, lon: 66.55 },
-            { name: 'Аромашево', lat: 57.62, lon: 69.92 },
-            { name: 'Бердюжье', lat: 55.72, lon: 70.62 },
-            { name: 'Вагай', lat: 57.87, lon: 68.17 },
-            { name: 'Викулово', lat: 57.12, lon: 70.08 },
-            { name: 'Голышманово', lat: 56.28, lon: 68.75 },
-            { name: 'Казанское', lat: 55.88, lon: 68.23 },
-            { name: 'Нижняя Тавда', lat: 57.50, lon: 67.33 },
-            { name: 'Омутинское', lat: 56.58, lon: 68.17 },
-            { name: 'Сладково', lat: 55.58, lon: 70.17 },
-            { name: 'Упорово', lat: 56.33, lon: 66.25 },
-            { name: 'Юргинское', lat: 57.28, lon: 67.25 },
-            { name: 'Ханты-Мансийск', lat: 61.00, lon: 69.00 },
-            { name: 'Сургут', lat: 61.25, lon: 73.40 },
-            { name: 'Нижневартовск', lat: 60.93, lon: 76.55 },
-            { name: 'Нефтеюганск', lat: 61.10, lon: 72.60 },
-            { name: 'Когалым', lat: 62.27, lon: 74.48 },
-            { name: 'Мегион', lat: 61.03, lon: 76.10 },
-            { name: 'Радужный', lat: 62.13, lon: 77.47 },
-            { name: 'Урай', lat: 60.13, lon: 64.80 },
-            { name: 'Югорск', lat: 61.32, lon: 63.33 },
-            { name: 'Лангепас', lat: 61.25, lon: 75.18 },
-            { name: 'Покачи', lat: 61.45, lon: 75.60 },
-            { name: 'Пыть-Ях', lat: 60.75, lon: 72.83 },
-            { name: 'Нягань', lat: 62.15, lon: 65.62 },
-            { name: 'Белоярский', lat: 63.72, lon: 66.68 },
-            { name: 'Советский', lat: 61.37, lon: 63.57 },
-            { name: 'Лянтор', lat: 61.65, lon: 72.18 },
-            { name: 'Салехард', lat: 66.53, lon: 66.60 },
-            { name: 'Новый Уренгой', lat: 66.08, lon: 76.68 },
-            { name: 'Надым', lat: 65.53, lon: 72.52 },
-            { name: 'Ноябрьск', lat: 63.20, lon: 75.45 },
-            { name: 'Губкинский', lat: 64.43, lon: 76.48 },
-            { name: 'Муравленко', lat: 63.80, lon: 74.50 },
-            { name: 'Тарко-Сале', lat: 64.92, lon: 78.83 },
-            { name: 'Лабытнанги', lat: 66.67, lon: 66.42 },
-            { name: 'Аксарка', lat: 66.55, lon: 67.75 },
+        // ===== 7 СЁЛ ШУРЫШКАРСКОГО РАЙОНА =====
+        const shuryshkarVillages = [
             { name: 'Мужи', lat: 65.40, lon: 64.71 },
+            { name: 'Шурышкары', lat: 65.90, lon: 65.35 },
             { name: 'Овгорт', lat: 64.83, lon: 63.97 },
             { name: 'Лопхари', lat: 64.98, lon: 65.75 },
-            { name: 'Шурышкары', lat: 65.90, lon: 65.35 },
-            { name: 'Тазовский', lat: 67.47, lon: 78.70 },
-            { name: 'Красноселькуп', lat: 65.72, lon: 81.08 }
+            { name: 'Аксарка', lat: 66.55, lon: 67.75 },
+            { name: 'Вогулка', lat: 65.55, lon: 64.50 },
+            { name: 'Сыня', lat: 65.10, lon: 65.40 }
         ];
 
-        // ===== КЭШ В LOCALSTORAGE =====
+        // ===== КЭШ =====
         const CACHE_KEY = 'weather_cache';
-        const CACHE_TIME = 10 * 60 * 1000; // 10 минут
+        const CACHE_TIME = 10 * 60 * 1000;
 
         function getCachedData() {
             try {
                 const cached = localStorage.getItem(CACHE_KEY);
                 if (!cached) return null;
                 const data = JSON.parse(cached);
-                if (Date.now() - data.timestamp < CACHE_TIME) {
-                    return data;
-                }
+                if (Date.now() - data.timestamp < CACHE_TIME) return data;
             } catch (e) {}
             return null;
         }
 
         function saveToCache(data) {
             try {
-                localStorage.setItem(CACHE_KEY, JSON.stringify({
-                    timestamp: Date.now(),
-                    ...data
-                }));
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), ...data }));
             } catch (e) {}
         }
 
-        // ===== BATCH-ЗАПРОС: ВСЕ ГОРОДА ОДНИМ ЗАПРОСОМ =====
+        // ===== BATCH-ЗАПРОС =====
         async function loadAllCitiesBatch(cities) {
             const lats = cities.map(c => c.lat).join(',');
             const lons = cities.map(c => c.lon).join(',');
-            
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current_weather=true&timezone=Asia/Yekaterinburg`;
-            
             const response = await fetch(url);
             const data = await response.json();
-            
-            // Open-Meteo возвращает массив, если передано несколько координат
             const results = Array.isArray(data) ? data : [data];
-            
             const temps = {};
             cities.forEach((city, i) => {
                 if (results[i] && results[i].current_weather) {
                     temps[city.name] = Math.round(results[i].current_weather.temperature);
                 }
             });
-            
             return temps;
         }
 
-        // ===== ЗАГРУЗКА ПРОГНОЗА НА 5 ДНЕЙ (с кэшем) =====
-        async function loadForecast() {
+        // ===== ЗАГРУЗКА 4 ГЛАВНЫХ СЁЛ =====
+        async function updateDistrictVillages() {
+            const villages = [
+                { name: 'Мужи', lat: 65.40, lon: 64.71, id: 'temp-muzhi' },
+                { name: 'Овгорт', lat: 64.83, lon: 63.97, id: 'temp-ovgort' },
+                { name: 'Лопхари', lat: 64.98, lon: 65.75, id: 'temp-lopkhari' },
+                { name: 'Шурышкары', lat: 65.90, lon: 65.35, id: 'temp-shuryshkary' }
+            ];
+
             const cache = getCachedData();
-            
-            // Если есть свежий кэш — показываем сразу
-            if (cache && cache.forecast) {
-                renderForecast(cache.forecast);
+            if (cache && cache.villages) {
+                villages.forEach(v => {
+                    const el = document.getElementById(v.id);
+                    if (el && cache.villages[v.name] !== undefined) el.innerText = `${cache.villages[v.name]}°C`;
+                });
             }
 
             try {
-                const url = 'https://api.open-meteo.com/v1/forecast?latitude=65.90&longitude=65.35&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia/Yekaterinburg&forecast_days=5';
-                const response = await fetch(url);
-                const data = await response.json();
-
-                // Сохраняем в кэш
+                const temps = await loadAllCitiesBatch(villages);
                 const cached = getCachedData() || {};
-           
+                saveToCache({ ...cached, villages: temps });
+                villages.forEach(v => {
+                    const el = document.getElementById(v.id);
+                    if (el && temps[v.name] !== undefined) el.innerText = `${temps[v.name]}°C`;
+                });
+            } catch (error) {
+                console.error('Ошибка загрузки сёл:', error);
+            }
+        }
 
-            
+        // ===== ПОИСК ПО 7 СЁЛАМ =====
+        const searchInput = document.getElementById('city-search');
+        let searchTimeout;
+
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            const query = e.target.value.toLowerCase().trim();
+
+            searchTimeout = setTimeout(() => {
+                if (query.length < 2) {
+                    renderVillageList(shuryshkarVillages);
+                    return;
+                }
+
+                const filtered = shuryshkarVillages.fi
