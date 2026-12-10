@@ -5,484 +5,235 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Метеодневник Шурышкар</title>
     
+    <!-- Твой код подтверждения Google -->
     <meta name="google-site-verification" content="U_5Z_mJM4WUaxDQPNpMZsO3CUpyvYiKs6YUr8jOOphE" />
     
+    <!-- Библиотека для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
         
         :root {
-            --bg-color: #050a14;
-            --card-bg: rgba(20, 30, 48, 0.5);
+            --card-bg: rgba(20, 30, 48, 0.4);
             --border-color: rgba(255, 255, 255, 0.08);
             --accent-color: #00e5ff;
-            --accent-glow: rgba(0, 229, 255, 0.5);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
+            --glow: 0 0 20px rgba(0, 229, 255, 0.4);
         }
-
-        * { box-sizing: border-box; }
 
         body { 
             font-family: 'Montserrat', sans-serif; 
-            background: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.03) 0%, transparent 60%);
+            background: #050a14;
+            background-image: radial-gradient(circle at 15% 50%, rgba(0, 229, 255, 0.08), transparent 25%);
             background-attachment: fixed;
-            color: var(--text-main); 
-            margin: 0; padding: 0; min-height: 100vh;
-            overflow-x: hidden;
+            color: var(--text-main); margin: 0; padding: 0; min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Анимированные снежинки на фоне */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-image: 
-                radial-gradient(2px 2px at 20% 30%, white, transparent),
-                radial-gradient(2px 2px at 60% 70%, white, transparent),
-                radial-gradient(1px 1px at 50% 50%, white, transparent),
-                radial-gradient(1px 1px at 80% 10%, white, transparent),
-                radial-gradient(2px 2px at 90% 60%, white, transparent),
-                radial-gradient(1px 1px at 33% 80%, white, transparent),
-                radial-gradient(1px 1px at 15% 90%, white, transparent);
-            background-size: 200% 200%;
-            animation: snow 20s linear infinite;
-            opacity: 0.3;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        @keyframes snow {
-            0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
-            100% { background-position: 0 100vh, 0 100vh, 0 100vh, 0 100vh, 0 100vh, 0 100vh, 0 100vh; }
-        }
-
-        .header { 
-            padding: 30px 15px 20px; 
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
+        .header { padding: 25px 15px 15px; text-align: center; }
         .header h1 { 
-            margin: 0; 
-            font-size: 28px; 
-            font-weight: 900;
-            background: linear-gradient(135deg, #00e5ff 0%, #8a2be2 50%, #00e5ff 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shine 3s linear infinite;
-            letter-spacing: 1px;
+            margin: 0; font-size: 26px; font-weight: 800; 
+            background: linear-gradient(90deg, #fff, #00e5ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
         }
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
-        .header p { 
-            margin: 8px 0 0 0; 
-            font-size: 12px; 
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-        .header .snow-icon {
-            font-size: 50px; 
-            display: block; 
-            margin-bottom: 5px; 
-            filter: drop-shadow(0 0 20px #00e5ff);
-            animation: float 3s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
+        .header p { margin: 8px 0 0 0; font-size: 13px; color: var(--text-muted); }
         
+        /* МЕНЮ */
         .tab-menu { 
             display: flex; flex-wrap: wrap; justify-content: center; 
-            background: rgba(20, 30, 48, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border-color); 
-            border-bottom: 1px solid var(--border-color); 
-            margin-bottom: 25px; 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-            padding: 8px;
-            gap: 4px;
+            background: rgba(10, 15, 25, 0.8); backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); 
+            margin-bottom: 20px; position: sticky; top: 0; z-index: 100; padding: 8px;
         }
         .tab-btn { 
-            background: none; 
-            border: none; 
-            color: var(--text-muted); 
-            padding: 12px 20px; 
-            font-weight: 600; 
-            font-size: 13px; 
-            font-family: inherit;
-            cursor: pointer; 
-            border-radius: 10px; 
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        .tab-btn:hover { 
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.05);
-        }
-        .tab-btn.active { 
-            color: #000; 
-            background: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%);
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.5), 0 4px 15px rgba(0, 229, 255, 0.3);
-            transform: translateY(-1px);
-        }
-
-        .container { 
-            max-width: 600px; 
-            margin: 0 auto; 
-            padding: 0 15px 40px;
-            position: relative;
-            z-index: 1;
+            background: none; border: none; color: var(--text-muted); 
+            padding: 10px 18px; font-weight: 600; font-size: 13px; font-family: inherit;
+            cursor: pointer; border-radius: 10px; margin: 3px; transition: 0.3s;
         }
         
+        input[type="radio"] { display: none; }
+        
+        #tab1:checked ~ .tab-menu label[for="tab1"],
+        #tab2:checked ~ .tab-menu label[for="tab2"],
+        #tab3:checked ~ .tab-menu label[for="tab3"],
+        #tab4:checked ~ .tab-menu label[for="tab4"] { 
+            color: #000; background: var(--accent-color); box-shadow: var(--glow); font-weight: 800;
+        }
+        
+        .content-wrapper { max-width: 600px; margin: 0 auto; padding: 0 15px 50px; }
+        .tab-content { display: none; animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        #tab1:checked ~ .content-wrapper #content1,
+        #tab2:checked ~ .content-wrapper #content2,
+        #tab3:checked ~ .content-wrapper #content3,
+        #tab4:checked ~ .content-wrapper #content4 { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
         .alert { 
-            background: linear-gradient(135deg, rgba(248, 81, 73, 0.15) 0%, rgba(248, 81, 73, 0.05) 100%);
-            border: 1px solid rgba(248, 81, 73, 0.4); 
-            border-radius: 16px; 
-            padding: 18px; 
-            margin-bottom: 20px; 
-            display: flex; 
-            align-items: center; 
-            gap: 15px;
-            box-shadow: 0 0 30px rgba(248, 81, 73, 0.2);
-            animation: pulse 2s ease-in-out infinite;
+            background: linear-gradient(90deg, rgba(248, 81, 73, 0.15), transparent); 
+            border-left: 4px solid #f87171; border-radius: 12px; padding: 15px; margin-bottom: 20px; 
+            display: flex; align-items: center; gap: 15px; 
         }
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 30px rgba(248, 81, 73, 0.2); }
-            50% { box-shadow: 0 0 40px rgba(248, 81, 73, 0.35); }
-        }
-        .alert-icon { font-size: 28px; }
-        .alert-text { font-size: 14px; font-weight: 700; color: #f87171; }
+        .alert-icon { font-size: 24px; }
+        .alert-text { font-size: 14px; font-weight: 600; color: #fca5a5; }
 
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         
+        /* КАРТОЧКИ */
         .card { 
-            background: rgba(20, 30, 48, 0.6);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color); 
-            border-radius: 18px; 
-            padding: 18px; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            align-items: center;
-            cursor: pointer; 
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            user-select: none;
-            position: relative;
-            overflow: hidden;
+            background: var(--card-bg); border: 1px solid var(--border-color); 
+            border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            cursor: pointer; transition: all 0.3s; backdrop-filter: blur(10px);
         }
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
-            transition: left 0.5s;
-        }
-        .card:hover::before { left: 100%; }
-        .card:hover { 
-            border-color: rgba(0, 229, 255, 0.5);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
-        }
-        .card:active { 
-            transform: scale(0.96) translateY(0);
-            box-shadow: 0 0 30px rgba(0, 229, 255, 0.6); 
-            border-color: var(--accent-color);
-            background: rgba(0, 229, 255, 0.15);
-        }
+        .card:active { transform: scale(0.95); box-shadow: 0 0 25px rgba(0, 229, 255, 0.4); border-color: var(--accent-color); }
         
-        .card-title { 
-            font-size: 11px; 
-            color: var(--text-muted); 
-            text-transform: uppercase; 
-            margin-bottom: 8px; 
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-        .card-value { 
-            font-size: 26px; 
-            font-weight: 800; 
-            margin: 0; 
-            color: #fff; 
-            display: flex; 
-            align-items: center; 
-            gap: 8px;
-        }
-        .card-sub { 
-            font-size: 12px; 
-            color: var(--accent-color); 
-            margin-top: 5px; 
-            font-weight: 600;
-        }
+        .card-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; font-weight: 600; letter-spacing: 1px;}
+        .card-value { font-size: 26px; font-weight: 800; margin: 0; color: #fff; }
+        .card-sub { font-size: 12px; color: var(--accent-color); margin-top: 6px; font-weight: 600;}
 
         .forecast { 
-            background: rgba(20, 30, 48, 0.6);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color); 
-            border-radius: 20px; 
-            padding: 22px; 
-            margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color); border-radius: 18px; padding: 20px; margin-bottom: 20px; 
         }
-        .forecast h2 { 
-            margin: 0 0 18px 0; 
-            font-size: 14px; 
-            font-weight: 800; 
-            text-align: center; 
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+        .forecast h2 { margin: 0 0 15px 0; font-size: 15px; font-weight: 800; text-align: center; text-transform: uppercase; color: #fff;}
         
+        /* АВТО-ПРОГНОЗ НА ГЛАВНОЙ */
         .day-row { 
-            display: grid; 
-            grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; 
-            align-items: center; 
-            padding: 14px 10px; 
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
-            cursor: pointer; 
-            transition: all 0.25s ease; 
-            border-radius: 10px;
-            margin: 2px 0;
+            display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; align-items: center; padding: 12px 0; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.2s ease;
         }
         .day-row:last-child { border-bottom: none; }
-        .day-row:hover { 
-            background: rgba(0, 229, 255, 0.08);
-            transform: translateX(3px);
-        }
-        .day-row:active { 
-            transform: scale(0.98); 
-            background: rgba(0, 229, 255, 0.15); 
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-        }
         
-        .day-name { font-weight: 700; font-size: 14px; text-align: left; }
-        .day-icon { font-size: 26px; text-align: center; filter: drop-shadow(0 0 8px rgba(255,255,255,0.4)); }
+        .day-name { font-weight: 600; font-size: 14px; text-align: left; }
+        .day-icon { font-size: 24px; text-align: center; }
         .day-temp { font-weight: 800; font-size: 15px; text-align: center; color: var(--accent-color);}
-        .day-desc { color: var(--text-muted); font-size: 13px; text-align: right; font-weight: 500; }
+        .day-desc { color: var(--text-muted); font-size: 13px; text-align: right; }
 
-        .footer { 
-            text-align: center; 
-            padding: 30px 20px; 
-            font-size: 11px; 
-            color: var(--text-muted);
-            position: relative;
-            z-index: 1;
-        }
-        .footer p:first-child {
-            background: linear-gradient(135deg, #00e5ff 0%, #8a2be2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
+        .footer { text-align: center; padding: 30px 20px; font-size: 11px; color: var(--text-muted); }
+        iframe { width: 100%; height: 350px; border: none; border-radius: 16px; }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
+        .modal-content { background: #0f172a; border: 1px solid var(--accent-color); padding: 25px; border-radius: 20px; max-width: 500px; width: 100%; }
+        .btn-close { background: rgba(248, 81, 73, 0.2); color: #fca5a5; border: 1px solid rgba(248, 81, 73, 0.4); padding: 14px; border-radius: 12px; cursor: pointer; width: 100%; font-weight: 800; margin-top: 20px; font-family: inherit; }
         
-        .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(15px); } 
-            to { opacity: 1; transform: translateY(0); } 
-        }
-        
-        iframe { width: 100%; height: 350px; border: none; border-radius: 14px; }
+        /* АСТРО-КАРТОЧКИ */
+        .astro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .astro-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; text-align: center; }
+        .astro-icon { font-size: 32px; margin-bottom: 5px; }
+        .astro-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px;}
+        .astro-value { font-size: 16px; font-weight: 800; color: var(--accent-color); }
 
-        .search-box { position: relative; margin-bottom: 15px; }
-        .search-input {
-            width: 100%;
-            padding: 14px 18px 14px 45px;
-            background: rgba(20, 30, 48, 0.7);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 600;
-            outline: none;
-            box-sizing: border-box;
-            transition: all 0.3s ease;
-        }
-        .search-input:focus { 
-            border-color: var(--accent-color); 
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-            background: rgba(20, 30, 48, 0.9);
-        }
-        .search-input::placeholder { color: var(--text-muted); }
-        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px; opacity: 0.6; }
-        .search-results { margin-top: 10px; max-height: 400px; overflow-y: auto; }
-        .city-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 14px 16px; 
-            background: rgba(20, 30, 48, 0.5);
-            border: 1px solid var(--border-color); 
-            border-radius: 12px; 
-            margin-bottom: 8px;
-            cursor: pointer; 
-            transition: all 0.25s ease;
-        }
-        .city-item:hover { 
-            border-color: rgba(0, 229, 255, 0.5); 
-            background: rgba(0, 229, 255, 0.08);
-            transform: translateX(3px);
-        }
-        .city-item:active { transform: scale(0.98); }
-        .city-name { font-weight: 700; font-size: 14px; }
-        .city-temp { font-weight: 800; font-size: 16px; color: var(--accent-color); min-width: 60px; text-align: right; }
-        .city-temp.loading { color: var(--text-muted); font-size: 12px; }
-        .no-results { text-align: center; padding: 20px; color: var(--text-muted); font-size: 13px; }
-        .cities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .last-update { text-align: center; font-size: 10px; color: var(--text-muted); margin-top: 10px; }
-
-        /* Кастомный скроллбар */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
-        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 3px; }
+        /* МИНИ-ПРОГНОЗ В РАЙОНЕ */
+        .district-forecast { margin-top: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 10px; width: 100%; box-sizing: border-box;}
+        .district-day { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .district-day:last-child { border: none; }
+        .district-rain { color: #00e5ff; font-weight: 600;}
     </style>
 </head>
 <body>
 
+    <input type="radio" name="tabs" id="tab1" checked>
+    <input type="radio" name="tabs" id="tab2">
+    <input type="radio" name="tabs" id="tab3">
+    <input type="radio" name="tabs" id="tab4">
+
     <header class="header">
-        <span class="snow-icon">❄️</span>
+        <div style="font-size: 45px; margin-bottom: 5px; filter: drop-shadow(0 0 20px #00e5ff);">❄️</div>
         <h1>Метеодневник Шурышкар</h1>
-        <p>Шурышкарский район • Сводка на: <span style="color: #00e5ff; font-weight: 700;">10 дек, 14:00</span></p>
+        <p>Обновлено: <span id="last-update" style="color: #00e5ff;">Загрузка...</span></p>
     </header>
 
-    <nav class="tab-menu">
-        <button class="tab-btn active" data-tab="main">Погода</button>
-        <button class="tab-btn" data-tab="district">Район</button>
-        <button class="tab-btn" data-tab="map">Радар</button>
-        <button class="tab-btn" data-tab="info">Инфо</button>
-    </nav>
+    <div class="tab-menu">
+        <label for="tab1" class="tab-btn">Погода</label>
+        <label for="tab2" class="tab-btn">Район</label>
+        <label for="tab3" class="tab-btn">Радар</label>
+        <label for="tab4" class="tab-btn">Инфо</label>
+    </div>
 
-    <div class="container">
+    <div class="content-wrapper">
         
-        <div id="tab-main" class="tab-content active">
+        <!-- ВКЛАДКА 1: ПОГОДА (АВТОМАТИЧЕСКАЯ) -->
+        <div id="content1" class="tab-content">
             <div class="alert">
                 <div class="alert-icon">🚨</div>
-                <div class="alert-text">Внимание: Аномальные морозы до -35°C!</div>
+                <div class="alert-text">Внимание: ГОЛОЛЕДНО-ИЗМОРОЗЕВОЕ ОТЛОЖЕНИЕ!</div>
             </div>
             
             <div class="grid">
-                <div class="card" style="grid-column: span 2; padding: 28px;">
-                    <div class="card-title">Температура воздуха</div>
-                    <p class="card-value" style="font-size: 52px;">-22 °C</p>
-                    <div class="card-sub">Ощущается как -30 °C</div>
+                <div class="card" style="grid-column: span 2; padding: 25px;">
+                    <div class="card-title">Температура в Шурышкарах</div>
+                    <p class="card-value" id="main-temp" style="font-size: 48px;">...</p>
+                    <div class="card-sub" id="main-feels">Загрузка данных...</div>
                 </div>
+                
                 <div class="card">
                     <div class="card-title">Ветер</div>
-                    <p class="card-value">4 м/с</p>
-                    <div class="card-sub">Северо-Западный</div>
+                    <p class="card-value" id="main-wind">...</p>
                 </div>
+                
                 <div class="card">
                     <div class="card-title">Давление</div>
-                    <p class="card-value">1012 гПа</p>
+                    <p class="card-value" id="main-pressure">...</p>
                 </div>
+                
                 <div class="card">
                     <div class="card-title">Влажность</div>
-                    <p class="card-value">78 %</p>
+                    <p class="card-value" id="main-humidity">...</p>
                 </div>
+                
                 <div class="card">
                     <div class="card-title">Осадки</div>
-                    <p class="card-value">0.0 мм</p>
+                    <p class="card-value" id="main-precip">...</p>
                 </div>
             </div>
             
+            <!-- АВТОМАТИЧЕСКИЙ ПРОГНОЗ НА 5 ДНЕЙ -->
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
-                
-                <div class="day-row">
-                    <div class="day-name">Пт, 11 дек</div>
-                    <div class="day-icon">☀️</div>
-                    <div class="day-temp">-20° / -24°</div>
-                    <div class="day-desc">Ясно</div>
-                </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Сб, 12 дек</div>
-                    <div class="day-icon">☀️</div>
-                    <div class="day-temp">-22° / -25°</div>
-                    <div class="day-desc">Ясно</div>
-                </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Вс, 13 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-10° / -23°</div>
-                    <div class="day-desc">Малообл.</div>
-                </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Пн, 14 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-10° / -12°</div>
-                    <div class="day-desc">Малообл.</div>
-                </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Вт, 15 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-13° / -20°</div>
-                    <div class="day-desc">Малообл.</div>
+                <div id="main-forecast-container">
+                    <p style="text-align: center; color: #94a3b8;">Загрузка...</p>
                 </div>
             </div>
         </div>
 
-        <div id="tab-district" class="tab-content">
+        <!-- ВКЛАДКА 2: РАЙОН -->
+        <div id="content2" class="tab-content">
             <div class="forecast">
-                <h2>Шурышкарский район</h2>
-                <div class="cities-grid">
-                    <div class="card">
+                <h2>Погода в районе</h2>
+                <p style="text-align: center; font-size: 12px; color: #94a3b8; margin-bottom: 15px;">Данные обновляются автоматически. Нажми для графика.</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="card" onclick="showChart('muzhi', 'Мужи', 65.39, 64.69)">
                         <div class="card-title">Мужи</div>
-                        <p id="temp-muzhi" class="card-value" style="font-size: 20px;">--°C</p>
+                        <p class="card-value" id="temp-muzhi" style="font-size: 20px;">...</p>
+                        <div class="district-forecast" id="forecast-muzhi"></div>
                     </div>
-                    <div class="card">
+                    <div class="card" onclick="showChart('ovgort', 'Овгорт', 64.96, 64.07)">
                         <div class="card-title">Овгорт</div>
-                        <p id="temp-ovgort" class="card-value" style="font-size: 20px;">--°C</p>
+                        <p class="card-value" id="temp-ovgort" style="font-size: 20px;">...</p>
+                        <div class="district-forecast" id="forecast-ovgort"></div>
                     </div>
-                    <div class="card">
+                    <div class="card" onclick="showChart('lophari', 'Лопхари', 65.05, 65.85)">
                         <div class="card-title">Лопхари</div>
-                        <p id="temp-lopkhari" class="card-value" style="font-size: 20px;">--°C</p>
+                        <p class="card-value" id="temp-lophari" style="font-size: 20px;">...</p>
+                        <div class="district-forecast" id="forecast-lophari"></div>
                     </div>
-                    <div class="card" style="border-color: var(--accent-color); background: rgba(0,229,255,0.08);">
+                    <div class="card" onclick="showChart('shuryshkary', 'Шурышкары', 65.90, 65.35)" style="border-color: var(--accent-color); box-shadow: 0 0 15px rgba(0,229,255,0.1);">
                         <div class="card-title" style="color: var(--accent-color);">Шурышкары</div>
-                        <p id="temp-shuryshkary" class="card-value" style="font-size: 20px;">--°C</p>
+                        <p class="card-value" id="temp-shuryshkary" style="font-size: 20px;">...</p>
+                        <div class="district-forecast" id="forecast-shuryshkary"></div>
                     </div>
                 </div>
-            </div>
-
-            <div class="forecast">
-                <h2>🏘️ Сёла района</h2>
-                <div class="search-box">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="city-search" class="search-input" placeholder="Найти село..." autocomplete="off">
-                </div>
-                <div id="search-results" class="search-results">
-                    <div class="no-results">Нажмите на вкладку «Район», чтобы загрузить</div>
-                </div>
-                <div id="last-update" class="last-update"></div>
             </div>
         </div>
 
-        <div id="tab-map" class="tab-content">
+        <!-- ВКЛАДКА 3: КАРТА -->
+        <div id="content3" class="tab-content">
             <div class="forecast">
                 <h2>Радар осадков</h2>
                 <div style="margin-top: 15px;">
@@ -491,12 +242,138 @@
             </div>
         </div>
 
-        <div id="tab-info" class="tab-content">
+        <!-- ВКЛАДКА 4: ИНФО -->
+        <div id="content4" class="tab-content">
             <div class="forecast">
-                <h2>📖 Полезная информация</h2>
-                <div style="font-size: 14px; line-height: 1.7; color: #cbd5e1; margin-top: 15px;">
-                    <p><b style="color: #00e5ff;">Давление:</b> Норма для Шурышкара — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
-                    <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
-                    <p><b style="color: #00e5ff;">Одежд
+                <h2>🌙 Астрономия</h2>
+                <div class="astro-grid" style="margin-top: 15px;">
+                    <div class="astro-card">
+                        <div class="astro-icon" id="moonIcon">🌕</div>
+                        <div class="astro-title">Фаза луны</div>
+                        <div class="astro-value" id="moonPhase">Полнолуние</div>
+                    </div>
+                    <div class="astro-card">
+                        <div class="astro-icon">🌅</div>
+                        <div class="astro-title">Солнце</div>
+                        <div style="font-size: 12px; color: #cbd5e1; margin-top: 5px;">
+                            Восход: <span id="sunriseTime" style="font-weight: 800; color: #fbbf24;">...</span><br>
+                            Закат: <span id="sunsetTime" style="font-weight: 800; color: #f87171;">...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        
+            <div class="forecast">
+                <h2>ℹ️ О проекте</h2>
+                <div style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-top: 15px;">
+                    <p>Сайт создан для жителей села <b>Шурышкары</b>.</p>
+                    <p><b>Автор:</b> Турзай Максим</p>
+                    <p><b>Технологии:</b> HTML, CSS, GitHub Pages, Open-Meteo.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ГРАФИКА -->
+    <div id="chartModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="color: var(--accent-color); margin-top: 0; text-align: center; font-size: 18px;">График</h2>
+            <div style="height: 250px; width: 100%; margin-top: 15px;">
+                <canvas id="weatherChart"></canvas>
+            </div>
+            <button class="btn-close" onclick="closeChart()">Закрыть</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p style="color: var(--accent-color); font-weight: 800; margin-bottom: 5px; letter-spacing: 1px;">МЕТЕОДНЕВНИК ШУРЫШКАР</p>
+        <p>© 2026. Автор: Турзай Максим.</p>
+    </footer>
+
+    <script>
+        let myChart = null;
+        const shuryshkaryCoords = { lat: 65.90, lon: 65.35 };
+        const cities = {
+            'muzhi': { lat: 65.39, lon: 64.69 },
+            'ovgort': { lat: 64.96, lon: 64.07 },
+            'lophari': { lat: 65.05, lon: 65.85 },
+            'shuryshkary': shuryshkaryCoords
+        };
+
+        // Погодные коды
+        function getWeatherInfo(code) {
+            if (code === 0) return { icon: '☀️', desc: 'Ясно' };
+            if (code === 1 || code === 2) return { icon: '🌤️', desc: 'Малообл.' };
+            if (code === 3) return { icon: '☁️', desc: 'Облачно' };
+            if (code >= 45 && code <= 48) return { icon: '🌫️', desc: 'Туман' };
+            if (code >= 51 && code <= 67) return { icon: '🌧️', desc: 'Дождь' };
+            if (code >= 71 && code <= 77) return { icon: '🌨️', desc: 'Снег' };
+            if (code >= 80 && code <= 82) return { icon: '🌦️', desc: 'Ливень' };
+            if (code >= 85 && code <= 86) return { icon: '❄️', desc: 'Снегопад' };
+            if (code >= 95) return { icon: '⛈️', desc: 'Гроза' };
+            return { icon: '🌥️', desc: 'Переменно' };
+        }
+
+        // ЛУНА
+        function getMoonPhase() {
+            const now = new Date();
+            const lp = 2551443; 
+            const new_moon = new Date(1970, 0, 7, 20, 35, 0);
+            const phase = ((now.getTime() - new_moon.getTime()) / 1000) % lp;
+            const age = Math.floor(phase / (24 * 3600));
+            if (age < 1) return { icon: '🌑', name: 'Новолуние' };
+            if (age < 7) return { icon: '🌒', name: 'Молодая луна' };
+            if (age < 8) return { icon: '🌓', name: '1-я четверть' };
+            if (age < 14) return { icon: '🌔', name: 'Растущая луна' };
+            if (age < 15) return { icon: '🌕', name: 'Полнолуние' };
+            if (age < 21) return { icon: '🌖', name: 'Убывающая луна' };
+            if (age < 22) return { icon: '🌗', name: '3-я четверть' };
+            if (age < 29) return { icon: '🌘', name: 'Старая луна' };
+            return { icon: '🌑', name: 'Новолуние' };
+        }
+
+        // ЗАГРУЗКА ВСЕХ ДАННЫХ
+        async function fetchAllData() {
+            // Луна
+            const moon = getMoonPhase();
+            document.getElementById('moonIcon').textContent = moon.icon;
+            document.getElementById('moonPhase').textContent = moon.name;
+
+            // === ГЛАВНАЯ ВКЛАДКА (ШУРЫШКАРЫ) ===
+            try {
+                const resMain = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${shuryshkaryCoords.lat}&longitude=${shuryshkaryCoords.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,surface_pressure,precipitation,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto`);
+                const dataMain = await resMain.json();
+
+                // Карточки
+                document.getElementById('main-temp').textContent = `${Math.round(dataMain.current.temperature_2m)} °C`;
+                document.getElementById('main-feels').textContent = `Ощущается как ${Math.round(dataMain.current.apparent_temperature)} °C`;
+                document.getElementById('main-wind').textContent = `${Math.round(dataMain.current.wind_speed_10m)} м/с`;
+                document.getElementById('main-pressure').textContent = `${Math.round(dataMain.current.surface_pressure)} гПа`;
+                document.getElementById('main-humidity').textContent = `${dataMain.current.relative_humidity_2m} %`;
+                document.getElementById('main-precip').textContent = `${dataMain.current.precipitation} мм`;
+
+                // Время обновления
+                const now = new Date();
+                document.getElementById('last-update').textContent = now.toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+                // Прогноз на 5 дней
+                let forecastHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    const date = new Date(dataMain.daily.time[i]);
+                    const dayName = date.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric' });
+                    const weather = getWeatherInfo(dataMain.daily.weather_code[i]);
+                    
+                    forecastHTML += `
+                        <div class="day-row">
+                            <div class="day-name">${dayName}</div>
+                            <div class="day-icon">${weather.icon}</div>
+                            <div class="day-temp">${Math.round(dataMain.daily.temperature_2m_max[i])}° / ${Math.round(dataMain.daily.temperature_2m_min[i])}°</div>
+                            <div class="day-desc">${weather.desc}</div>
+                        </div>
+                    `;
+                }
+                document.getElementById('main-forecast-container').innerHTML = forecastHTML;
+
+                // Восход/Закат
+   
