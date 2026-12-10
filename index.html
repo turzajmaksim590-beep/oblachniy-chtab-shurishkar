@@ -101,7 +101,7 @@
         }
         .forecast h2 { margin: 0 0 15px 0; font-size: 15px; font-weight: 800; text-align: center; text-transform: uppercase; color: #fff;}
         
-        /* АВТО-ПРОГНОЗ НА ГЛАВНОЙ */
+        /* ПРОГНОЗ */
         .day-row { 
             display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; align-items: center; padding: 12px 0; 
             border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.2s ease;
@@ -112,6 +112,12 @@
         .day-icon { font-size: 24px; text-align: center; }
         .day-temp { font-weight: 800; font-size: 15px; text-align: center; color: var(--accent-color);}
         .day-desc { color: var(--text-muted); font-size: 13px; text-align: right; }
+
+        /* РАЙОН */
+        .district-forecast { margin-top: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 10px; width: 100%; box-sizing: border-box;}
+        .district-day { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .district-day:last-child { border: none; }
+        .district-rain { color: #00e5ff; font-weight: 600;}
 
         .footer { text-align: center; padding: 30px 20px; font-size: 11px; color: var(--text-muted); }
         iframe { width: 100%; height: 350px; border: none; border-radius: 16px; }
@@ -127,12 +133,6 @@
         .astro-icon { font-size: 32px; margin-bottom: 5px; }
         .astro-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px;}
         .astro-value { font-size: 16px; font-weight: 800; color: var(--accent-color); }
-
-        /* МИНИ-ПРОГНОЗ В РАЙОНЕ */
-        .district-forecast { margin-top: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 10px; width: 100%; box-sizing: border-box;}
-        .district-day { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .district-day:last-child { border: none; }
-        .district-rain { color: #00e5ff; font-weight: 600;}
     </style>
 </head>
 <body>
@@ -145,7 +145,7 @@
     <header class="header">
         <div style="font-size: 45px; margin-bottom: 5px; filter: drop-shadow(0 0 20px #00e5ff);">❄️</div>
         <h1>Метеодневник Шурышкар</h1>
-        <p>Обновлено: <span id="last-update" style="color: #00e5ff;">Загрузка...</span></p>
+        <p>Обновлено: <span style="color: #00e5ff;">10 дек, 14:00</span></p>
     </header>
 
     <div class="tab-menu">
@@ -157,55 +157,84 @@
 
     <div class="content-wrapper">
         
-        <!-- ВКЛАДКА 1: ПОГОДА (АВТОМАТИЧЕСКАЯ) -->
+        <!-- ВКЛАДКА 1: ПОГОДА (РУЧНАЯ) -->
         <div id="content1" class="tab-content">
             <div class="alert">
                 <div class="alert-icon">🚨</div>
-                <div class="alert-text">Внимание: ГОЛОЛЕДНО-ИЗМОРОЗЕВОЕ ОТЛОЖЕНИЕ!</div>
+                <div class="alert-text">Внимание: Аномальные морозы до -35°C!</div>
             </div>
             
             <div class="grid">
                 <div class="card" style="grid-column: span 2; padding: 25px;">
-                    <div class="card-title">Температура в Шурышкарах</div>
-                    <p class="card-value" id="main-temp" style="font-size: 48px;">...</p>
-                    <div class="card-sub" id="main-feels">Загрузка данных...</div>
+                    <div class="card-title">Температура воздуха</div>
+                    <!-- Меняй цифру тут -->
+                    <p class="card-value" style="font-size: 48px;">-22 °C</p>
+                    <div class="card-sub">Ощущается как -30 °C</div>
                 </div>
                 
                 <div class="card">
                     <div class="card-title">Ветер</div>
-                    <p class="card-value" id="main-wind">...</p>
+                    <p class="card-value">4 м/с</p>
+                    <div class="card-sub">Западный</div>
                 </div>
                 
                 <div class="card">
                     <div class="card-title">Давление</div>
-                    <p class="card-value" id="main-pressure">...</p>
+                    <p class="card-value">1012</p>
                 </div>
                 
                 <div class="card">
                     <div class="card-title">Влажность</div>
-                    <p class="card-value" id="main-humidity">...</p>
+                    <p class="card-value">78 %</p>
                 </div>
                 
                 <div class="card">
                     <div class="card-title">Осадки</div>
-                    <p class="card-value" id="main-precip">...</p>
+                    <p class="card-value">0.0 мм</p>
                 </div>
             </div>
             
-            <!-- АВТОМАТИЧЕСКИЙ ПРОГНОЗ НА 5 ДНЕЙ -->
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
-                <div id="main-forecast-container">
-                    <p style="text-align: center; color: #94a3b8;">Загрузка...</p>
+                <!-- Меняй дни, иконки, температуру и описание тут -->
+                <div class="day-row">
+                    <div class="day-name">Пт, 11 дек</div>
+                    <div class="day-icon">☀️</div>
+                    <div class="day-temp">-20° / -23°</div>
+                    <div class="day-desc">Ясно</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-name">Сб, 12 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-20° / -25°</div>
+                    <div class="day-desc">Малообл.</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-name">Вс, 13 дек</div>
+                    <div class="day-icon">🌥️</div>
+                    <div class="day-temp">-10° / -23°</div>
+                    <div class="day-desc">Облачно</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-name">Пн, 14 дек</div>
+                    <div class="day-icon">☁️</div>
+                    <div class="day-temp">-9° / -12°</div>
+                    <div class="day-desc">Облачно</div>
+                </div>
+                <div class="day-row">
+                    <div class="day-name">Вт, 15 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-13° / -19°</div>
+                    <div class="day-desc">Малообл.</div>
                 </div>
             </div>
         </div>
 
-        <!-- ВКЛАДКА 2: РАЙОН -->
+        <!-- ВКЛАДКА 2: РАЙОН (АВТОМАТИЧЕСКИЙ) -->
         <div id="content2" class="tab-content">
             <div class="forecast">
                 <h2>Погода в районе</h2>
-                <p style="text-align: center; font-size: 12px; color: #94a3b8; margin-bottom: 15px;">Данные обновляются автоматически. Нажми для графика.</p>
+                <p style="text-align: center; font-size: 12px; color: #94a3b8; margin-bottom: 15px;">Данные обновляются автоматически.</p>
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="card" onclick="showChart('muzhi', 'Мужи', 65.39, 64.69)">
@@ -293,27 +322,12 @@
 
     <script>
         let myChart = null;
-        const shuryshkaryCoords = { lat: 65.90, lon: 65.35 };
         const cities = {
             'muzhi': { lat: 65.39, lon: 64.69 },
             'ovgort': { lat: 64.96, lon: 64.07 },
             'lophari': { lat: 65.05, lon: 65.85 },
-            'shuryshkary': shuryshkaryCoords
+            'shuryshkary': { lat: 65.90, lon: 65.35 }
         };
-
-        // Погодные коды
-        function getWeatherInfo(code) {
-            if (code === 0) return { icon: '☀️', desc: 'Ясно' };
-            if (code === 1 || code === 2) return { icon: '🌤️', desc: 'Малообл.' };
-            if (code === 3) return { icon: '☁️', desc: 'Облачно' };
-            if (code >= 45 && code <= 48) return { icon: '🌫️', desc: 'Туман' };
-            if (code >= 51 && code <= 67) return { icon: '🌧️', desc: 'Дождь' };
-            if (code >= 71 && code <= 77) return { icon: '🌨️', desc: 'Снег' };
-            if (code >= 80 && code <= 82) return { icon: '🌦️', desc: 'Ливень' };
-            if (code >= 85 && code <= 86) return { icon: '❄️', desc: 'Снегопад' };
-            if (code >= 95) return { icon: '⛈️', desc: 'Гроза' };
-            return { icon: '🌥️', desc: 'Переменно' };
-        }
 
         // ЛУНА
         function getMoonPhase() {
@@ -333,47 +347,45 @@
             return { icon: '🌑', name: 'Новолуние' };
         }
 
-        // ЗАГРУЗКА ВСЕХ ДАННЫХ
-        async function fetchAllData() {
-            // Луна
+        // ЗАГРУЗКА ТОЛЬКО ДЛЯ РАЙОНА И АСТРО
+        async function fetchDistrictData() {
             const moon = getMoonPhase();
             document.getElementById('moonIcon').textContent = moon.icon;
             document.getElementById('moonPhase').textContent = moon.name;
 
-            // === ГЛАВНАЯ ВКЛАДКА (ШУРЫШКАРЫ) ===
-            try {
-                const resMain = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${shuryshkaryCoords.lat}&longitude=${shuryshkaryCoords.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,surface_pressure,precipitation,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto`);
-                const dataMain = await resMain.json();
-
-                // Карточки
-                document.getElementById('main-temp').textContent = `${Math.round(dataMain.current.temperature_2m)} °C`;
-                document.getElementById('main-feels').textContent = `Ощущается как ${Math.round(dataMain.current.apparent_temperature)} °C`;
-                document.getElementById('main-wind').textContent = `${Math.round(dataMain.current.wind_speed_10m)} м/с`;
-                document.getElementById('main-pressure').textContent = `${Math.round(dataMain.current.surface_pressure)} гПа`;
-                document.getElementById('main-humidity').textContent = `${dataMain.current.relative_humidity_2m} %`;
-                document.getElementById('main-precip').textContent = `${dataMain.current.precipitation} мм`;
-
-                // Время обновления
-                const now = new Date();
-                document.getElementById('last-update').textContent = now.toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-                // Прогноз на 5 дней
-                let forecastHTML = '';
-                for (let i = 0; i < 5; i++) {
-                    const date = new Date(dataMain.daily.time[i]);
-                    const dayName = date.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric' });
-                    const weather = getWeatherInfo(dataMain.daily.weather_code[i]);
+            for (const [city, coords] of Object.entries(cities)) {
+                try {
+                    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto`);
+                    const data = await res.json();
                     
-                    forecastHTML += `
-                        <div class="day-row">
-                            <div class="day-name">${dayName}</div>
-                            <div class="day-icon">${weather.icon}</div>
-                            <div class="day-temp">${Math.round(dataMain.daily.temperature_2m_max[i])}° / ${Math.round(dataMain.daily.temperature_2m_min[i])}°</div>
-                            <div class="day-desc">${weather.desc}</div>
-                        </div>
-                    `;
-                }
-                document.getElementById('main-forecast-container').innerHTML = forecastHTML;
+                    document.getElementById(`temp-${city}`).textContent = `${Math.round(data.current.temperature_2m)}°C`;
+                    
+                    let districtHTML = '';
+                    for (let i = 0; i < 5; i++) {
+                        const date = new Date(data.daily.time[i]);
+                        const dayName = date.toLocaleDateString('ru-RU', { weekday: 'short' });
+                        const prob = data.daily.precipitation_probability_max[i];
+                        const maxT = Math.round(data.daily.temperature_2m_max[i]);
+                        const minT = Math.round(data.daily.temperature_2m_min[i]);
 
-                // Восход/Закат
-   
+                        districtHTML += `
+                            <div class="district-day">
+                                <span>${dayName}</span>
+                                <span>${maxT}° / ${minT}°</span>
+                                <span class="district-rain">${prob}% 💧</span>
+                            </div>
+                        `;
+                    }
+                    document.getElementById(`forecast-${city}`).innerHTML = districtHTML;
+
+                    if (city === 'shuryshkary') {
+                        document.getElementById('sunriseTime').textContent = new Date(data.daily.sunrise[0]).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                        document.getElementById('sunsetTime').textContent = new Date(data.daily.sunset[0]).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                    }
+                } catch (e) { document.getElementById(`temp-${city}`).textContent = "Ошибка"; }
+            }
+        }
+
+        // ГРАФИК
+        async function showChart(cityKey, cityName, lat, lon) {
+            document.getElementById('mo
