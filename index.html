@@ -103,11 +103,7 @@
         
         iframe { width: 100%; height: 350px; border: none; border-radius: 12px; }
 
-        /* ===== СТИЛИ ДЛЯ ПОИСКА ===== */
-        .search-box {
-            position: relative;
-            margin-bottom: 15px;
-        }
+        .search-box { position: relative; margin-bottom: 15px; }
         .search-input {
             width: 100%;
             padding: 14px 18px 14px 45px;
@@ -122,67 +118,24 @@
             box-sizing: border-box;
             transition: 0.3s;
         }
-        .search-input:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-        }
+        .search-input:focus { border-color: var(--accent-color); box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
         .search-input::placeholder { color: var(--text-muted); }
-        .search-icon {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 18px;
-            opacity: 0.6;
-        }
-        .search-results {
-            margin-top: 10px;
-            max-height: 400px;
-            overflow-y: auto;
-        }
+        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px; opacity: 0.6; }
+        .search-results { margin-top: 10px; max-height: 400px; overflow-y: auto; }
         .city-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 15px;
-            background: rgba(20, 30, 48, 0.4);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            transition: 0.2s;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 15px; background: rgba(20, 30, 48, 0.4);
+            border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 8px;
+            cursor: pointer; transition: 0.2s;
         }
-        .city-item:hover {
-            border-color: rgba(0, 229, 255, 0.4);
-            background: rgba(0, 229, 255, 0.05);
-        }
+        .city-item:hover { border-color: rgba(0, 229, 255, 0.4); background: rgba(0, 229, 255, 0.05); }
         .city-item:active { transform: scale(0.98); }
         .city-name { font-weight: 600; font-size: 14px; }
-        .city-temp { 
-            font-weight: 800; 
-            font-size: 16px; 
-            color: var(--accent-color);
-            min-width: 60px;
-            text-align: right;
-        }
+        .city-temp { font-weight: 800; font-size: 16px; color: var(--accent-color); min-width: 60px; text-align: right; }
         .city-temp.loading { color: var(--text-muted); font-size: 12px; }
-        .no-results {
-            text-align: center;
-            padding: 20px;
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-        .cities-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        .last-update {
-            text-align: center;
-            font-size: 10px;
-            color: var(--text-muted);
-            margin-top: 10px;
-        }
+        .no-results { text-align: center; padding: 20px; color: var(--text-muted); font-size: 13px; }
+        .cities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .last-update { text-align: center; font-size: 10px; color: var(--text-muted); margin-top: 10px; }
     </style>
 </head>
 <body>
@@ -202,12 +155,10 @@
 
     <div class="container">
         
-        <!-- ВКЛАДКА 1: ПОГОДА (статичная) -->
         <div id="tab-main" class="tab-content active">
-            
             <div class="alert">
                 <div class="alert-icon">🚨</div>
-                <div class="alert-text">Внимание: гололедно изморозевое отложение!</div>
+                <div class="alert-text">Внимание: Аномальные морозы до -35°C!</div>
             </div>
             
             <div class="grid">
@@ -216,30 +167,26 @@
                     <p class="card-value" style="font-size: 48px;">-22 °C</p>
                     <div class="card-sub">Ощущается как -27 °C</div>
                 </div>
-                
                 <div class="card">
                     <div class="card-title">Ветер</div>
-                    <p class="card-value">5 м/с</p>
+                    <p class="card-value">4 м/с</p>
                     <div class="card-sub">Юго-западный</div>
                 </div>
-                
                 <div class="card">
                     <div class="card-title">Давление</div>
                     <p class="card-value">1012 гПа</p>
                 </div>
-                
                 <div class="card">
                     <div class="card-title">Влажность</div>
                     <p class="card-value">78 %</p>
                 </div>
-                
                 <div class="card">
                     <div class="card-title">Осадки</div>
                     <p class="card-value">0.0 мм</p>
                 </div>
             </div>
             
-            <!-- ===== ПРОГНОЗ НА 5 ДНЕЙ (СТАТИЧНЫЙ - ТЫ САМ МЕНЯЕШЬ) ===== -->
+            <!-- ===== ПРОГНОЗ НА 5 ДНЕЙ (ТВОЙ) ===== -->
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
                 
@@ -272,7 +219,7 @@
                 </div>
                 
                 <div class="day-row">
-                    <div class="day-name">Вт, 13 дек</div>
+                    <div class="day-name">Вт, 15 дек</div>
                     <div class="day-icon">🌤️</div>
                     <div class="day-temp">-13° / -20°</div>
                     <div class="day-desc">Малообл.</div>
@@ -280,10 +227,7 @@
             </div>
         </div>
 
-        <!-- ВКЛАДКА 2: РАЙОН -->
         <div id="tab-district" class="tab-content">
-            
-            <!-- Главные сёла -->
             <div class="forecast">
                 <h2>Шурышкарский район</h2>
                 <div class="cities-grid">
@@ -306,23 +250,19 @@
                 </div>
             </div>
 
-            <!-- Все 7 сёл района -->
             <div class="forecast">
                 <h2>🏘️ Сёла района</h2>
-                
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
                     <input type="text" id="city-search" class="search-input" placeholder="Найти село..." autocomplete="off">
                 </div>
-
                 <div id="search-results" class="search-results">
-                    <div class="no-results">Нажмите на вкладку, чтобы загрузить</div>
+                    <div class="no-results">Нажмите на вкладку «Район», чтобы загрузить</div>
                 </div>
                 <div id="last-update" class="last-update"></div>
             </div>
         </div>
 
-        <!-- ВКЛАДКА 3: КАРТА -->
         <div id="tab-map" class="tab-content">
             <div class="forecast">
                 <h2>Радар осадков</h2>
@@ -332,17 +272,15 @@
             </div>
         </div>
 
-        <!-- ВКЛАДКА 4: ИНФО -->
         <div id="tab-info" class="tab-content">
             <div class="forecast">
                 <h2>📖 Полезная информация</h2>
                 <div style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-top: 15px;">
-                    <p><b>Давление:</b> Норма для Шурышкар — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
+                    <p><b>Давление:</b> Норма для Шурышкара — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
                     <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
                     <p><b>Одежда:</b> При температуре ниже -25°C обязательно надевайте термобелье и пуховик.</p>
                 </div>
             </div>
-            
             <div class="forecast" style="border-left: 4px solid #f87171;">
                 <h2 style="color: #f87171;">🚨 Совет от МЧС</h2>
                 <ul style="font-size: 14px; color: #cbd5e1; line-height: 1.8; padding-left: 20px; margin-top: 15px;">
@@ -361,15 +299,6 @@
     </footer>
 
     <script>
-        // ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК =====
-        function openTab(tabName, btn) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.getElementById('tab-' + tabName).classList.add('active');
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-
-        // ===== 7 СЁЛ ШУРЫШКАРСКОГО РАЙОНА =====
         const shuryshkarVillages = [
             { name: 'Мужи', lat: 65.40, lon: 64.71 },
             { name: 'Шурышкары', lat: 65.90, lon: 65.35 },
@@ -380,7 +309,6 @@
             { name: 'Сыня', lat: 65.10, lon: 65.40 }
         ];
 
-        // ===== КЭШ =====
         const CACHE_KEY = 'weather_cache';
         const CACHE_TIME = 10 * 60 * 1000;
 
@@ -400,7 +328,6 @@
             } catch (e) {}
         }
 
-        // ===== BATCH-ЗАПРОС =====
         async function loadAllCitiesBatch(cities) {
             const lats = cities.map(c => c.lat).join(',');
             const lons = cities.map(c => c.lon).join(',');
@@ -417,7 +344,6 @@
             return temps;
         }
 
-        // ===== ЗАГРУЗКА 4 ГЛАВНЫХ СЁЛ =====
         async function updateDistrictVillages() {
             const villages = [
                 { name: 'Мужи', lat: 65.40, lon: 64.71, id: 'temp-muzhi' },
@@ -447,18 +373,45 @@
             }
         }
 
-        // ===== ПОИСК ПО 7 СЁЛАМ =====
-        const searchInput = document.getElementById('city-search');
-        let searchTimeout;
+        function renderVillageList(villages) {
+            const container = document.getElementById('search-results');
+            container.innerHTML = villages.map(v => `
+                <div class="city-item" data-name="${v.name}">
+                    <div class="city-name">${v.name}</div>
+                    <div class="city-temp loading">загрузка...</div>
+                </div>
+            `).join('');
 
-        searchInput.addEventListener('input', (e) => {
-            clearTimeout(searchTimeout);
-            const query = e.target.value.toLowerCase().trim();
+            loadAllCitiesBatch(villages).then(temps => {
+                villages.forEach(v => {
+                    const item = container.querySelector(`[data-name="${v.name}"]`);
+                    if (item) {
+                        const tempEl = item.querySelector('.city-temp');
+                        const temp = temps[v.name];
+                        if (tempEl) {
+                            tempEl.innerText = temp !== undefined ? `${temp}°C` : '—';
+                            tempEl.classList.remove('loading');
+                        }
+                    }
+                });
+                const now = new Date();
+                document.getElementById('last-update').innerText = `Обновлено: ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            }).catch(err => {
+                console.error('Ошибка поиска:', err);
+                container.querySelectorAll('.city-temp').forEach(el => {
+                    el.innerText = 'ошибка';
+                    el.classList.remove('loading');
+                });
+            });
+        }
 
-            searchTimeout = setTimeout(() => {
-                if (query.length < 2) {
-                    renderVillageList(shuryshkarVillages);
-                    return;
-                }
+        function openTab(tabName, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            const tab = document.getElementById('tab-' + tabName);
+            if (tab) tab.classList.add('active');
+            if (btn) btn.classList.add('active');
 
-                const filtered = shuryshkarVillages.fi
+            if (tabName === 'district') {
+                renderVillageList(shuryshkarVill
