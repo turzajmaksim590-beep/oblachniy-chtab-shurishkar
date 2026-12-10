@@ -8,15 +8,13 @@
     <!-- ⚠️ ВСТАВЬ СЮДА СВОЙ КОД ОТ GOOGLE -->
     <meta name="google-site-verification" content="U_5Z_mJM4WUaxDQPNpMZsO3CUpyvYiKs6YUr8jOOphE" />
     
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
         
         :root {
             --bg-color: #050a14;
-            --card-bg: rgba(20, 30, 48, 0.6);
-            --border-color: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(20, 30, 48, 0.5);
+            --border-color: rgba(255, 255, 255, 0.08);
             --accent-color: #00e5ff;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
@@ -30,156 +28,92 @@
                 radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.05) 0%, transparent 40%);
             background-attachment: fixed;
             color: var(--text-main); 
-            margin: 0; 
-            padding: 0; 
-            min-height: 100vh;
-            transition: background 1s ease;
+            margin: 0; padding: 0; min-height: 100vh;
             overflow-x: hidden;
         }
 
-        #frost-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            pointer-events: none; z-index: 9999; opacity: 0; transition: opacity 2s ease;
-            box-shadow: inset 0 0 100px rgba(0, 229, 255, 0.5);
-            border: 10px solid rgba(255,255,255,0.1);
-            border-radius: 20px;
-        }
-
-        .header { 
-            padding: 20px 15px; 
-            text-align: center; 
-            position: relative;
-            z-index: 10;
-        }
-        .header h1 { 
-            margin: 0; font-size: 22px; font-weight: 800;
-            letter-spacing: -0.5px;
-            text-shadow: 0 0 20px rgba(255,255,255,0.2);
-        }
-        
-        #header-weather-icon {
-            font-size: 45px; display: block; margin-bottom: 5px;
-            filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.6));
-            animation: float 4s ease-in-out infinite;
-        }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
+        .header { padding: 20px 15px; text-align: center; }
+        .header h1 { margin: 0; font-size: 22px; font-weight: 800; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
         .header p { margin: 5px 0 0 0; font-size: 12px; color: var(--text-muted); }
         
-        .refresh-btn { 
-            position: absolute; right: 15px; top: 15px; 
-            background: var(--card-bg); border: 1px solid var(--border-color); 
-            color: var(--accent-color); width: 36px; height: 36px;
-            border-radius: 50%; cursor: pointer; font-size: 16px; 
-            display: flex; justify-content: center; align-items: center;
-            backdrop-filter: blur(10px);
-            transition: 0.3s;
-        }
-        .refresh-btn:hover { transform: rotate(180deg); background: rgba(0, 229, 255, 0.1); }
-        
-        /* Меню, которое точно влезает и нажимается */
+        /* Красивое и кликабельное меню */
         .tab-menu { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            background: var(--card-bg); 
-            backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color); 
-            margin-bottom: 20px; 
-            position: sticky; top: 0; z-index: 100;
-            padding: 5px;
+            display: flex; flex-wrap: wrap; justify-content: center; 
+            background: var(--card-bg); backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); 
+            margin-bottom: 20px; position: sticky; top: 0; z-index: 100; padding: 5px;
         }
         .tab-btn { 
             background: none; border: none; color: var(--text-muted); 
-            padding: 12px 15px; font-weight: 600; font-size: 13px; font-family: inherit;
-            cursor: pointer; transition: 0.3s;
-            border-radius: 8px; margin: 2px;
+            padding: 12px 18px; font-weight: 600; font-size: 13px; font-family: inherit;
+            cursor: pointer; border-radius: 8px; margin: 2px; transition: 0.3s;
         }
-        .tab-btn:hover { background: rgba(255, 255, 255, 0.05); }
-        .tab-btn.active { 
-            color: #000; 
-            background: var(--accent-color); 
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
-        }
+        .tab-btn.active { color: #000; background: var(--accent-color); box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
 
         .container { max-width: 600px; margin: 0 auto; padding: 0 15px 40px; }
         
-        .alert { 
-            background: var(--card-bg); border: 1px solid var(--border-color); 
-            border-radius: 12px; padding: 15px; margin-bottom: 20px; 
-            display: flex; align-items: center; gap: 15px; backdrop-filter: blur(20px);
-        }
+        .alert { background: rgba(248, 81, 73, 0.1); border: 1px solid rgba(248, 81, 73, 0.3); border-radius: 12px; padding: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
         .alert-icon { font-size: 24px; }
-        .alert-text { font-size: 13px; font-weight: 600; }
+        .alert-text { font-size: 14px; font-weight: 600; color: #f87171; }
 
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        
+        /* КАРТОЧКИ С ЭФФЕКТОМ СВЕЧЕНИЯ ПРИ НАЖАТИИ */
         .card { 
-            background: var(--card-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color); border-radius: 14px; padding: 15px; 
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; 
             display: flex; flex-direction: column; justify-content: center; align-items: center;
+            cursor: pointer; transition: all 0.2s ease; user-select: none;
+        }
+        .card:hover { border-color: rgba(0, 229, 255, 0.4); }
+        .card:active { 
+            transform: scale(0.96); 
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.5); 
+            border-color: var(--accent-color);
+            background: rgba(0, 229, 255, 0.1);
         }
         
         .card-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; font-weight: 600;}
-        .card-value { font-size: 22px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px;}
-        
-        .live-dot {
-            width: 8px; height: 8px; background-color: #00ff88; border-radius: 50%;
-            box-shadow: 0 0 10px #00ff88; animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
-
+        .card-value { font-size: 26px; font-weight: 800; margin: 0; color: #fff; display: flex; align-items: center; gap: 8px;}
         .card-sub { font-size: 12px; color: var(--accent-color); margin-top: 5px; font-weight: 600;}
-        
-        .forecast { 
-            background: var(--card-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; margin-bottom: 20px; 
-        }
+
+        .forecast { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
         .forecast h2 { margin: 0 0 15px 0; font-size: 14px; font-weight: 700; text-align: center; text-transform: uppercase;}
         
-        /* ИДЕАЛЬНЫЙ ПРОГНОЗ (БЕЗ ПЕРЕНОСОВ И КЛЕВЕТЫ) */
+        /* ИДЕАЛЬНЫЙ ПРОГНОЗ (Сетка) */
         .day-row { 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
-            white-space: nowrap; 
+            display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; 
+            align-items: center; padding: 12px 0; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+            cursor: pointer; transition: all 0.2s ease; border-radius: 8px;
         }
         .day-row:last-child { border-bottom: none; }
-        .day-name { font-weight: 600; font-size: 14px; width: 30%; }
-        .day-icon { font-size: 20px; width: 20%; text-align: center; }
-        .day-temp { font-weight: 800; font-size: 15px; width: 25%; text-align: right; color: var(--accent-color);}
-        .day-desc { color: var(--text-muted); font-size: 13px; width: 25%; text-align: right; }
+        .day-row:hover { background: rgba(255,255,255,0.03); }
+        .day-row:active { 
+            transform: scale(0.98); 
+            background: rgba(0, 229, 255, 0.1); 
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+        
+        .day-name { font-weight: 600; font-size: 14px; text-align: left; }
+        .day-icon { font-size: 24px; text-align: center; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3)); }
+        .day-temp { font-weight: 800; font-size: 15px; text-align: center; color: var(--accent-color);}
+        .day-desc { color: var(--text-muted); font-size: 13px; text-align: right; }
 
         .footer { text-align: center; padding: 30px 20px; font-size: 11px; color: var(--text-muted); }
-        
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 10000; justify-content: center; align-items: center; }
-        .modal-content { background: #0f172a; border: 1px solid var(--border-color); padding: 20px; border-radius: 20px; max-width: 400px; margin: 20px; width: 100%; box-sizing: border-box; }
-        
-        .btn-close { background: rgba(248, 81, 73, 0.1); border: 1px solid rgba(248, 81, 73, 0.3); color: #fca5a5; padding: 12px; border-radius: 10px; cursor: pointer; width: 100%; font-weight: 700; margin-top: 15px; font-family: inherit;}
-        .btn-action { background: linear-gradient(135deg, var(--accent-color), #0077ff); color: #000; border: none; padding: 12px; border-radius: 10px; font-weight: 800; cursor: pointer; font-family: inherit; }
         
         .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .district-card { 
-            cursor: pointer; transition: 0.3s; background: rgba(255,255,255,0.03); 
-            border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; text-align: center; 
-        }
-        .district-card:hover { border-color: var(--accent-color); background: rgba(255,255,255,0.06);}
-        .district-card .d-name { font-weight: 700; margin-bottom: 5px; font-size: 13px;}
-        .district-card .d-temp { font-size: 20px; font-weight: 800; }
-        .district-card .d-wind { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+        
+        iframe { width: 100%; height: 350px; border: none; border-radius: 12px; }
     </style>
 </head>
 <body>
 
-    <div id="frost-overlay"></div>
-
     <header class="header">
-        <span id="header-weather-icon">⏳</span>
+        <span style="font-size: 50px; display: block; margin-bottom: 5px; filter: drop-shadow(0 0 15px #00e5ff);">❄️</span>
         <h1>Метеодневник</h1>
-        <p>Шурышкарский район • <span id="last-updated-time">Загрузка...</span></p>
-        <button class="refresh-btn" onclick="refreshAll()">↻</button>
+        <p>Шурышкарский район • Сводка на: <span style="color: #00e5ff;">10 дек, 14:00</span></p>
     </header>
 
     <div class="tab-menu">
@@ -187,76 +121,115 @@
         <button onclick="openTab('district', this)" class="tab-btn">Район</button>
         <button onclick="openTab('map', this)" class="tab-btn">Радар</button>
         <button onclick="openTab('info', this)" class="tab-btn">Инфо</button>
-        <button onclick="openTab('other', this)" class="tab-btn">Форум</button>
     </div>
 
     <div class="container">
         
         <!-- ВКЛАДКА 1: ПОГОДА -->
         <div id="tab-main" class="tab-content active">
-            <div class="alert" id="dynamic-alert" style="display: none;">
-                <div class="alert-icon" id="alert-icon">⏳</div>
-                <div class="alert-text" id="alert-text"></div>
+            
+            <!-- ПРЕДУПРЕЖДЕНИЕ -->
+            <div class="alert">
+                <div class="alert-icon">🚨</div>
+                <div class="alert-text">Внимание: Гололедно-изморозевое отложение!</div>
             </div>
             
             <div class="grid">
-                <div class="card" style="grid-column: span 2; padding: 20px 15px;">
+                <!-- ТЕМПЕРАТУРА -->
+                <div class="card" style="grid-column: span 2; padding: 25px;">
                     <div class="card-title">Температура воздуха</div>
-                    <p class="card-value" id="main-temp" style="font-size: 42px;">... <span class="live-dot"></span></p>
-                    <div class="card-sub" id="main-feels">Ощущается как ...</div>
+                    <p class="card-value" style="font-size: 48px;">-22 °C</p>
+                    <div class="card-sub">Ощущается как -30 °C</div>
                 </div>
+                
+                <!-- ВЕТЕР -->
                 <div class="card">
                     <div class="card-title">Ветер</div>
-                    <p class="card-value" id="main-wind">...</p>
-                    <div class="card-sub" id="main-wind-dir">...</div>
+                    <p class="card-value">4 м/с</p>
+                    <div class="card-sub">Северо-Западный</div>
                 </div>
+                
+                <!-- ДАВЛЕНИЕ -->
                 <div class="card">
                     <div class="card-title">Давление</div>
-                    <p class="card-value" id="main-pressure">...</p>
+                    <p class="card-value">1012 гПа</p>
                 </div>
+                
+                <!-- ВЛАЖНОСТЬ -->
                 <div class="card">
                     <div class="card-title">Влажность</div>
-                    <p class="card-value" id="main-humidity">...</p>
+                    <p class="card-value">78 %</p>
                 </div>
+                
+                <!-- ОСАДКИ -->
                 <div class="card">
                     <div class="card-title">Осадки</div>
-                    <p class="card-value" id="main-precip">...</p>
+                    <p class="card-value">0.0 мм</p>
                 </div>
             </div>
             
+            <!-- ПРОГНОЗ -->
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
-                <div id="main-forecast-container">
-                    <p style="text-align: center; color: #94a3b8;">Загрузка...</p>
+                
+                <div class="day-row">
+                    <div class="day-name">Пт, 11 дек</div>
+                    <div class="day-icon">☀️</div>
+                    <div class="day-temp">-21° / -24°</div>
+                    <div class="day-desc">Ясно</div>
                 </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Сб, 12 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-21° / -25°</div>
+                    <div class="day-desc">Малообл.</div>
+                </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Вс, 13 дек</div>
+                    <div class="day-icon">☁️</div>
+                    <div class="day-temp">-12° / -21°</div>
+                    <div class="day-desc">Облачно</div>
+                </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Пн, 14 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-9° / -11°</div>
+                    <div class="day-desc">Малообл.</div>
+                </div>
+                
+                <div class="day-row">
+                    <div class="day-name">Вт, 15 дек</div>
+                    <div class="day-icon">🌤️</div>
+                    <div class="day-temp">-12° / -17°</div>
+                    <div class="day-desc">Малообл.</div>
+                </div>
+
             </div>
         </div>
 
         <!-- ВКЛАДКА 2: РАЙОН -->
         <div id="tab-district" class="tab-content">
             <div class="forecast">
-                <h2>Район</h2>
-                <p style="text-align: center; font-size: 12px; color: #94a3b8; margin-bottom: 15px;">Нажмите на село для графика.</p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <div onclick="showForecast('muzhi')" class="district-card">
-                        <div class="d-name">Мужи</div>
-                        <div id="temp-muzhi" class="d-temp">...</div>
-                        <div id="wind-muzhi" class="d-wind">Загрузка...</div>
+                <h2>Погода в районе</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                    <div class="card">
+                        <div class="card-title">Мужи</div>
+                        <p class="card-value" style="font-size: 20px;">-20°C</p>
                     </div>
-                    <div onclick="showForecast('ovgort')" class="district-card">
-                        <div class="d-name">Овгорт</div>
-                        <div id="temp-ovgort" class="d-temp">...</div>
-                        <div id="wind-ovgort" class="d-wind">Загрузка...</div>
+                    <div class="card">
+                        <div class="card-title">Овгорт</div>
+                        <p class="card-value" style="font-size: 20px;">-23°C</p>
                     </div>
-                    <div onclick="showForecast('lophari')" class="district-card">
-                        <div class="d-name">Лопхари</div>
-                        <div id="temp-lophari" class="d-temp">...</div>
-                        <div id="wind-lophari" class="d-wind">Загрузка...</div>
+                    <div class="card">
+                        <div class="card-title">Лопхари</div>
+                        <p class="card-value" style="font-size: 20px;">-19°C</p>
                     </div>
-                    <div onclick="showForecast('shuryshkary')" class="district-card" style="background: rgba(0, 229, 255, 0.05); border-color: var(--accent-color);">
-                        <div class="d-name" style="color: var(--accent-color);">Шурышкары</div>
-                        <div id="temp-shuryshkary" class="d-temp">...</div>
-                        <div id="wind-shuryshkary" class="d-wind" style="color: var(--accent-color);">Загрузка...</div>
+                    <div class="card" style="border-color: var(--accent-color); background: rgba(0,229,255,0.05);">
+                        <div class="card-title" style="color: var(--accent-color);">Шурышкары</div>
+                        <p class="card-value" style="font-size: 20px;">-22°C</p>
                     </div>
                 </div>
             </div>
@@ -266,116 +239,48 @@
         <div id="tab-map" class="tab-content">
             <div class="forecast">
                 <h2>Радар осадков</h2>
-                <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color);">
-                    <iframe src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&detailLat=65.900&detailLon=65.350&width=650&height=450&zoom=7&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" width="100%" height="300" style="border: none;" allowfullscreen></iframe>
+                <div style="margin-top: 15px;">
+                    <iframe src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&detailLat=65.900&detailLon=65.350&width=650&height=450&zoom=7&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
 
         <!-- ВКЛАДКА 4: ИНФО -->
         <div id="tab-info" class="tab-content">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
-                <div class="forecast" style="text-align: center; margin-bottom: 0; padding: 15px 10px;">
-                    <h2 style="font-size: 12px; margin-bottom: 5px;">🌅 Солнце</h2>
-                    <div style="display: flex; justify-content: space-around;">
-                        <div><div style="font-size: 10px; color: #94a3b8;">Восход</div><div id="sunrise" style="font-size: 15px; font-weight: bold; color: #fbbf24;">...</div></div>
-                        <div><div style="font-size: 10px; color: #94a3b8;">Закат</div><div id="sunset" style="font-size: 15px; font-weight: bold; color: #f87171;">...</div></div>
-                    </div>
-                </div>
-                <div class="forecast" style="text-align: center; margin-bottom: 0; padding: 15px 10px;">
-                    <h2 style="font-size: 12px; margin-bottom: 5px;">🌸 До весны</h2>
-                    <div style="display: flex; justify-content: space-around;">
-                        <div><div id="days" style="font-size: 15px; font-weight: bold; color:#fff;">0</div><div style="font-size: 9px; color: #94a3b8;">ДНЕЙ</div></div>
-                        <div><div id="hours" style="font-size: 15px; font-weight: bold; color:#fff;">0</div><div style="font-size: 9px; color: #94a3b8;">ЧАС</div></div>
-                        <div><div id="minutes" style="font-size: 15px; font-weight: bold; color:#fff;">0</div><div style="font-size: 9px; color: #94a3b8;">МИН</div></div>
-                    </div>
-                </div>
-            </div>
-
             <div class="forecast">
-                <h2>📖 Полезно знать</h2>
-                <div style="font-size: 13px; line-height: 1.6; color: #cbd5e1;">
-                    <p><b>Давление:</b> Норма — 1010-1015 гПа.</p>
-                    <p><b>Ощущается как:</b> Температура с учетом ветра.</p>
+                <h2>📖 Полезная информация</h2>
+                <div style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-top: 15px;">
+                    <p><b>Давление:</b> Норма для Шурышкар — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
+                    <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
+                    <p><b>Одежда:</b> При температуре ниже -25°C обязательно надевайте термобелье и пуховик.</p>
                 </div>
             </div>
-
-            <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
-                <button class="btn-action" onclick="shareSite()" style="width: 100%;">📤 Поделиться</button>
-            </div>
-        </div>
-
-        <!-- ВКЛАДКА 5: ФОРУМ -->
-        <div id="tab-other" class="tab-content">
-            <div class="forecast">
-                <h2>🗣️ Народная сводка</h2>
-                <div style="display: flex; gap: 8px; margin-bottom: 15px;">
-                    <input type="text" id="community-input" placeholder="Что у вас на улице?" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: white; outline: none; font-family: inherit; font-size: 13px;">
-                    <button onclick="addMessage()" class="btn-action" style="padding: 0 15px;">➤</button>
-                </div>
-                <div id="message-board"></div>
+            
+            <div class="forecast" style="border-left: 4px solid #f87171;">
+                <h2 style="color: #f87171;">🚨 Совет от МЧС</h2>
+                <ul style="font-size: 14px; color: #cbd5e1; line-height: 1.8; padding-left: 20px; margin-top: 15px;">
+                    <li>При морозе ниже -30°C ограничьте время на улице.</li>
+                    <li>Не пейте алкоголь на морозе.</li>
+                    <li>Проверьте дымоход.</li>
+                </ul>
             </div>
         </div>
 
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО -->
-    <div id="modal-district" class="modal">
-        <div class="modal-content">
-            <h2 id="district-title" style="color: var(--accent-color); margin-top: 0; font-size: 18px; text-align: center;">Прогноз</h2>
-            <div style="height: 250px; width: 100%; margin-top: 15px;">
-                <canvas id="districtChart"></canvas>
-            </div>
-            <button onclick="closeModal('district')" class="btn-close">Закрыть</button>
-        </div>
-    </div>
-
-    <!-- ПОДВАЛ -->
     <footer class="footer">
-        <p style="color: var(--accent-color); font-weight: 600; margin-bottom: 5px;">OPEN-METEO DATA</p>
-        <p>© 2026 Метеодневник Шурышкар.</p>
+        <p style="color: var(--accent-color); font-weight: 600; margin-bottom: 5px;">МЕТЕОДНЕВНИК ШУРЫШКАР</p>
+        <p>© 2026. Сделано с любовью к Северу.</p>
     </footer>
 
     <script>
+        // Скрипт для переключения вкладок
         function openTab(tabName, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.getElementById('tab-' + tabName).classList.add('active');
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
-
-        function closeModal(name) { document.getElementById('modal-' + name).style.display = 'none'; }
-        function openModal(name) { document.getElementById('modal-' + name).style.display = 'flex'; }
-
-        function shareSite() {
-            if (navigator.share) navigator.share({ title: 'Метеодневник Шурышкар', url: window.location.href });
-            else { navigator.clipboard.writeText(window.location.href); alert('Ссылка скопирована!'); }
-        }
-
-        function updateTimer() {
-            const now = new Date();
-            let spring = new Date(now.getFullYear(), 2, 1);
-            if (now > spring) spring = new Date(now.getFullYear() + 1, 2, 1);
-            const diff = spring - now;
-            document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-            document.getElementById('hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            document.getElementById('minutes').textContent = Math.floor((diff / 1000 / 60) % 60);
-        }
-        setInterval(updateTimer, 1000); updateTimer();
-
-        document.addEventListener('DOMContentLoaded', loadMessages);
-        function addMessage() {
-            const input = document.getElementById('community-input');
-            if (!input.value.trim()) return;
-            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            let msgs = JSON.parse(localStorage.getItem('weatherMessages')) || [];
-            msgs.unshift({ text: input.value, time: time });
-            localStorage.setItem('weatherMessages', JSON.stringify(msgs));
-            input.value = ''; loadMessages();
-        }
-        function loadMessages() {
-            const board = document.getElementById('message-board'); board.innerHTML = '';
-            let msgs = JSON.parse(localStorage.getItem('weatherMessages')) || [];
-            if (msgs.length === 0) { board.innerHTML = '<p style="color: #94a3b8; font-size: 12px; text-align: center;">Пока тихо...</p>'; return; }
-            msgs.forEach(m => {
-                board.innerHTML += `<div style="background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px; border-left: 3px solid var(--ac
+    </script>
+</body>
+</html>
