@@ -8,100 +8,303 @@
     <meta name="google-site-verification" content="U_5Z_mJM4WUaxDQPNpMZsO3CUpyvYiKs6YUr8jOOphE" />
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
         
         :root {
             --bg-color: #050a14;
             --card-bg: rgba(20, 30, 48, 0.5);
             --border-color: rgba(255, 255, 255, 0.08);
             --accent-color: #00e5ff;
+            --accent-glow: rgba(0, 229, 255, 0.5);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
+
+        * { box-sizing: border-box; }
 
         body { 
             font-family: 'Montserrat', sans-serif; 
             background: var(--bg-color);
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.05) 0%, transparent 40%);
+                radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.03) 0%, transparent 60%);
             background-attachment: fixed;
             color: var(--text-main); 
             margin: 0; padding: 0; min-height: 100vh;
             overflow-x: hidden;
         }
 
-        .header { padding: 20px 15px; text-align: center; }
-        .header h1 { margin: 0; font-size: 22px; font-weight: 800; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
-        .header p { margin: 5px 0 0 0; font-size: 12px; color: var(--text-muted); }
+        /* Анимированные снежинки на фоне */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 80%, white, transparent),
+                radial-gradient(1px 1px at 15% 90%, white, transparent);
+            background-size: 200% 200%;
+            animation: snow 20s linear infinite;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes snow {
+            0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+            100% { background-position: 0 100vh, 0 100vh, 0 100vh, 0 100vh, 0 100vh, 0 100vh, 0 100vh; }
+        }
+
+        .header { 
+            padding: 30px 15px 20px; 
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 { 
+            margin: 0; 
+            font-size: 28px; 
+            font-weight: 900;
+            background: linear-gradient(135deg, #00e5ff 0%, #8a2be2 50%, #00e5ff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+            letter-spacing: 1px;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        .header p { 
+            margin: 8px 0 0 0; 
+            font-size: 12px; 
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .header .snow-icon {
+            font-size: 50px; 
+            display: block; 
+            margin-bottom: 5px; 
+            filter: drop-shadow(0 0 20px #00e5ff);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
         
         .tab-menu { 
             display: flex; flex-wrap: wrap; justify-content: center; 
-            background: var(--card-bg); backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); 
-            margin-bottom: 20px; position: sticky; top: 0; z-index: 100; padding: 5px;
+            background: rgba(20, 30, 48, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color); 
+            border-bottom: 1px solid var(--border-color); 
+            margin-bottom: 25px; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            padding: 8px;
+            gap: 4px;
         }
         .tab-btn { 
-            background: none; border: none; color: var(--text-muted); 
-            padding: 12px 18px; font-weight: 600; font-size: 13px; font-family: inherit;
-            cursor: pointer; border-radius: 8px; margin: 2px; transition: 0.3s;
+            background: none; 
+            border: none; 
+            color: var(--text-muted); 
+            padding: 12px 20px; 
+            font-weight: 600; 
+            font-size: 13px; 
+            font-family: inherit;
+            cursor: pointer; 
+            border-radius: 10px; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
         }
-        .tab-btn.active { color: #000; background: var(--accent-color); box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
+        .tab-btn:hover { 
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .tab-btn.active { 
+            color: #000; 
+            background: linear-gradient(135deg, #00e5ff 0%, #00b8d4 100%);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.5), 0 4px 15px rgba(0, 229, 255, 0.3);
+            transform: translateY(-1px);
+        }
 
-        .container { max-width: 600px; margin: 0 auto; padding: 0 15px 40px; }
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            padding: 0 15px 40px;
+            position: relative;
+            z-index: 1;
+        }
         
-        .alert { background: rgba(248, 81, 73, 0.1); border: 1px solid rgba(248, 81, 73, 0.3); border-radius: 12px; padding: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
-        .alert-icon { font-size: 24px; }
-        .alert-text { font-size: 14px; font-weight: 600; color: #f87171; }
+        .alert { 
+            background: linear-gradient(135deg, rgba(248, 81, 73, 0.15) 0%, rgba(248, 81, 73, 0.05) 100%);
+            border: 1px solid rgba(248, 81, 73, 0.4); 
+            border-radius: 16px; 
+            padding: 18px; 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+            box-shadow: 0 0 30px rgba(248, 81, 73, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(248, 81, 73, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(248, 81, 73, 0.35); }
+        }
+        .alert-icon { font-size: 28px; }
+        .alert-text { font-size: 14px; font-weight: 700; color: #f87171; }
 
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         
         .card { 
-            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; 
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            cursor: pointer; transition: all 0.2s ease; user-select: none;
+            background: rgba(20, 30, 48, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color); 
+            border-radius: 18px; 
+            padding: 18px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            position: relative;
+            overflow: hidden;
         }
-        .card:hover { border-color: rgba(0, 229, 255, 0.4); }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        .card:hover::before { left: 100%; }
+        .card:hover { 
+            border-color: rgba(0, 229, 255, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
         .card:active { 
-            transform: scale(0.96); 
-            box-shadow: 0 0 25px rgba(0, 229, 255, 0.5); 
+            transform: scale(0.96) translateY(0);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.6); 
             border-color: var(--accent-color);
-            background: rgba(0, 229, 255, 0.1);
+            background: rgba(0, 229, 255, 0.15);
         }
         
-        .card-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; font-weight: 600;}
-        .card-value { font-size: 26px; font-weight: 800; margin: 0; color: #fff; display: flex; align-items: center; gap: 8px;}
-        .card-sub { font-size: 12px; color: var(--accent-color); margin-top: 5px; font-weight: 600;}
+        .card-title { 
+            font-size: 11px; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            margin-bottom: 8px; 
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .card-value { 
+            font-size: 26px; 
+            font-weight: 800; 
+            margin: 0; 
+            color: #fff; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+        }
+        .card-sub { 
+            font-size: 12px; 
+            color: var(--accent-color); 
+            margin-top: 5px; 
+            font-weight: 600;
+        }
 
-        .forecast { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-        .forecast h2 { margin: 0 0 15px 0; font-size: 14px; font-weight: 700; text-align: center; text-transform: uppercase;}
+        .forecast { 
+            background: rgba(20, 30, 48, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color); 
+            border-radius: 20px; 
+            padding: 22px; 
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        .forecast h2 { 
+            margin: 0 0 18px 0; 
+            font-size: 14px; 
+            font-weight: 800; 
+            text-align: center; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
         
         .day-row { 
-            display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; 
-            align-items: center; padding: 12px 0; 
+            display: grid; 
+            grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; 
+            align-items: center; 
+            padding: 14px 10px; 
             border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
-            cursor: pointer; transition: all 0.2s ease; border-radius: 8px;
+            cursor: pointer; 
+            transition: all 0.25s ease; 
+            border-radius: 10px;
+            margin: 2px 0;
         }
         .day-row:last-child { border-bottom: none; }
-        .day-row:hover { background: rgba(255,255,255,0.03); }
+        .day-row:hover { 
+            background: rgba(0, 229, 255, 0.08);
+            transform: translateX(3px);
+        }
         .day-row:active { 
             transform: scale(0.98); 
-            background: rgba(0, 229, 255, 0.1); 
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+            background: rgba(0, 229, 255, 0.15); 
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
         }
         
-        .day-name { font-weight: 600; font-size: 14px; text-align: left; }
-        .day-icon { font-size: 24px; text-align: center; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3)); }
+        .day-name { font-weight: 700; font-size: 14px; text-align: left; }
+        .day-icon { font-size: 26px; text-align: center; filter: drop-shadow(0 0 8px rgba(255,255,255,0.4)); }
         .day-temp { font-weight: 800; font-size: 15px; text-align: center; color: var(--accent-color);}
-        .day-desc { color: var(--text-muted); font-size: 13px; text-align: right; }
+        .day-desc { color: var(--text-muted); font-size: 13px; text-align: right; font-weight: 500; }
 
-        .footer { text-align: center; padding: 30px 20px; font-size: 11px; color: var(--text-muted); }
+        .footer { 
+            text-align: center; 
+            padding: 30px 20px; 
+            font-size: 11px; 
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+        .footer p:first-child {
+            background: linear-gradient(135deg, #00e5ff 0%, #8a2be2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
         
         .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
         .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
         
-        iframe { width: 100%; height: 350px; border: none; border-radius: 12px; }
+        iframe { width: 100%; height: 350px; border: none; border-radius: 14px; }
 
         .search-box { position: relative; margin-bottom: 15px; }
         .search-input {
@@ -116,42 +319,59 @@
             font-weight: 600;
             outline: none;
             box-sizing: border-box;
-            transition: 0.3s;
+            transition: all 0.3s ease;
         }
-        .search-input:focus { border-color: var(--accent-color); box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
+        .search-input:focus { 
+            border-color: var(--accent-color); 
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+            background: rgba(20, 30, 48, 0.9);
+        }
         .search-input::placeholder { color: var(--text-muted); }
         .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 18px; opacity: 0.6; }
         .search-results { margin-top: 10px; max-height: 400px; overflow-y: auto; }
         .city-item {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 15px; background: rgba(20, 30, 48, 0.4);
-            border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 8px;
-            cursor: pointer; transition: 0.2s;
+            padding: 14px 16px; 
+            background: rgba(20, 30, 48, 0.5);
+            border: 1px solid var(--border-color); 
+            border-radius: 12px; 
+            margin-bottom: 8px;
+            cursor: pointer; 
+            transition: all 0.25s ease;
         }
-        .city-item:hover { border-color: rgba(0, 229, 255, 0.4); background: rgba(0, 229, 255, 0.05); }
+        .city-item:hover { 
+            border-color: rgba(0, 229, 255, 0.5); 
+            background: rgba(0, 229, 255, 0.08);
+            transform: translateX(3px);
+        }
         .city-item:active { transform: scale(0.98); }
-        .city-name { font-weight: 600; font-size: 14px; }
+        .city-name { font-weight: 700; font-size: 14px; }
         .city-temp { font-weight: 800; font-size: 16px; color: var(--accent-color); min-width: 60px; text-align: right; }
         .city-temp.loading { color: var(--text-muted); font-size: 12px; }
         .no-results { text-align: center; padding: 20px; color: var(--text-muted); font-size: 13px; }
         .cities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .last-update { text-align: center; font-size: 10px; color: var(--text-muted); margin-top: 10px; }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 3px; }
     </style>
 </head>
 <body>
 
     <header class="header">
-        <span style="font-size: 50px; display: block; margin-bottom: 5px; filter: drop-shadow(0 0 15px #00e5ff);">❄️</span>
+        <span class="snow-icon">❄️</span>
         <h1>Метеодневник Шурышкар</h1>
-        <p>Шурышкарский район • Сводка : <span style="color: #00e5ff;">10 дек, 20:00</span></p>
+        <p>Шурышкарский район • Сводка на: <span style="color: #00e5ff; font-weight: 700;">10 дек, 14:00</span></p>
     </header>
 
-    <div class="tab-menu">
-        <button onclick="openTab('main', this)" class="tab-btn active">Погода</button>
-        <button onclick="openTab('district', this)" class="tab-btn">Район</button>
-        <button onclick="openTab('map', this)" class="tab-btn">Радар</button>
-        <button onclick="openTab('info', this)" class="tab-btn">Инфо</button>
-    </div>
+    <nav class="tab-menu">
+        <button class="tab-btn active" data-tab="main">Погода</button>
+        <button class="tab-btn" data-tab="district">Район</button>
+        <button class="tab-btn" data-tab="map">Радар</button>
+        <button class="tab-btn" data-tab="info">Инфо</button>
+    </nav>
 
     <div class="container">
         
@@ -162,15 +382,15 @@
             </div>
             
             <div class="grid">
-                <div class="card" style="grid-column: span 2; padding: 25px;">
+                <div class="card" style="grid-column: span 2; padding: 28px;">
                     <div class="card-title">Температура воздуха</div>
-                    <p class="card-value" style="font-size: 48px;">-22 °C</p>
-                    <div class="card-sub">Ощущается как -27 °C</div>
+                    <p class="card-value" style="font-size: 52px;">-22 °C</p>
+                    <div class="card-sub">Ощущается как -30 °C</div>
                 </div>
                 <div class="card">
                     <div class="card-title">Ветер</div>
                     <p class="card-value">4 м/с</p>
-                    <div class="card-sub">Юго-западный</div>
+                    <div class="card-sub">Северо-Западный</div>
                 </div>
                 <div class="card">
                     <div class="card-title">Давление</div>
@@ -186,7 +406,6 @@
                 </div>
             </div>
             
-            <!-- ===== ПРОГНОЗ НА 5 ДНЕЙ (ТВОЙ) ===== -->
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
                 
@@ -243,7 +462,7 @@
                         <div class="card-title">Лопхари</div>
                         <p id="temp-lopkhari" class="card-value" style="font-size: 20px;">--°C</p>
                     </div>
-                    <div class="card" style="border-color: var(--accent-color); background: rgba(0,229,255,0.05);">
+                    <div class="card" style="border-color: var(--accent-color); background: rgba(0,229,255,0.08);">
                         <div class="card-title" style="color: var(--accent-color);">Шурышкары</div>
                         <p id="temp-shuryshkary" class="card-value" style="font-size: 20px;">--°C</p>
                     </div>
@@ -275,143 +494,9 @@
         <div id="tab-info" class="tab-content">
             <div class="forecast">
                 <h2>📖 Полезная информация</h2>
-                <div style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-top: 15px;">
-                    <p><b>Давление:</b> Норма для Шурышкара — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
+                <div style="font-size: 14px; line-height: 1.7; color: #cbd5e1; margin-top: 15px;">
+                    <p><b style="color: #00e5ff;">Давление:</b> Норма для Шурышкара — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
                     <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
-                    <p><b>Одежда:</b> При температуре ниже -25°C обязательно надевайте термобелье и пуховик.</p>
-                </div>
-            </div>
-            <div class="forecast" style="border-left: 4px solid #f87171;">
-                <h2 style="color: #f87171;">🚨 Совет от МЧС</h2>
-                <ul style="font-size: 14px; color: #cbd5e1; line-height: 1.8; padding-left: 20px; margin-top: 15px;">
-                    <li>При морозе ниже -30°C ограничьте время на улице.</li>
-                    <li>Не пейте алкоголь на морозе.</li>
-                    <li>Проверьте дымоход.</li>
-                </ul>
-            </div>
-        </div>
+                    <p><b style="color: #00e5ff;">Одежд
 
-    </div>
-
-    <footer class="footer">
-        <p style="color: var(--accent-color); font-weight: 600; margin-bottom: 5px;">МЕТЕОДНЕВНИК ШУРЫШКАР</p>
-        <p>© 2026. Сделано с любовью к Северу.</p>
-    </footer>
-
-    <script>
-        const shuryshkarVillages = [
-            { name: 'Мужи', lat: 65.40, lon: 64.71 },
-            { name: 'Шурышкары', lat: 65.90, lon: 65.35 },
-            { name: 'Овгорт', lat: 64.83, lon: 63.97 },
-            { name: 'Лопхари', lat: 64.98, lon: 65.75 },
-            { name: 'Аксарка', lat: 66.55, lon: 67.75 },
-            { name: 'Вогулка', lat: 65.55, lon: 64.50 },
-            { name: 'Сыня', lat: 65.10, lon: 65.40 }
-        ];
-
-        const CACHE_KEY = 'weather_cache';
-        const CACHE_TIME = 10 * 60 * 1000;
-
-        function getCachedData() {
-            try {
-                const cached = localStorage.getItem(CACHE_KEY);
-                if (!cached) return null;
-                const data = JSON.parse(cached);
-                if (Date.now() - data.timestamp < CACHE_TIME) return data;
-            } catch (e) {}
-            return null;
-        }
-
-        function saveToCache(data) {
-            try {
-                localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), ...data }));
-            } catch (e) {}
-        }
-
-        async function loadAllCitiesBatch(cities) {
-            const lats = cities.map(c => c.lat).join(',');
-            const lons = cities.map(c => c.lon).join(',');
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current_weather=true&timezone=Asia/Yekaterinburg`;
-            const response = await fetch(url);
-            const data = await response.json();
-            const results = Array.isArray(data) ? data : [data];
-            const temps = {};
-            cities.forEach((city, i) => {
-                if (results[i] && results[i].current_weather) {
-                    temps[city.name] = Math.round(results[i].current_weather.temperature);
-                }
-            });
-            return temps;
-        }
-
-        async function updateDistrictVillages() {
-            const villages = [
-                { name: 'Мужи', lat: 65.40, lon: 64.71, id: 'temp-muzhi' },
-                { name: 'Овгорт', lat: 64.83, lon: 63.97, id: 'temp-ovgort' },
-                { name: 'Лопхари', lat: 64.98, lon: 65.75, id: 'temp-lopkhari' },
-                { name: 'Шурышкары', lat: 65.90, lon: 65.35, id: 'temp-shuryshkary' }
-            ];
-
-            const cache = getCachedData();
-            if (cache && cache.villages) {
-                villages.forEach(v => {
-                    const el = document.getElementById(v.id);
-                    if (el && cache.villages[v.name] !== undefined) el.innerText = `${cache.villages[v.name]}°C`;
-                });
-            }
-
-            try {
-                const temps = await loadAllCitiesBatch(villages);
-                const cached = getCachedData() || {};
-                saveToCache({ ...cached, villages: temps });
-                villages.forEach(v => {
-                    const el = document.getElementById(v.id);
-                    if (el && temps[v.name] !== undefined) el.innerText = `${temps[v.name]}°C`;
-                });
-            } catch (error) {
-                console.error('Ошибка загрузки сёл:', error);
-            }
-        }
-
-        function renderVillageList(villages) {
-            const container = document.getElementById('search-results');
-            container.innerHTML = villages.map(v => `
-                <div class="city-item" data-name="${v.name}">
-                    <div class="city-name">${v.name}</div>
-                    <div class="city-temp loading">загрузка...</div>
-                </div>
-            `).join('');
-
-            loadAllCitiesBatch(villages).then(temps => {
-                villages.forEach(v => {
-                    const item = container.querySelector(`[data-name="${v.name}"]`);
-                    if (item) {
-                        const tempEl = item.querySelector('.city-temp');
-                        const temp = temps[v.name];
-                        if (tempEl) {
-                            tempEl.innerText = temp !== undefined ? `${temp}°C` : '—';
-                            tempEl.classList.remove('loading');
-                        }
-                    }
-                });
-                const now = new Date();
-                document.getElementById('last-update').innerText = `Обновлено: ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-            }).catch(err => {
-                console.error('Ошибка поиска:', err);
-                container.querySelectorAll('.city-temp').forEach(el => {
-                    el.innerText = 'ошибка';
-                    el.classList.remove('loading');
-                });
-            });
-        }
-
-        function openTab(tabName, btn) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            
-            const tab = document.getElementById('tab-' + tabName);
-            if (tab) tab.classList.add('active');
-            if (btn) btn.classList.add('active');
-
-            if (tabName === 'district') {
-                renderVillageList(shuryshkarVill
+        
