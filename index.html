@@ -1,11 +1,11 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Метеодневник Шурышкар</title>
     
-    <meta name="google-site-verification" content="U_5Z_mJM4WUaxDQPNpMZsO3CUpyvYiKs6YUr8jOOphE" />
+    <meta name="google-site-verification" content="ТВОЙ_КОД_ОТ_ГУГЛА" />
     
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
@@ -106,7 +106,7 @@
         /* ===== СТИЛИ ДЛЯ ПОИСКА ===== */
         .search-box {
             position: relative;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         .search-input {
             width: 100%;
@@ -156,9 +156,7 @@
             border-color: rgba(0, 229, 255, 0.4);
             background: rgba(0, 229, 255, 0.05);
         }
-        .city-item:active {
-            transform: scale(0.98);
-        }
+        .city-item:active { transform: scale(0.98); }
         .city-name { font-weight: 600; font-size: 14px; }
         .city-temp { 
             font-weight: 800; 
@@ -174,19 +172,16 @@
             color: var(--text-muted);
             font-size: 13px;
         }
-        .section-label {
-            font-size: 11px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin: 20px 0 10px 0;
-            padding-left: 5px;
-        }
         .cities-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+        }
+        .last-update {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -212,7 +207,7 @@
             
             <div class="alert">
                 <div class="alert-icon">🚨</div>
-                <div class="alert-text">Внимание: Гололедно изморозевое отложение!</div>
+                <div class="alert-text">Внимание: Аномальные морозы до -35°C!</div>
             </div>
             
             <div class="grid">
@@ -252,10 +247,9 @@
             </div>
         </div>
 
-        <!-- ВКЛАДКА 2: РАЙОН (с поиском по Тюменской области) -->
+        <!-- ВКЛАДКА 2: РАЙОН -->
         <div id="tab-district" class="tab-content">
             
-            <!-- Шурышкарский район -->
             <div class="forecast">
                 <h2>Шурышкарский район</h2>
                 <div class="cities-grid">
@@ -278,7 +272,6 @@
                 </div>
             </div>
 
-            <!-- Поиск по Тюменской области -->
             <div class="forecast">
                 <h2>🔍 Поиск по Тюменской области</h2>
                 
@@ -288,8 +281,9 @@
                 </div>
 
                 <div id="search-results" class="search-results">
-                    <!-- Сюда подгружаются города -->
+                    <div class="no-results">Начните вводить название города</div>
                 </div>
+                <div id="last-update" class="last-update"></div>
             </div>
         </div>
 
@@ -340,15 +334,13 @@
             btn.classList.add('active');
         }
 
-        // ===== БАЗА ГОРОДОВ ТЮМЕНСКОЙ ОБЛАСТИ =====
+        // ===== БАЗА ГОРОДОВ =====
         const tyumenCities = [
-            // Юг Тюменской области
             { name: 'Тюмень', lat: 57.15, lon: 65.53 },
             { name: 'Тобольск', lat: 58.20, lon: 68.25 },
             { name: 'Ишим', lat: 56.10, lon: 69.47 },
             { name: 'Ялуторовск', lat: 56.65, lon: 66.30 },
             { name: 'Заводоуковск', lat: 56.50, lon: 66.55 },
-            { name: 'Большое Сорокино', lat: 56.42, lon: 66.08 },
             { name: 'Аромашево', lat: 57.62, lon: 69.92 },
             { name: 'Бердюжье', lat: 55.72, lon: 70.62 },
             { name: 'Вагай', lat: 57.87, lon: 68.17 },
@@ -358,11 +350,8 @@
             { name: 'Нижняя Тавда', lat: 57.50, lon: 67.33 },
             { name: 'Омутинское', lat: 56.58, lon: 68.17 },
             { name: 'Сладково', lat: 55.58, lon: 70.17 },
-            { name: 'Сорокино', lat: 56.42, lon: 66.08 },
             { name: 'Упорово', lat: 56.33, lon: 66.25 },
             { name: 'Юргинское', lat: 57.28, lon: 67.25 },
-            
-            // ХМАО - Югра
             { name: 'Ханты-Мансийск', lat: 61.00, lon: 69.00 },
             { name: 'Сургут', lat: 61.25, lon: 73.40 },
             { name: 'Нижневартовск', lat: 60.93, lon: 76.55 },
@@ -378,11 +367,7 @@
             { name: 'Нягань', lat: 62.15, lon: 65.62 },
             { name: 'Белоярский', lat: 63.72, lon: 66.68 },
             { name: 'Советский', lat: 61.37, lon: 63.57 },
-            { name: 'Фёдоровский', lat: 61.05, lon: 72.88 },
-            { name: 'Излучинск', lat: 61.03, lon: 76.42 },
             { name: 'Лянтор', lat: 61.65, lon: 72.18 },
-            
-            // ЯНАО
             { name: 'Салехард', lat: 66.53, lon: 66.60 },
             { name: 'Новый Уренгой', lat: 66.08, lon: 76.68 },
             { name: 'Надым', lat: 65.53, lon: 72.52 },
@@ -400,49 +385,70 @@
             { name: 'Красноселькуп', lat: 65.72, lon: 81.08 }
         ];
 
-        // Кэш температур (чтобы не дёргать API повторно)
-        const tempCache = {};
+        // ===== КЭШ В LOCALSTORAGE =====
+        const CACHE_KEY = 'weather_cache';
+        const CACHE_TIME = 10 * 60 * 1000; // 10 минут
 
-        // ===== ЗАГРУЗКА ТЕМПЕРАТУРЫ ДЛЯ ГОРОДА =====
-        async function loadCityTemp(city, elementId) {
-            const cacheKey = `${city.lat},${city.lon}`;
+        function getCachedData() {
+            try {
+                const cached = localStorage.getItem(CACHE_KEY);
+                if (!cached) return null;
+                const data = JSON.parse(cached);
+                if (Date.now() - data.timestamp < CACHE_TIME) {
+                    return data;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function saveToCache(data) {
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({
+                    timestamp: Date.now(),
+                    ...data
+                }));
+            } catch (e) {}
+        }
+
+        // ===== BATCH-ЗАПРОС: ВСЕ ГОРОДА ОДНИМ ЗАПРОСОМ =====
+        async function loadAllCitiesBatch(cities) {
+            const lats = cities.map(c => c.lat).join(',');
+            const lons = cities.map(c => c.lon).join(',');
             
-            // Если уже загружено — берём из кэша
-            if (tempCache[cacheKey]) {
-                return tempCache[cacheKey];
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current_weather=true&timezone=Asia/Yekaterinburg`;
+            
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            // Open-Meteo возвращает массив, если передано несколько координат
+            const results = Array.isArray(data) ? data : [data];
+            
+            const temps = {};
+            cities.forEach((city, i) => {
+                if (results[i] && results[i].current_weather) {
+                    temps[city.name] = Math.round(results[i].current_weather.temperature);
+                }
+            });
+            
+            return temps;
+        }
+
+        // ===== ЗАГРУЗКА ПРОГНОЗА НА 5 ДНЕЙ (с кэшем) =====
+        async function loadForecast() {
+            const cache = getCachedData();
+            
+            // Если есть свежий кэш — показываем сразу
+            if (cache && cache.forecast) {
+                renderForecast(cache.forecast);
             }
 
             try {
-                const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current_weather=true`);
-                const result = await response.json();
-                const temp = Math.round(result.current_weather.temperature);
-                tempCache[cacheKey] = temp;
-                return temp;
-            } catch (error) {
-                console.error(`Ошибка загрузки для ${city.name}:`, error);
-                return null;
-            }
-        }
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=65.90&longitude=65.35&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia/Yekaterinburg&forecast_days=5';
+                const response = await fetch(url);
+                const data = await response.json();
 
-        // ===== ОТОБРАЖЕНИЕ СПИСКА ГОРОДОВ =====
-        function renderCitiesList(cities, containerId) {
-            const container = document.getElementById(containerId);
+                // Сохраняем в кэш
+                const cached = getCachedData() || {};
+           
+
             
-            if (cities.length === 0) {
-                container.innerHTML = '<div class="no-results">🔍 Города не найдены</div>';
-                return;
-            }
-
-            container.innerHTML = cities.map(city => `
-                <div class="city-item" onclick="loadCityTempInline('${city.name}', ${city.lat}, ${city.lon}, this)">
-                    <div class="city-name">${city.name}</div>
-                    <div class="city-temp loading">загрузка...</div>
-                </div>
-            `).join('');
-
-            // Загружаем температуры для видимых городов
-            cities.forEach(city => {
-                loadCityTemp(city).then(temp => {
-                    const items = container.querySelectorAll('.city-item');
-                    items.forEach(item => {
-                        const nameEl = item.querySele
