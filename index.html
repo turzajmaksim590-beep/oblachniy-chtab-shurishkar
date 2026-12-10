@@ -15,8 +15,8 @@
         
         :root {
             --bg-color: #050a14;
-            --card-bg: rgba(20, 30, 48, 0.4);
-            --border-color: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(20, 30, 48, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
             --accent-color: #00e5ff;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
@@ -34,6 +34,7 @@
             padding: 0; 
             min-height: 100vh;
             transition: background 1s ease;
+            overflow-x: hidden;
         }
 
         #frost-overlay {
@@ -45,25 +46,25 @@
         }
 
         .header { 
-            padding: 25px 15px 15px; 
+            padding: 20px 15px; 
             text-align: center; 
             position: relative;
             z-index: 10;
         }
         .header h1 { 
-            margin: 0; font-size: 24px; font-weight: 800;
+            margin: 0; font-size: 22px; font-weight: 800;
             letter-spacing: -0.5px;
             text-shadow: 0 0 20px rgba(255,255,255,0.2);
         }
         
         #header-weather-icon {
-            font-size: 50px; display: block; margin-bottom: 5px;
+            font-size: 45px; display: block; margin-bottom: 5px;
             filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.6));
             animation: float 4s ease-in-out infinite;
         }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-        .header p { margin: 5px 0 0 0; font-size: 12px; color: var(--text-muted); font-weight: 400;}
+        .header p { margin: 5px 0 0 0; font-size: 12px; color: var(--text-muted); }
         
         .refresh-btn { 
             position: absolute; right: 15px; top: 15px; 
@@ -76,39 +77,37 @@
         }
         .refresh-btn:hover { transform: rotate(180deg); background: rgba(0, 229, 255, 0.1); }
         
-        /* Стеклянное меню - сделано меньше, чтобы влезало */
+        /* Меню, которое точно влезает и нажимается */
         .tab-menu { 
-            display: flex; justify-content: space-between; 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
             background: var(--card-bg); 
             backdrop-filter: blur(20px);
             border-top: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color); 
             margin-bottom: 20px; 
-            overflow-x: auto; scrollbar-width: none;
             position: sticky; top: 0; z-index: 100;
-            padding: 0 5px;
+            padding: 5px;
         }
-        .tab-menu::-webkit-scrollbar { display: none; }
         .tab-btn { 
             background: none; border: none; color: var(--text-muted); 
-            padding: 15px 10px; font-weight: 600; font-size: 12px; font-family: inherit;
-            cursor: pointer; white-space: nowrap; transition: 0.3s;
-            position: relative; text-transform: uppercase; letter-spacing: 0.5px;
-            flex: 1; text-align: center;
+            padding: 12px 15px; font-weight: 600; font-size: 13px; font-family: inherit;
+            cursor: pointer; transition: 0.3s;
+            border-radius: 8px; margin: 2px;
         }
-        .tab-btn:hover { color: var(--text-main); }
-        .tab-btn.active { color: var(--accent-color); text-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
-        .tab-btn.active::after {
-            content: ''; position: absolute; bottom: 0; left: 10%; width: 80%; height: 3px;
-            background: var(--accent-color); border-radius: 3px 3px 0 0;
-            box-shadow: 0 -2px 15px var(--accent-color);
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.05); }
+        .tab-btn.active { 
+            color: #000; 
+            background: var(--accent-color); 
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
         }
 
         .container { max-width: 600px; margin: 0 auto; padding: 0 15px 40px; }
         
         .alert { 
             background: var(--card-bg); border: 1px solid var(--border-color); 
-            border-radius: 16px; padding: 15px; margin-bottom: 20px; 
+            border-radius: 12px; padding: 15px; margin-bottom: 20px; 
             display: flex; align-items: center; gap: 15px; backdrop-filter: blur(20px);
         }
         .alert-icon { font-size: 24px; }
@@ -117,14 +116,12 @@
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         .card { 
             background: var(--card-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; 
+            border: 1px solid var(--border-color); border-radius: 14px; padding: 15px; 
             display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: 0.3s;
         }
-        .card:hover { border-color: rgba(0, 229, 255, 0.3); }
         
-        .card-title { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600;}
-        .card-value { font-size: 24px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px;}
+        .card-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; font-weight: 600;}
+        .card-value { font-size: 22px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px;}
         
         .live-dot {
             width: 8px; height: 8px; background-color: #00ff88; border-radius: 50%;
@@ -136,24 +133,21 @@
         
         .forecast { 
             background: var(--card-bg); backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 20px; 
+            border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; margin-bottom: 20px; 
         }
         .forecast h2 { margin: 0 0 15px 0; font-size: 14px; font-weight: 700; text-align: center; text-transform: uppercase;}
         
-        /* УЛУЧШЕННЫЙ ПРОГНОЗ */
+        /* ИДЕАЛЬНЫЙ ПРОГНОЗ (БЕЗ ПЕРЕНОСОВ И КЛЕВЕТЫ) */
         .day-row { 
             display: flex; justify-content: space-between; align-items: center; 
             padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
             white-space: nowrap; 
         }
         .day-row:last-child { border-bottom: none; }
-        .day-name { font-weight: 600; font-size: 14px; width: 22%; }
-        .day-icon { font-size: 20px; width: 15%; text-align: center; }
-        .day-temp { font-weight: 800; font-size: 14px; width: 25%; text-align: right; }
-        
-        .day-desc-box { width: 38%; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
-        .day-desc { color: var(--text-muted); font-size: 11px; }
-        .day-prob { color: var(--accent-color); font-size: 10px; font-weight: 700; margin-top: 3px; background: rgba(0,229,255,0.1); padding: 2px 5px; border-radius: 4px; }
+        .day-name { font-weight: 600; font-size: 14px; width: 30%; }
+        .day-icon { font-size: 20px; width: 20%; text-align: center; }
+        .day-temp { font-weight: 800; font-size: 15px; width: 25%; text-align: right; color: var(--accent-color);}
+        .day-desc { color: var(--text-muted); font-size: 13px; width: 25%; text-align: right; }
 
         .footer { text-align: center; padding: 30px 20px; font-size: 11px; color: var(--text-muted); }
         
@@ -163,17 +157,17 @@
         .btn-close { background: rgba(248, 81, 73, 0.1); border: 1px solid rgba(248, 81, 73, 0.3); color: #fca5a5; padding: 12px; border-radius: 10px; cursor: pointer; width: 100%; font-weight: 700; margin-top: 15px; font-family: inherit;}
         .btn-action { background: linear-gradient(135deg, var(--accent-color), #0077ff); color: #000; border: none; padding: 12px; border-radius: 10px; font-weight: 800; cursor: pointer; font-family: inherit; }
         
-        .tab-content { display: none; animation: slideUp 0.4s ease-out; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
         .tab-content.active { display: block; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .district-card { 
             cursor: pointer; transition: 0.3s; background: rgba(255,255,255,0.03); 
-            border: 1px solid var(--border-color); border-radius: 14px; padding: 15px; text-align: center; 
+            border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; text-align: center; 
         }
         .district-card:hover { border-color: var(--accent-color); background: rgba(255,255,255,0.06);}
         .district-card .d-name { font-weight: 700; margin-bottom: 5px; font-size: 13px;}
-        .district-card .d-temp { font-size: 22px; font-weight: 800; }
+        .district-card .d-temp { font-size: 20px; font-weight: 800; }
         .district-card .d-wind { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
     </style>
 </head>
@@ -188,7 +182,6 @@
         <button class="refresh-btn" onclick="refreshAll()">↻</button>
     </header>
 
-    <!-- Уменьшенное меню, чтобы влезало на экран -->
     <div class="tab-menu">
         <button onclick="openTab('main', this)" class="tab-btn active">Погода</button>
         <button onclick="openTab('district', this)" class="tab-btn">Район</button>
@@ -209,7 +202,7 @@
             <div class="grid">
                 <div class="card" style="grid-column: span 2; padding: 20px 15px;">
                     <div class="card-title">Температура воздуха</div>
-                    <p class="card-value" id="main-temp" style="font-size: 48px;">... <span class="live-dot"></span></p>
+                    <p class="card-value" id="main-temp" style="font-size: 42px;">... <span class="live-dot"></span></p>
                     <div class="card-sub" id="main-feels">Ощущается как ...</div>
                 </div>
                 <div class="card">
@@ -375,6 +368,14 @@
             const input = document.getElementById('community-input');
             if (!input.value.trim()) return;
             const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            let msgs = JSON.parse(localStorage.getItem('weatherMe       
-        
-    
+            let msgs = JSON.parse(localStorage.getItem('weatherMessages')) || [];
+            msgs.unshift({ text: input.value, time: time });
+            localStorage.setItem('weatherMessages', JSON.stringify(msgs));
+            input.value = ''; loadMessages();
+        }
+        function loadMessages() {
+            const board = document.getElementById('message-board'); board.innerHTML = '';
+            let msgs = JSON.parse(localStorage.getItem('weatherMessages')) || [];
+            if (msgs.length === 0) { board.innerHTML = '<p style="color: #94a3b8; font-size: 12px; text-align: center;">Пока тихо...</p>'; return; }
+            msgs.forEach(m => {
+                board.innerHTML += `<div style="background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px; border-left: 3px solid var(--ac
