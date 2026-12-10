@@ -160,46 +160,13 @@
             
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
-                
-                <div class="day-row">
-                    <div class="day-name">Пн, 10 дек</div>
-                    <div class="day-icon">☀️</div>
-                    <div class="day-temp">-24° / -28°</div>
-                    <div class="day-desc">Ясно</div>
+                <div id="forecast-container">
+                    <div class="day-row"><div class="day-name">Загрузка...</div></div>
                 </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Вт, 11 дек</div>
-                    <div class="day-icon">⛅</div>
-                    <div class="day-temp">-20° / -25°</div>
-                    <div class="day-desc">Малообл.</div>
-                </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Ср, 12 дек</div>
-                    <div class="day-icon">🌨️</div>
-                    <div class="day-temp">-18° / -22°</div>
-                    <div class="day-desc">Снег</div>
-                </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Чт, 13 дек</div>
-                    <div class="day-icon">💨</div>
-                    <div class="day-temp">-21° / -26°</div>
-                    <div class="day-desc">Ветер</div>
-                </div>
-                
-                <div class="day-row">
-                    <div class="day-name">Пт, 14 дек</div>
-                    <div class="day-icon">☀️</div>
-                    <div class="day-temp">-15° / -20°</div>
-                    <div class="day-desc">Ясно</div>
-                </div>
-
             </div>
         </div>
 
-        <!-- ВКЛАДКА 2: РАЙОН (работает автоматически) -->
+        <!-- ВКЛАДКА 2: РАЙОН (автоматически) -->
         <div id="tab-district" class="tab-content">
             <div class="forecast">
                 <h2>Погода в районе</h2>
@@ -263,7 +230,7 @@
     </footer>
 
     <script>
-        // Переключение вкладок
+        // ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК =====
         function openTab(tabName, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.getElementById('tab-' + tabName).classList.add('active');
@@ -271,7 +238,70 @@
             btn.classList.add('active');
         }
 
-        // Автоматическое обновление вкладки "Район"
+        // ===== АВТОПРОГНОЗ НА 5 ДНЕЙ =====
+        async function loadForecast() {
+            try {
+                const url = 'https://api.open-meteo.com/v1/forecast?latitude=65.90&longitude=65.35&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia/Yekaterinburg&forecast_days=5';
+                const response = await fetch(url);
+                const data = await response.json();
+
+                const container = document.getElementById('forecast-container');
+                container.innerHTML = '';
+
+                const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+                const monthNames = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+
+                // Иконки и описания по коду погоды WMO
+                const weatherIcons = {
+                    0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️',
+                    45: '🌫️', 48: '🌫️',
+                    51: '🌦️', 53: '🌦️', 55: '🌧️',
+                    61: '🌧️', 63: '🌧️', 65: '🌧️',
+                    71: '🌨️', 73: '🌨️', 75: '❄️', 77: '❄️',
+                    80: '🌦️', 81: '🌧️', 82: '⛈️',
+                    85: '🌨️', 86: '❄️',
+                    95: '⛈️', 96: '⛈️', 99: '⛈️'
+                };
+                const weatherDesc = {
+                    0: 'Ясно', 1: 'Малообл.', 2: 'Перемен.', 3: 'Пасмурно',
+                    45: 'Туман', 48: 'Изморозь',
+                    51: 'Морось', 53: 'Морось', 55: 'Морось',
+                    61: 'Дождь', 63: 'Дождь', 65: 'Ливень',
+                    71: 'Снег', 73: 'Снег', 75: 'Снегопад', 77: 'Снежные зёрна',
+                    80: 'Ливень', 81: 'Ливень', 82: 'Ливень',
+                    85: 'Снегопад', 86: 'Снегопад',
+                    95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом'
+                };
+
+                for (let i = 0; i < 5; i++) {
+                    const date = new Date(data.daily.time[i]);
+                    const dayName = dayNames[date.getDay()];
+                    const dayNum = date.getDate();
+                    const month = monthNames[date.getMonth()];
+                    const code = data.daily.weathercode[i];
+                    const icon = weatherIcons[code] || '🌡️';
+                    const desc = weatherDesc[code] || '—';
+                    const maxT = Math.round(data.daily.temperature_2m_max[i]);
+                    const minT = Math.round(data.daily.temperature_2m_min[i]);
+
+                    const row = document.createElement('div');
+                    row.className = 'day-row';
+                    row.innerHTML = `
+                        <div class="day-name">${dayName}, ${dayNum} ${month}</div>
+                        <div class="day-icon">${icon}</div>
+                        <div class="day-temp">${maxT}° / ${minT}°</div>
+                        <div class="day-desc">${desc}</div>
+                    `;
+                    container.appendChild(row);
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки прогноза:', error);
+                document.getElementById('forecast-container').innerHTML = 
+                    '<div class="day-row"><div class="day-name">Ошибка загрузки</div></div>';
+            }
+        }
+
+        // ===== АВТООБНОВЛЕНИЕ ВКЛАДКИ "РАЙОН" =====
         async function updateDistrictWeather() {
             const locations = {
                 muzhi:       { lat: 65.40, lon: 64.71, id: 'temp-muzhi' },
@@ -295,11 +325,15 @@
             }
         }
 
-        // Запуск при загрузке и автообновление каждые 10 минут
+        // ===== ЗАПУСК =====
+        loadForecast();
         updateDistrictWeather();
-        setInterval(updateDistrictWeather, 600000);
+
+        // Автообновление каждые 10 минут
+        setInterval(() => {
+            loadForecast();
+            updateDistrictWeather();
+        }, 600000);
     </script>
 </body>
 </html>
-            
-                                    
