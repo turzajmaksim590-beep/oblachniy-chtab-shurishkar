@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Метеодневник Шурышкар</title>
     
-    <!-- ⚠️ ВСТАВЬ СЮДА СВОЙ КОД ОТ GOOGLE -->
     <meta name="google-site-verification" content="U_5Z_mJM4WUaxDQPNpMZsO3CUpyvYiKs6YUr8jOOphE" />
     
     <style>
@@ -36,7 +35,6 @@
         .header h1 { margin: 0; font-size: 22px; font-weight: 800; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
         .header p { margin: 5px 0 0 0; font-size: 12px; color: var(--text-muted); }
         
-        /* Красивое и кликабельное меню */
         .tab-menu { 
             display: flex; flex-wrap: wrap; justify-content: center; 
             background: var(--card-bg); backdrop-filter: blur(20px);
@@ -58,7 +56,6 @@
 
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         
-        /* КАРТОЧКИ С ЭФФЕКТОМ СВЕЧЕНИЯ ПРИ НАЖАТИИ */
         .card { 
             background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 15px; 
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -79,7 +76,6 @@
         .forecast { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
         .forecast h2 { margin: 0 0 15px 0; font-size: 14px; font-weight: 700; text-align: center; text-transform: uppercase;}
         
-        /* ИДЕАЛЬНЫЙ ПРОГНОЗ (Сетка) */
         .day-row { 
             display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; 
             align-items: center; padding: 12px 0; 
@@ -125,92 +121,85 @@
 
     <div class="container">
         
-        <!-- ВКЛАДКА 1: ПОГОДА -->
+        <!-- ВКЛАДКА 1: ПОГОДА (статичная - ты сам пишешь данные) -->
         <div id="tab-main" class="tab-content active">
             
-            <!-- ПРЕДУПРЕЖДЕНИЕ -->
             <div class="alert">
                 <div class="alert-icon">🚨</div>
-                <div class="alert-text">Внимание: Гололедно-изморозевое отложение!</div>
+                <div class="alert-text">Внимание: Аномальные морозы до -35°C!</div>
             </div>
             
             <div class="grid">
-                <!-- ТЕМПЕРАТУРА -->
                 <div class="card" style="grid-column: span 2; padding: 25px;">
                     <div class="card-title">Температура воздуха</div>
                     <p class="card-value" style="font-size: 48px;">-22 °C</p>
                     <div class="card-sub">Ощущается как -30 °C</div>
                 </div>
                 
-                <!-- ВЕТЕР -->
                 <div class="card">
                     <div class="card-title">Ветер</div>
                     <p class="card-value">4 м/с</p>
                     <div class="card-sub">Северо-Западный</div>
                 </div>
                 
-                <!-- ДАВЛЕНИЕ -->
                 <div class="card">
                     <div class="card-title">Давление</div>
                     <p class="card-value">1012 гПа</p>
                 </div>
                 
-                <!-- ВЛАЖНОСТЬ -->
                 <div class="card">
                     <div class="card-title">Влажность</div>
                     <p class="card-value">78 %</p>
                 </div>
                 
-                <!-- ОСАДКИ -->
                 <div class="card">
                     <div class="card-title">Осадки</div>
                     <p class="card-value">0.0 мм</p>
                 </div>
             </div>
             
-            <!-- ПРОГНОЗ -->
             <div class="forecast">
                 <h2>Прогноз на 5 дней</h2>
                 
                 <div class="day-row">
-                    <div class="day-name">Пт, 11 дек</div>
+                    <div class="day-name">Пн, 10 дек</div>
                     <div class="day-icon">☀️</div>
-                    <div class="day-temp">-21° / -24°</div>
+                    <div class="day-temp">-24° / -28°</div>
                     <div class="day-desc">Ясно</div>
                 </div>
                 
                 <div class="day-row">
-                    <div class="day-name">Сб, 12 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-21° / -25°</div>
+                    <div class="day-name">Вт, 11 дек</div>
+                    <div class="day-icon">⛅</div>
+                    <div class="day-temp">-20° / -25°</div>
                     <div class="day-desc">Малообл.</div>
                 </div>
                 
                 <div class="day-row">
-                    <div class="day-name">Вс, 13 дек</div>
-                    <div class="day-icon">☁️</div>
-                    <div class="day-temp">-12° / -21°</div>
-                    <div class="day-desc">Облачно</div>
+                    <div class="day-name">Ср, 12 дек</div>
+                    <div class="day-icon">🌨️</div>
+                    <div class="day-temp">-18° / -22°</div>
+                    <div class="day-desc">Снег</div>
                 </div>
                 
                 <div class="day-row">
-                    <div class="day-name">Пн, 14 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-9° / -11°</div>
-                    <div class="day-desc">Малообл.</div>
+                    <div class="day-name">Чт, 13 дек</div>
+                    <div class="day-icon">💨</div>
+                    <div class="day-temp">-21° / -26°</div>
+                    <div class="day-desc">Ветер</div>
                 </div>
                 
                 <div class="day-row">
-                    <div class="day-name">Вт, 15 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-12° / -17°</div>
-                    <div class="day-desc">Малообл.</div>
+                    <div class="day-name">Пт, 14 дек</div>
+                    <div class="day-icon">☀️</div>
+                    <div class="day-temp">-15° / -20°</div>
+                    <div class="day-desc">Ясно</div>
                 </div>
 
             </div>
         </div>
 
-        <!-- ВКЛАДКА 2: РАЙОН -->
+        <!-- ВКЛАДКА 2: РАЙОН (работает автоматически) -->
         <div id="tab-district" class="tab-content">
             <div class="forecast">
                 <h2>Погода в районе</h2>
@@ -225,9 +214,15 @@
                     </div>
                     <div class="card">
                         <div class="card-title">Лопхари</div>
-                        <p id="temp-lopkhari" class="card-value" style="font
-                        
-        
+                        <p id="temp-lopkhari" class="card-value" style="font-size: 20px;">--°C</p>
+                    </div>
+                    <div class="card" style="border-color: var(--accent-color); background: rgba(0,229,255,0.05);">
+                        <div class="card-title" style="color: var(--accent-color);">Шурышкары</div>
+                        <p id="temp-shuryshkary" class="card-value" style="font-size: 20px;">--°C</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- ВКЛАДКА 3: КАРТА -->
         <div id="tab-map" class="tab-content">
@@ -244,7 +239,7 @@
             <div class="forecast">
                 <h2>📖 Полезная информация</h2>
                 <div style="font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-top: 15px;">
-                    <p><b>Давление:</b> Норма для Шурышкар — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
+                    <p><b>Давление:</b> Норма для Шурышкара — 1010-1015 гПа. Падает — к осадкам, растет — к морозу.</p>
                     <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
                     <p><b>Одежда:</b> При температуре ниже -25°C обязательно надевайте термобелье и пуховик.</p>
                 </div>
@@ -268,13 +263,43 @@
     </footer>
 
     <script>
-        // Скрипт для переключения вкладок
+        // Переключение вкладок
         function openTab(tabName, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.getElementById('tab-' + tabName).classList.add('active');
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
+
+        // Автоматическое обновление вкладки "Район"
+        async function updateDistrictWeather() {
+            const locations = {
+                muzhi:       { lat: 65.40, lon: 64.71, id: 'temp-muzhi' },
+                ovgort:      { lat: 64.83, lon: 63.97, id: 'temp-ovgort' },
+                lopkhari:    { lat: 64.98, lon: 65.75, id: 'temp-lopkhari' },
+                shuryshkary: { lat: 65.90, lon: 65.35, id: 'temp-shuryshkary' }
+            };
+
+            for (const [key, data] of Object.entries(locations)) {
+                try {
+                    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${data.lat}&longitude=${data.lon}&current_weather=true`);
+                    const result = await response.json();
+                    const temp = Math.round(result.current_weather.temperature);
+                    const element = document.getElementById(data.id);
+                    if (element) {
+                        element.innerText = `${temp}°C`;
+                    }
+                } catch (error) {
+                    console.error(`Ошибка загрузки для ${key}:`, error);
+                }
+            }
+        }
+
+        // Запуск при загрузке и автообновление каждые 10 минут
+        updateDistrictWeather();
+        setInterval(updateDistrictWeather, 600000);
     </script>
 </body>
 </html>
+            
+                                    
