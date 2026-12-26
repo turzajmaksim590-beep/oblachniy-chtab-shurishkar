@@ -3,168 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Метеодневник Шурышкар</title>
-    
-    <!-- Твой код подтверждения Google -->
+    <title>MMSR ASIAN RUSSIA — Метеомониторинг</title>
+
+    <!-- Твой код Google -->
     <meta name="google-site-verification" content="U_5Z_mJM4WUaxDQPNpMZsO3CUpyvYiKs6YUr8jOOphE" />
-    
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&display=swap');
-        
+
         :root {
-            --bg-color: #040810;
-            --card-bg: rgba(16, 24, 40, 0.6);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --accent-color: #00e5ff;
-            --accent-glow: 0 0 25px rgba(0, 229, 255, 0.4);
+            --card-bg: rgba(16, 24, 40, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent: #00e5ff;
+            --accent2: #a78bfa;
             --text-main: #f8fafc;
             --text-muted: #8b9bb4;
         }
 
-        body { 
-            font-family: 'Montserrat', sans-serif; 
-            background: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.15), transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(138, 43, 226, 0.1), transparent 40%);
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #03070f;
+            background-image:
+                radial-gradient(circle at 20% 0%, rgba(0,229,255,0.18), transparent 45%),
+                radial-gradient(circle at 80% 100%, rgba(167,139,250,0.15), transparent 45%);
             background-attachment: fixed;
-            color: var(--text-main); 
+            color: var(--text-main);
             margin: 0; padding: 0; min-height: 100vh;
-            -webkit-tap-highlight-color: transparent;
         }
 
-        .header { padding: 35px 15px 20px; text-align: center; }
-        
-        /* ИДЕАЛЬНО ПЛАВНОЕ ПЕРЕЛИВАНИЕ */
-        .header h1 { 
-            margin: 0; font-size: 28px; font-weight: 900; 
-            background: linear-gradient(90deg, #ffffff, #00e5ff, #a78bfa, #ffffff);
+        .header { padding: 40px 15px 25px; text-align: center; }
+        .header h1 {
+            margin: 0; font-size: 30px; font-weight: 900;
+            background: linear-gradient(90deg, #fff, var(--accent), var(--accent2), #fff);
             background-size: 200% 100%;
-            -webkit-background-clip: text; 
+            -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-            filter: drop-shadow(0 4px 10px rgba(0,229,255,0.3));
             animation: shimmer 6s linear infinite;
         }
+        @keyframes shimmer { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+        .header p { margin: 10px 0 0 0; font-size: 13px; color: var(--text-muted); }
 
-        @keyframes shimmer {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
-        }
-
-        .header p { margin: 10px 0 0 0; font-size: 13px; color: var(--text-muted); font-weight: 500;}
-        
-        /* МЕНЮ */
-        .tab-menu { 
-            display: flex; flex-wrap: wrap; justify-content: center; 
-            background: rgba(10, 15, 25, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); 
+        .tab-menu {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            background: rgba(10, 15, 25, 0.8); backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
             margin-bottom: 25px; position: sticky; top: 0; z-index: 100; padding: 10px;
         }
-        .tab-btn { 
-            background: none; border: none; color: var(--text-muted); 
-            padding: 12px 22px; font-weight: 700; font-size: 13px; font-family: inherit;
-            cursor: pointer; border-radius: 12px; margin: 3px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            letter-spacing: 0.5px;
+        .tab-btn {
+            background: none; border: none; color: var(--text-muted);
+            padding: 12px 24px; font-weight: 700; font-size: 13px; font-family: inherit;
+            cursor: pointer; border-radius: 12px; margin: 3px; transition: .3s;
         }
-        
         input[type="radio"] { display: none; }
-        
+
         #tab1:checked ~ .tab-menu label[for="tab1"],
         #tab2:checked ~ .tab-menu label[for="tab2"],
-        #tab3:checked ~ .tab-menu label[for="tab3"],
-        #tab4:checked ~ .tab-menu label[for="tab4"] { 
-            color: #000; background: var(--accent-color); box-shadow: var(--accent-glow); font-weight: 900;
+        #tab3:checked ~ .tab-menu label[for="tab3"] {
+            color: #000; background: var(--accent);
+            box-shadow: 0 0 20px rgba(0,229,255,0.5); font-weight: 900;
         }
-        
-        .content-wrapper { max-width: 600px; margin: 0 auto; padding: 0 15px 50px; }
-        .tab-content { display: none; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        
-        #tab1:checked ~ .content-wrapper #content1,
-        #tab2:checked ~ .content-wrapper #content2,
-        #tab3:checked ~ .content-wrapper #content3,
-        #tab4:checked ~ .content-wrapper #content4 { display: block; }
 
-        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .wrapper { max-width: 620px; margin: 0 auto; padding: 0 15px 50px; }
+        .tab-content { display: none; animation: slideUp .6s cubic-bezier(.16,1,.3,1); }
+        #tab1:checked ~ .wrapper #content1,
+        #tab2:checked ~ .wrapper #content2,
+        #tab3:checked ~ .wrapper #content3 { display: block; }
+        @keyframes slideUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
 
-        .alert { 
-            background: linear-gradient(90deg, rgba(248, 81, 73, 0.2), rgba(248, 81, 73, 0.05)); 
-            border-left: 4px solid #f87171; border-radius: 14px; padding: 16px; margin-bottom: 25px; 
-            display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(18px);
+            border: 1px solid var(--border-color); border-radius: 24px;
+            padding: 25px; margin-bottom: 22px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.35);
         }
-        .alert-icon { font-size: 26px; filter: drop-shadow(0 0 10px rgba(248,81,73,0.5)); }
-        .alert-text { font-size: 14px; font-weight: 700; color: #fca5a5; }
+        .card h2 {
+            margin: 0 0 18px 0; font-size: 15px; font-weight: 900;
+            text-align: center; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .card p { font-size: 14px; line-height: 1.8; color: #cbd5e1; }
+        .date-edit { color: var(--accent); font-weight: 800; }
 
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
-        
-        /* ПРЕМИАЛЬНЫЕ КАРТОЧКИ */
-        .card { 
-            background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--border-color); border-radius: 24px; padding: 22px 18px; 
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            cursor: pointer; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            position: relative; overflow: hidden;
+        .book-section {
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
         }
-        
-        .card::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
-            transform: skewX(-25deg); transition: 0.5s;
+        .book-section:last-child { border-bottom: none; }
+        .book-section h3 {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 800;
+            margin: 0 0 6px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .card:hover::before { left: 200%; }
-        .card:active { 
-            transform: scale(0.95); box-shadow: 0 0 30px rgba(0, 229, 255, 0.3); 
-            border-color: var(--accent-color); background: rgba(0, 229, 255, 0.05);
+        .book-section h3 span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .book-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #cbd5e1;
+            display: none;
+            margin-top: 6px;
         }
-        
-        .card-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; font-weight: 700; letter-spacing: 1.5px;}
-        .card-value { font-size: 32px; font-weight: 900; margin: 0; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5);}
-        .card-sub { font-size: 13px; color: var(--accent-color); margin-top: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;}
+        .book-section.open .book-text { display: block; }
 
-        .forecast { 
-            background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--border-color); border-radius: 24px; padding: 25px; margin-bottom: 25px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        .section-title {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--accent2);
+            margin: 25px 0 15px;
+            letter-spacing: 1px;
         }
-        .forecast h2 { margin: 0 0 20px 0; font-size: 16px; font-weight: 900; text-align: center; text-transform: uppercase; letter-spacing: 1px; color: #fff;}
-        
-        /* ПРОГНОЗ */
-        .day-row { 
-            display: grid; grid-template-columns: 1.5fr 1fr 1.5fr 1.5fr; align-items: center; padding: 15px 0; 
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.2s ease;
-        }
-        .day-row:last-child { border-bottom: none; }
-        .day-row:hover { background: rgba(255,255,255,0.02); border-radius: 10px; }
-        .day-row:active { transform: scale(0.98); background: rgba(0, 229, 255, 0.1); }
-        
-        .day-name { font-weight: 800; font-size: 14px; text-align: left; color: #e2e8f0;}
-        .day-icon { font-size: 26px; text-align: center; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
-        .day-temp { font-weight: 900; font-size: 16px; text-align: center; color: var(--accent-color); text-shadow: 0 0 10px rgba(0,229,255,0.2);}
-        .day-desc { color: var(--text-muted); font-size: 13px; text-align: right; font-weight: 600;}
-
-        /* РАЙОН */
-        .district-forecast { margin-top: 15px; background: rgba(0,0,0,0.3); border-radius: 14px; padding: 12px; width: 100%; box-sizing: border-box;}
-        .district-day { display: flex; justify-content: space-between; font-size: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 600;}
-        .district-day:last-child { border: none; }
-        .district-rain { color: var(--accent-color); font-weight: 800;}
 
         .footer { text-align: center; padding: 40px 20px; font-size: 12px; color: var(--text-muted); }
-        iframe { width: 100%; height: 350px; border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);}
-
-        /* МОДАЛЬНОЕ ОКНО */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 10000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
-        .modal-content { background: #0b1320; border: 1px solid var(--border-color); padding: 25px; border-radius: 24px; max-width: 500px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.8);}
-        .btn-close { background: rgba(248, 81, 73, 0.15); color: #fca5a5; border: 1px solid rgba(248, 81, 73, 0.3); padding: 16px; border-radius: 14px; cursor: pointer; width: 100%; font-weight: 900; margin-top: 20px; font-family: inherit; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;}
-        .btn-close:hover { background: rgba(248, 81, 73, 0.25); }
-        
-        /* АСТРО-КАРТОЧКИ */
-        .astro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .astro-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1);}
-        .astro-icon { font-size: 36px; margin-bottom: 8px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));}
-        .astro-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; font-weight: 700; letter-spacing: 1px;}
-        .astro-value { font-size: 16px; font-weight: 900; color: var(--accent-color); text-shadow: 0 0 10px rgba(0,229,255,0.3);}
+        iframe { width: 100%; height: 350px; border: none; border-radius: 18px; }
     </style>
 </head>
 <body>
@@ -172,212 +128,122 @@
     <input type="radio" name="tabs" id="tab1" checked>
     <input type="radio" name="tabs" id="tab2">
     <input type="radio" name="tabs" id="tab3">
-    <input type="radio" name="tabs" id="tab4">
 
     <header class="header">
-        <div style="font-size: 50px; margin-bottom: 10px; filter: drop-shadow(0 0 25px #00e5ff);">❄️</div>
-        <h1>Метеодневник Шурышкар</h1>
-        <p>Последняя сводка: 21 декабря 08:00</p>
+        <div style="font-size: 52px; margin-bottom: 10px; filter: drop-shadow(0 0 25px #00e5ff);">❄️</div>
+        <h1>MMSR ASIAN RUSSIA</h1>
+        <p>Синоптический мониторинг Азиатской части России</p>
     </header>
 
     <div class="tab-menu">
-        <label for="tab1" class="tab-btn">Погода</label>
-        <label for="tab2" class="tab-btn">Район</label>
-        <label for="tab3" class="tab-btn">Радар</label>
-        <label for="tab4" class="tab-btn">Инфо</label>
+        <label for="tab1" class="tab-btn">Синоптика</label>
+        <label for="tab2" class="tab-btn">Радар</label>
+        <label for="tab3" class="tab-btn">Инфо</label>
     </div>
 
-    <div class="content-wrapper">
-        
-        <!-- ВКЛАДКА 1: ПОГОДА -->
+    <div class="wrapper">
+
+        <!-- ВКЛАДКА 1: СИНОПТИКА -->
         <div id="content1" class="tab-content">
-            <div class="alert">
-                <div class="alert-icon">🚨</div>
-                <div class="alert-text">Внимание: Возможно в районе местами низовая метель!</div>
-            </div>
-            
-            <div class="grid">
-                <div class="card" style="grid-column: span 2; padding: 30px;">
-                    <div class="card-title">Температура воздуха</div>
-                    <p class="card-value" style="font-size: 56px;">-21 °C</p>
-                    <div class="card-sub">Ощущается как -25 °C</div>
-                </div>
-                
-                <div class="card">
-                    <div class="card-title">Ветер</div>
-                    <p class="card-value">8 м/с</p>
-                    <div class="card-sub">Юго-запад</div>
-                </div>
-                
-                <div class="card">
-                    <div class="card-title">Давление</div>
-                    <p class="card-value">1032 <span style="font-size: 16px; color: #8b9bb4;">гПа</span></p>
-                </div>
-                
-                <div class="card">
-                    <div class="card-title">Влажность</div>
-                    <p class="card-value">76 %</p>
-                </div>
-                
-                <div class="card">
-                    <div class="card-title">Осадки</div>
-                    <p class="card-value">0.0 <span style="font-size: 16px; color: #8b9bb4;">мм</span></p>
-                </div>
-            </div>
-            
-            <div class="forecast">
-                <h2>Прогноз на 5 дней</h2>
-                <div class="day-row">
-                    <div class="day-name">Вт, 22 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-14° / -18°</div>
-                    <div class="day-desc">Малообл.</div>
-                </div>
-                <div class="day-row">
-                    <div class="day-name">Ср, 23 дек</div>
-                    <div class="day-icon">🌨️</div>
-                    <div class="day-temp">-5° / -15°</div>
-                    <div class="day-desc">Пасмурно</div>
-                </div>
-                <div class="day-row">
-                    <div class="day-name">Чт, 24 дек</div>
-                    <div class="day-icon">☁️</div>
-                    <div class="day-temp">-4° / -10°</div>
-                    <div class="day-desc">Облачно</div>
-                </div>
-                <div class="day-row">
-                    <div class="day-name">Пт, 25 дек</div>
-                    <div class="day-icon">🌤️</div>
-                    <div class="day-temp">-3° / -11°</div>
-                    <div class="day-desc">Малооблачно</div>
-                </div>
-                <div class="day-row">
-                    <div class="day-name">Сб, 26дек</div>
-                    <div class="day-icon">☁️</div>
-                    <div class="day-temp">-7° / -11°</div>
-                    <div class="day-desc">Облачно</div>
-                </div>
+            <div class="card">
+                <h2>Синоптический разбор на <span class="date-edit">26 декабря 2026</span></h2>
+                <p>
+                    Погодную обстановку в Азиатской части России определяет <b>гребень антициклона</b>.
+                    Осадков не ожидается, ветер слабый. В ближайшие сутки существенных изменений не прогнозируется.
+                </p>
+                <p style="margin-top:14px; font-size:12px; color: var(--text-muted); text-align:center;">
+                    Источник: Meteoblue • Обновлено 26.12.2026
+                </p>
             </div>
         </div>
 
-        <!-- ВКЛАДКА 2: РАЙОН (АВТОМАТИЧЕСКИЙ) -->
+        <!-- ВКЛАДКА 2: РАДАР -->
         <div id="content2" class="tab-content">
-            <div class="forecast">
-                <h2>Погода в районе</h2>
-                <p style="text-align: center; font-size: 13px; color: #8b9bb4; margin-bottom: 20px; font-weight: 600;">Данные обновляются автоматически.</p>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                    <div class="card" onclick="showChart('muzhi', 'Мужи', 65.39, 64.69)">
-                        <div class="card-title">Мужи</div>
-                        <p class="card-value" id="temp-muzhi" style="font-size: 22px;">...</p>
-                        <div class="district-forecast" id="forecast-muzhi"></div>
-                    </div>
-                    <div class="card" onclick="showChart('ovgort', 'Овгорт', 64.96, 64.07)">
-                        <div class="card-title">Овгорт</div>
-                        <p class="card-value" id="temp-ovgort" style="font-size: 22px;">...</p>
-                        <div class="district-forecast" id="forecast-ovgort"></div>
-                    </div>
-                    <div class="card" onclick="showChart('lophari', 'Лопхари', 65.05, 65.85)">
-                        <div class="card-title">Лопхари</div>
-                        <p class="card-value" id="temp-lophari" style="font-size: 22px;">...</p>
-                        <div class="district-forecast" id="forecast-lophari"></div>
-                    </div>
-                    <div class="card" onclick="showChart('shuryshkary', 'Шурышкары', 65.90, 65.35)" style="border-color: var(--accent-color); box-shadow: 0 0 20px rgba(0,229,255,0.15);">
-                        <div class="card-title" style="color: var(--accent-color);">Шурышкары</div>
-                        <p class="card-value" id="temp-shuryshkary" style="font-size: 22px;">...</p>
-                        <div class="district-forecast" id="forecast-shuryshkary"></div>
-                    </div>
-                </div>
+            <div class="card">
+                <h2>📡 Радар осадков</h2>
+                <iframe src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&detailLat=65.900&detailLon=65.350&width=650&height=450&zoom=7&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" allowfullscreen></iframe>
+                <p style="text-align:center; font-size:12px; color: var(--text-muted); margin-top:10px;">
+                    Данные радара: Meteoblue
+                </p>
             </div>
         </div>
 
-        <!-- ВКЛАДКА 3: КАРТА -->
+        <!-- ВКЛАДКА 3: ИНФО (100 ГЛАВ) -->
         <div id="content3" class="tab-content">
-            <div class="forecast">
-                <h2>Радар осадков</h2>
-                <div style="margin-top: 15px;">
-                    <iframe src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&detailLat=65.900&detailLon=65.350&width=650&height=450&zoom=7&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" allowfullscreen></iframe>
-                </div>
-            </div>
-        </div>
+            <div class="card">
+                <h2>📖 Книга погоды: 100 глав</h2>
+                <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:20px;">
+                    Нажми на главу, чтобы раскрыть объяснение.
+                </p>
 
-        <!-- ВКЛАДКА 4: ИНФО -->
-        <div id="content4" class="tab-content">
-            <div class="forecast">
-                <h2>🌙 Астрономия</h2>
-                <div class="astro-grid" style="margin-top: 20px;">
-                    <div class="astro-card">
-                        <div class="astro-icon" id="moonIcon">🌕</div>
-                        <div class="astro-title">Фаза луны</div>
-                        <div class="astro-value" id="moonPhase">Полнолуние</div>
-                    </div>
-                    <div class="astro-card">
-                        <div class="astro-icon">🌅</div>
-                        <div class="astro-title">Солнце</div>
-                        <div style="font-size: 13px; color: #cbd5e1; margin-top: 8px; font-weight: 600;">
-                            Восход: <span id="sunriseTime" style="font-weight: 900; color: #fbbf24;">...</span><br>
-                            Закат: <span id="sunsetTime" style="font-weight: 900; color: #f87171;">...</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                <!-- ===== ЛЁГКИЕ ===== -->
+                <div class="section-title">🌤 ЛЁГКИЕ (простые)</div>
 
-            <div class="forecast">
-                <h2>ℹ️ О проекте</h2>
-                <div style="font-size: 14px; line-height: 1.8; color: #cbd5e1; margin-top: 15px; font-weight: 500;">
-                    <p>Сайт создан для жителей села <b>Шурышкары</b>.</p>
-                    <p><b>Автор:</b> Турзай Максим</p>
-                    <p><b>Технологии:</b> HTML, CSS, GitHub Pages, Open-Meteo.</p>
-                </div>
-            </div>
-        </div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>1. Атмосфера <span>→</span></h3><div class="book-text">Воздушная оболочка Земли. В нижнем слое (тропосфере) живёт вся погода.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>2. Тропосфера <span>→</span></h3><div class="book-text">Нижний слой до 10–12 км. Здесь облака, дождь, ветер.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>3. Стратосфера <span>→</span></h3><div class="book-text">Слой выше тропосферы. Там сухо и находится озоновый слой.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>4. Атмосферное давление <span>→</span></h3><div class="book-text">Вес воздуха. Норма ~1013 гПа. Падает — к непогоде, растёт — к ясной.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>5. Изобара <span>→</span></h3><div class="book-text">Линия на карте с одинаковым давлением.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>6. Ветер <span>→</span></h3><div class="book-text">Движение воздуха из зоны высокого давления в зону низкого.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>7. Циклон <span>→</span></h3><div class="book-text">Область низкого давления. Жди ветер, облака и осадки.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>8. Антициклон <span>→</span></h3><div class="book-text">Область высокого давления. Ясно, сухо, часто морозно.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>9. Ложбина <span>→</span></h3><div class="book-text">Вытянутая зона низкого давления. Там часто проходят фронты.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>10. Гребень <span>→</span></h3><div class="book-text">Вытянутая зона высокого давления. Погода ясная.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>11. Атмосферный фронт <span>→</span></h3><div class="book-text">Граница между тёплой и холодной массой.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>12. Тёплый фронт <span>→</span></h3><div class="book-text">Плавное потепление, долгие слоистые облака, обложной дождь.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>13. Холодный фронт <span>→</span></h3><div class="book-text">Резкая смена погоды: ливень, шквал, похолодание.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>14. Фронт окклюзии <span>→</span></h3><div class="book-text">Холодный фронт догнал тёплый. Сложная погода.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>15. Облако <span>→</span></h3><div class="book-text">Скопление капель воды или льда в воздухе.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>16. Кучевые облака <span>→</span></h3><div class="book-text">Белые «барашки» хорошей погоды.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>17. Кучево-дождевые (КДО) <span>→</span></h3><div class="book-text">Мощные башни с наковальней. Ливни, грозы, град.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>18. Слоистые облака <span>→</span></h3><div class="book-text">Серое «одеяло». Морось, туман.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>19. Перистые облака <span>→</span></h3><div class="book-text">Тонкие «перья» из льда на высоте 6–12 км.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>20. Туман <span>→</span></h3><div class="book-text">Облако у земли. Видимость меньше 1 км.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>21. Дымка <span>→</span></h3><div class="book-text">Лёгкое помутнение воздуха, видимость 1–10 км.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>22. Дождь <span>→</span></h3><div class="book-text">Капли воды, падающие из облака.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>23. Ливень <span>→</span></h3><div class="book-text">Сильный кратковременный дождь.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>24. Снег <span>→</span></h3><div class="book-text">Кристаллы льда, падающие из облака.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>25. Мокрый снег <span>→</span></h3><div class="book-text">Смесь снега и дождя.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>26. Град <span>→</span></h3><div class="book-text">Ледяные шарики из мощных гроз.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>27. Метель <span>→</span></h3><div class="book-text">Сильный ветер поднимает снег, видимость падает.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>28. Гроза <span>→</span></h3><div class="book-text">Молнии, гром и ливень.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>29. Молния <span>→</span></h3><div class="book-text">Электрический разряд в атмосфере.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>30. Гром <span>→</span></h3><div class="book-text">Звук от расширения воздуха при молнии.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>31. Влажность <span>→</span></h3><div class="book-text">Сколько водяного пара в воздухе.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>32. Точка росы <span>→</span></h3><div class="book-text">Температура начала конденсации.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>33. Конденсация <span>→</span></h3><div class="book-text">Пар превращается в капли воды.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>34. Испарение <span>→</span></h3><div class="book-text">Вода превращается в пар. Забирает тепло.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>35. Порыв <span>→</span></h3><div class="book-text">Кратковременное усиление ветра.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>36. Шквал <span>→</span></h3><div class="book-text">Резкое сильное усиление ветра.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>37. Направление ветра <span>→</span></h3><div class="book-text">Откуда дует ветер (С, Ю, З, В и т.д.).</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>38. Прогноз погоды <span>→</span></h3><div class="book-text">Расчёт будущей погоды по моделям и картам.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>39. Синоптическая карта <span>→</span></h3><div class="book-text">Карта с изобарами, фронтами и центрами давления.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>40. Радар осадков <span>→</span></h3><div class="book-text">Показывает, где идут дождь или снег в реальном времени.</div></div>
 
-    </div>
+                <!-- ===== СЛОЖНЫЕ ===== -->
+                <div class="section-title">🔬 СЛОЖНЫЕ (профессиональные)</div>
 
-    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ГРАФИКА -->
-    <div id="chartModal" class="modal">
-        <div class="modal-content">
-            <h2 id="modalTitle" style="color: var(--accent-color); margin-top: 0; text-align: center; font-size: 20px; font-weight: 900;">График</h2>
-            <div style="height: 250px; width: 100%; margin-top: 20px;">
-                <canvas id="weatherChart"></canvas>
-            </div>
-            <button class="btn-close" onclick="closeChart()">Закрыть</button>
-        </div>
-    </div>
-
-    <footer class="footer">
-        <p style="color: var(--accent-color); font-weight: 900; margin-bottom: 8px; letter-spacing: 2px; font-size: 13px;">МЕТЕОДНЕВНИК ШУРЫШКАР</p>
-        <p>© 2026. Автор: Турзай Максим.</p>
-    </footer>
-
-    <script>
-        let myChart = null;
-        const cities = {
-            'muzhi': { lat: 65.39, lon: 64.69 },
-            'ovgort': { lat: 64.96, lon: 64.07 },
-            'lophari': { lat: 65.05, lon: 65.85 },
-            'shuryshkary': { lat: 65.90, lon: 65.35 }
-        };
-
-        // ЛУНА
-        function getMoonPhase() {
-            const now = new Date();
-            const lp = 2551443; 
-            const new_moon = new Date(1970, 0, 7, 20, 35, 0);
-            const phase = ((now.getTime() - new_moon.getTime()) / 1000) % lp;
-            const age = Math.floor(phase / (24 * 3600));
-            if (age < 1) return { icon: '🌑', name: 'Новолуние' };
-            if (age < 7) return { icon: '🌒', name: 'Молодая луна' };
-            if (age < 8) return { icon: '🌓', name: '1-я четверть' };
-            if (age < 14) return { icon: '🌔', name: 'Растущая луна' };
-            if (age < 15) return { icon: '🌕', name: 'Полнолуние' };
-            if (age < 21) return { icon: '🌖', name: 'Убывающая луна' };
-            if (age < 22) return { icon: '🌗', name: '3-я четверть' };
-            if (age < 29) return { icon: '🌘', name: 'Старая луна' };
-            return { icon: '🌑', name: 'Новолуние' };
-        }
-
-        // ЗАГРУЗКА ДЛЯ РАЙОНА
-        async function fetchDistrictData() {
-            const moon = getMoonPhase();
-            document.getElementById('moonIcon').textContent = moon.i
+                <div class="book-section" onclick="toggleSection(this)"><h3>41. CAPE <span>→</span></h3><div class="book-text">Энергия конвекции — «топливо» для гроз. Чем выше, тем мощнее гроза.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>42. CIN <span>→</span></h3><div class="book-text">Торможение конвекции — «крышка», не дающая воздуху подняться.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>43. Триггер <span>→</span></h3><div class="book-text">Спусковой крючок для грозы: фронт, гора, outflow.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>44. Сдвиг ветра <span>→</span></h3><div class="book-text">Изменение ветра с высотой. Важен для суперячеек.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>45. Суперячейка <span>→</span></h3><div class="book-text">Самая мощная гроза с вращением. Торнадо и крупный град.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>46. Мезоциклон <span>→</span></h3><div class="book-text">Вращающийся восходящий поток внутри суперячейки.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>47. Торнадо (смерч) <span>→</span></h3><div class="book-text">Сильный вихрь под грозой, касающийся земли.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>48. Холодная воронка <span>→</span></h3><div class="book-text">Слабый вихрь под небольшим облаком, без мезоциклона.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>49. Лендспаут <span>→</span></h3><div class="book-text">Смерч, который «растёт» от земли вверх под обычным облаком.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>50. Водяной смерч <span>→</span></h3><div class="book-text">Вихрь над водой.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>51. Микропорыв <span>→</span></h3><div class="book-text">Сильный нисходящий поток от грозы, бьёт в землю и расходится.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>52. Шкваловый ворот <span>→</span></h3><div class="book-text">Облако-вал на переднем крае грозы. Приносит шквал.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>53. Outflow <span>→</span></h3><div class="book-text">Холодный воздух, растекающийся от грозы по земле.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>54. Мезомасштабный конвективный комплекс (МКК) <span>→</span></h3><div class="book-text">«Поезд» из гроз, живёт 6–12 часов, даёт затяжные ливни.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>55. Сухая линия <span>→</span></h3><div class="book-text">Граница между сухим и влажным воздухом без перепада температуры.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>56. Ледяной дождь <span>→</span></h3><div class="book-text">Капли при минусе не замерзают в воздухе и замерзают при ударе.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>57. Тропический циклон <span>→</span></h3><div class="book-text">Ураган/тайфун. Питается тёплой водой океана.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>58. Глаз циклона <span>→</span></h3><div class="book-text">Спокойная зона в центре урагана.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>59. Стена глаза <span>→</span></h3><div class="book-text">Кольцо самых сильных ветров и ливней вокруг глаза.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>60. Обратная связь циклона и океана <span>→</span></h3><div class="book-text">Ветер поднимает холодную воду, и циклон ослабляет сам себя.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>61. Эффект Фудзивара <span>→</span></h3><div class="book-text">Два циклона рядом начинают влиять друг на друга.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>62. Тропический переход <span>→</span></h3><div class="book-text">Обычный циклон превращается в тропический ураган.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>63. Гравитационные волны <span>→</span></h3><div class="book-text">Колебания воздуха в атмосфере. Причина турбулентности.</div></div>
+                <div class="book-section" onclick="toggleSection(this)"><h3>64. Дивергенция <span>→</span></h3><div class="book-text">Расхождение по
