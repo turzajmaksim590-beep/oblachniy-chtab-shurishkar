@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+                 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -65,17 +65,15 @@
         }
 
         .wrapper { max-width: 620px; margin: 0 auto; padding: 0 15px 50px; }
-        .tab-content { display: none; animation: slideUp .6s cubic-bezier(.16,1,.3,1); }
+        .tab-content { display: none; }
         #tab1:checked ~ .wrapper #content1,
         #tab2:checked ~ .wrapper #content2,
         #tab3:checked ~ .wrapper #content3 { display: block; }
-        @keyframes slideUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
 
         .card {
             background: var(--card-bg); backdrop-filter: blur(18px);
             border: 1px solid var(--border-color); border-radius: 24px;
             padding: 25px; margin-bottom: 22px;
-            box-shadow: 0 12px 35px rgba(0,0,0,0.35);
         }
         .card h2 {
             margin: 0 0 18px 0; font-size: 15px; font-weight: 900;
@@ -84,31 +82,40 @@
         .card p { font-size: 14px; line-height: 1.8; color: #cbd5e1; }
         .date-edit { color: var(--accent); font-weight: 800; }
 
-        .book-section {
-            margin-bottom: 16px;
+        /* ГЛАВЫ НА DETAILS */
+        details {
+            margin-bottom: 12px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding-bottom: 12px;
+            padding-bottom: 10px;
         }
-        .book-section:last-child { border-bottom: none; }
-        .book-section h3 {
+        summary {
             color: var(--accent);
             font-size: 14px;
             font-weight: 800;
-            margin: 0 0 6px 0;
             cursor: pointer;
+            list-style: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 6px 0;
         }
-        .book-section h3 span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-        .book-text {
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: '→';
+            color: var(--text-muted);
+            font-size: 12px;
+            transition: transform .2s;
+        }
+        details[open] summary::after {
+            content: '↓';
+            transform: rotate(0deg);
+        }
+        details p {
             font-size: 13px;
             line-height: 1.7;
             color: #cbd5e1;
-            display: none;
-            margin-top: 6px;
+            margin: 6px 0 0;
         }
-        .book-section.open .book-text { display: block; }
 
         .section-title {
             text-align: center;
@@ -168,82 +175,134 @@
             </div>
         </div>
 
-        <!-- ВКЛАДКА 3: ИНФО (100 ГЛАВ) -->
+        <!-- ВКЛАДКА 3: ИНФО -->
         <div id="content3" class="tab-content">
             <div class="card">
                 <h2>📖 Книга погоды: 100 глав</h2>
-                <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-bottom:20px;">
-                    Нажми на главу, чтобы раскрыть объяснение.
-                </p>
 
-                <!-- ===== ЛЁГКИЕ ===== -->
                 <div class="section-title">🌤 ЛЁГКИЕ (простые)</div>
 
-                <div class="book-section" onclick="toggleSection(this)"><h3>1. Атмосфера <span>→</span></h3><div class="book-text">Воздушная оболочка Земли. В нижнем слое (тропосфере) живёт вся погода.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>2. Тропосфера <span>→</span></h3><div class="book-text">Нижний слой до 10–12 км. Здесь облака, дождь, ветер.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>3. Стратосфера <span>→</span></h3><div class="book-text">Слой выше тропосферы. Там сухо и находится озоновый слой.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>4. Атмосферное давление <span>→</span></h3><div class="book-text">Вес воздуха. Норма ~1013 гПа. Падает — к непогоде, растёт — к ясной.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>5. Изобара <span>→</span></h3><div class="book-text">Линия на карте с одинаковым давлением.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>6. Ветер <span>→</span></h3><div class="book-text">Движение воздуха из зоны высокого давления в зону низкого.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>7. Циклон <span>→</span></h3><div class="book-text">Область низкого давления. Жди ветер, облака и осадки.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>8. Антициклон <span>→</span></h3><div class="book-text">Область высокого давления. Ясно, сухо, часто морозно.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>9. Ложбина <span>→</span></h3><div class="book-text">Вытянутая зона низкого давления. Там часто проходят фронты.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>10. Гребень <span>→</span></h3><div class="book-text">Вытянутая зона высокого давления. Погода ясная.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>11. Атмосферный фронт <span>→</span></h3><div class="book-text">Граница между тёплой и холодной массой.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>12. Тёплый фронт <span>→</span></h3><div class="book-text">Плавное потепление, долгие слоистые облака, обложной дождь.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>13. Холодный фронт <span>→</span></h3><div class="book-text">Резкая смена погоды: ливень, шквал, похолодание.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>14. Фронт окклюзии <span>→</span></h3><div class="book-text">Холодный фронт догнал тёплый. Сложная погода.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>15. Облако <span>→</span></h3><div class="book-text">Скопление капель воды или льда в воздухе.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>16. Кучевые облака <span>→</span></h3><div class="book-text">Белые «барашки» хорошей погоды.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>17. Кучево-дождевые (КДО) <span>→</span></h3><div class="book-text">Мощные башни с наковальней. Ливни, грозы, град.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>18. Слоистые облака <span>→</span></h3><div class="book-text">Серое «одеяло». Морось, туман.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>19. Перистые облака <span>→</span></h3><div class="book-text">Тонкие «перья» из льда на высоте 6–12 км.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>20. Туман <span>→</span></h3><div class="book-text">Облако у земли. Видимость меньше 1 км.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>21. Дымка <span>→</span></h3><div class="book-text">Лёгкое помутнение воздуха, видимость 1–10 км.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>22. Дождь <span>→</span></h3><div class="book-text">Капли воды, падающие из облака.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>23. Ливень <span>→</span></h3><div class="book-text">Сильный кратковременный дождь.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>24. Снег <span>→</span></h3><div class="book-text">Кристаллы льда, падающие из облака.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>25. Мокрый снег <span>→</span></h3><div class="book-text">Смесь снега и дождя.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>26. Град <span>→</span></h3><div class="book-text">Ледяные шарики из мощных гроз.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>27. Метель <span>→</span></h3><div class="book-text">Сильный ветер поднимает снег, видимость падает.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>28. Гроза <span>→</span></h3><div class="book-text">Молнии, гром и ливень.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>29. Молния <span>→</span></h3><div class="book-text">Электрический разряд в атмосфере.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>30. Гром <span>→</span></h3><div class="book-text">Звук от расширения воздуха при молнии.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>31. Влажность <span>→</span></h3><div class="book-text">Сколько водяного пара в воздухе.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>32. Точка росы <span>→</span></h3><div class="book-text">Температура начала конденсации.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>33. Конденсация <span>→</span></h3><div class="book-text">Пар превращается в капли воды.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>34. Испарение <span>→</span></h3><div class="book-text">Вода превращается в пар. Забирает тепло.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>35. Порыв <span>→</span></h3><div class="book-text">Кратковременное усиление ветра.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>36. Шквал <span>→</span></h3><div class="book-text">Резкое сильное усиление ветра.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>37. Направление ветра <span>→</span></h3><div class="book-text">Откуда дует ветер (С, Ю, З, В и т.д.).</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>38. Прогноз погоды <span>→</span></h3><div class="book-text">Расчёт будущей погоды по моделям и картам.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>39. Синоптическая карта <span>→</span></h3><div class="book-text">Карта с изобарами, фронтами и центрами давления.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>40. Радар осадков <span>→</span></h3><div class="book-text">Показывает, где идут дождь или снег в реальном времени.</div></div>
+                <details><summary>1. Атмосфера</summary><p>Воздушная оболочка Земли. В нижнем слое живёт вся погода.</p></details>
+                <details><summary>2. Тропосфера</summary><p>Нижний слой до 10–12 км. Здесь облака, дождь, ветер.</p></details>
+                <details><summary>3. Стратосфера</summary><p>Слой выше тропосферы. Там сухо и озоновый слой.</p></details>
+                <details><summary>4. Атмосферное давление</summary><p>Вес воздуха. Норма ~1013 гПа. Падает — к непогоде.</p></details>
+                <details><summary>5. Изобара</summary><p>Линия на карте с одинаковым давлением.</p></details>
+                <details><summary>6. Ветер</summary><p>Движение воздуха из зоны высокого давления в зону низкого.</p></details>
+                <details><summary>7. Циклон</summary><p>Область низкого давления. Жди ветер, облака и осадки.</p></details>
+                <details><summary>8. Антициклон</summary><p>Область высокого давления. Ясно, сухо, часто морозно.</p></details>
+                <details><summary>9. Ложбина</summary><p>Вытянутая зона низкого давления. Там часто проходят фронты.</p></details>
+                <details><summary>10. Гребень</summary><p>Вытянутая зона высокого давления. Погода ясная.</p></details>
+                <details><summary>11. Атмосферный фронт</summary><p>Граница между тёплой и холодной массой.</p></details>
+                <details><summary>12. Тёплый фронт</summary><p>Плавное потепление, слоистые облака, обложной дождь.</p></details>
+                <details><summary>13. Холодный фронт</summary><p>Резкая смена погоды: ливень, шквал, похолодание.</p></details>
+                <details><summary>14. Фронт окклюзии</summary><p>Холодный фронт догнал тёплый. Сложная погода.</p></details>
+                <details><summary>15. Облако</summary><p>Скопление капель воды или льда в воздухе.</p></details>
+                <details><summary>16. Кучевые облака</summary><p>Белые «барашки» хорошей погоды.</p></details>
+                <details><summary>17. Кучево-дождевые (КДО)</summary><p>Мощные башни с наковальней. Ливни, грозы, град.</p></details>
+                <details><summary>18. Слоистые облака</summary><p>Серое «одеяло». Морось, туман.</p></details>
+                <details><summary>19. Перистые облака</summary><p>Тонкие «перья» из льда на высоте 6–12 км.</p></details>
+                <details><summary>20. Туман</summary><p>Облако у земли. Видимость меньше 1 км.</p></details>
+                <details><summary>21. Дымка</summary><p>Лёгкое помутнение воздуха, видимость 1–10 км.</p></details>
+                <details><summary>22. Дождь</summary><p>Капли воды, падающие из облака.</p></details>
+                <details><summary>23. Ливень</summary><p>Сильный кратковременный дождь.</p></details>
+                <details><summary>24. Снег</summary><p>Кристаллы льда, падающие из облака.</p></details>
+                <details><summary>25. Мокрый снег</summary><p>Смесь снега и дождя.</p></details>
+                <details><summary>26. Град</summary><p>Ледяные шарики из мощных гроз.</p></details>
+                <details><summary>27. Метель</summary><p>Сильный ветер поднимает снег, видимость падает.</p></details>
+                <details><summary>28. Гроза</summary><p>Молнии, гром и ливень.</p></details>
+                <details><summary>29. Молния</summary><p>Электрический разряд в атмосфере.</p></details>
+                <details><summary>30. Гром</summary><p>Звук от расширения воздуха при молнии.</p></details>
+                <details><summary>31. Влажность</summary><p>Сколько водяного пара в воздухе.</p></details>
+                <details><summary>32. Точка росы</summary><p>Температура начала конденсации.</p></details>
+                <details><summary>33. Конденсация</summary><p>Пар превращается в капли воды.</p></details>
+                <details><summary>34. Испарение</summary><p>Вода превращается в пар. Забирает тепло.</p></details>
+                <details><summary>35. Порыв</summary><p>Кратковременное усиление ветра.</p></details>
+                <details><summary>36. Шквал</summary><p>Резкое сильное усиление ветра.</p></details>
+                <details><summary>37. Направление ветра</summary><p>Откуда дует ветер.</p></details>
+                <details><summary>38. Прогноз погоды</summary><p>Расчёт будущей погоды по моделям и картам.</p></details>
+                <details><summary>39. Синоптическая карта</summary><p>Карта с изобарами, фронтами и центрами давления.</p></details>
+                <details><summary>40. Радар осадков</summary><p>Показывает, где идут дождь или снег в реальном времени.</p></details>
 
-                <!-- ===== СЛОЖНЫЕ ===== -->
                 <div class="section-title">🔬 СЛОЖНЫЕ (профессиональные)</div>
 
-                <div class="book-section" onclick="toggleSection(this)"><h3>41. CAPE <span>→</span></h3><div class="book-text">Энергия конвекции — «топливо» для гроз. Чем выше, тем мощнее гроза.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>42. CIN <span>→</span></h3><div class="book-text">Торможение конвекции — «крышка», не дающая воздуху подняться.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>43. Триггер <span>→</span></h3><div class="book-text">Спусковой крючок для грозы: фронт, гора, outflow.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>44. Сдвиг ветра <span>→</span></h3><div class="book-text">Изменение ветра с высотой. Важен для суперячеек.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>45. Суперячейка <span>→</span></h3><div class="book-text">Самая мощная гроза с вращением. Торнадо и крупный град.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>46. Мезоциклон <span>→</span></h3><div class="book-text">Вращающийся восходящий поток внутри суперячейки.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>47. Торнадо (смерч) <span>→</span></h3><div class="book-text">Сильный вихрь под грозой, касающийся земли.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>48. Холодная воронка <span>→</span></h3><div class="book-text">Слабый вихрь под небольшим облаком, без мезоциклона.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>49. Лендспаут <span>→</span></h3><div class="book-text">Смерч, который «растёт» от земли вверх под обычным облаком.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>50. Водяной смерч <span>→</span></h3><div class="book-text">Вихрь над водой.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>51. Микропорыв <span>→</span></h3><div class="book-text">Сильный нисходящий поток от грозы, бьёт в землю и расходится.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>52. Шкваловый ворот <span>→</span></h3><div class="book-text">Облако-вал на переднем крае грозы. Приносит шквал.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>53. Outflow <span>→</span></h3><div class="book-text">Холодный воздух, растекающийся от грозы по земле.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>54. Мезомасштабный конвективный комплекс (МКК) <span>→</span></h3><div class="book-text">«Поезд» из гроз, живёт 6–12 часов, даёт затяжные ливни.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>55. Сухая линия <span>→</span></h3><div class="book-text">Граница между сухим и влажным воздухом без перепада температуры.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>56. Ледяной дождь <span>→</span></h3><div class="book-text">Капли при минусе не замерзают в воздухе и замерзают при ударе.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>57. Тропический циклон <span>→</span></h3><div class="book-text">Ураган/тайфун. Питается тёплой водой океана.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>58. Глаз циклона <span>→</span></h3><div class="book-text">Спокойная зона в центре урагана.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>59. Стена глаза <span>→</span></h3><div class="book-text">Кольцо самых сильных ветров и ливней вокруг глаза.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>60. Обратная связь циклона и океана <span>→</span></h3><div class="book-text">Ветер поднимает холодную воду, и циклон ослабляет сам себя.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>61. Эффект Фудзивара <span>→</span></h3><div class="book-text">Два циклона рядом начинают влиять друг на друга.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>62. Тропический переход <span>→</span></h3><div class="book-text">Обычный циклон превращается в тропический ураган.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>63. Гравитационные волны <span>→</span></h3><div class="book-text">Колебания воздуха в атмосфере. Причина турбулентности.</div></div>
-                <div class="book-section" onclick="toggleSection(this)"><h3>64. Дивергенция <span>→</span></h3><div class="book-text">Расхождение по
+                <details><summary>41. CAPE</summary><p>Энергия конвекции — «топливо» для гроз.</p></details>
+                <details><summary>42. CIN</summary><p>Торможение конвекции — «крышка» для воздуха.</p></details>
+                <details><summary>43. Триггер</summary><p>Спусковой крючок для грозы: фронт, гора, outflow.</p></details>
+                <details><summary>44. Сдвиг ветра</summary><p>Изменение ветра с высотой. Важен для суперячеек.</p></details>
+                <details><summary>45. Суперячейка</summary><p>Самая мощная гроза с вращением.</p></details>
+                <details><summary>46. Мезоциклон</summary><p>Вращающийся восходящий поток внутри суперячейки.</p></details>
+                <details><summary>47. Торнадо (смерч)</summary><p>Сильный вихрь под грозой, касающийся земли.</p></details>
+                <details><summary>48. Холодная воронка</summary><p>Слабый вихрь под облаком без мезоциклона.</p></details>
+                <details><summary>49. Лендспаут</summary><p>Смерч, который «растёт» от земли вверх.</p></details>
+                <details><summary>50. Водяной смерч</summary><p>Вихрь над водой.</p></details>
+                <details><summary>51. Микропорыв</summary><p>Сильный нисходящий поток от грозы, бьёт в землю.</p></details>
+                <details><summary>52. Шкваловый ворот</summary><p>Облако-вал на переднем крае грозы.</p></details>
+                <details><summary>53. Outflow</summary><p>Холодный воздух, растекающийся от грозы по земле.</p></details>
+                <details><summary>54. МКК</summary><p>«Поезд» из гроз, живёт 6–12 часов.</p></details>
+                <details><summary>55. Сухая линия</summary><p>Граница между сухим и влажным воздухом.</p></details>
+                <details><summary>56. Ледяной дождь</summary><p>Капли замерзают при ударе о поверхность.</p></details>
+                <details><summary>57. Тропический циклон</summary><p>Ураган/тайфун. Питается тёплой водой.</p></details>
+                <details><summary>58. Глаз циклона</summary><p>Спокойная зона в центре урагана.</p></details>
+                <details><summary>59. Стена глаза</summary><p>Кольцо самых сильных ветров вокруг глаза.</p></details>
+                <details><summary>60. Обратная связь циклона и океана</summary><p>Ветер поднимает холодную воду, и циклон ослабляет себя.</p></details>
+                <details><summary>61. Эффект Фудзивара</summary><p>Два циклона рядом влияют друг на друга.</p></details>
+                <details><summary>62. Тропический переход</summary><p>Обычный циклон превращается в тропический ураган.</p></details>
+                <details><summary>63. Гравитационные волны</summary><p>Колебания воздуха в атмосфере. Причина турбулентности.</p></details>
+                <details><summary>64. Дивергенция</summary><p>Расхождение потоков наверху. «Насос» для циклона.</p></details>
+                <details><summary>65. Конвергенция</summary><p>Сходимость потоков. Воздух поднимается.</p></details>
+                <details><summary>66. Адвекция</summary><p>Перенос тепла или холода ветром.</p></details>
+                <details><summary>67. Бароклинная неустойчивость</summary><p>Механизм роста внетропических циклонов.</p></details>
+                <details><summary>68. Тропопауза</summary><p>Граница между тропосферой и стратосферой.</p></details>
+                <details><summary>69. Тропопаузный разрыв</summary><p>Тропопауза складывается, сухой воздух падает вниз.</p></details>
+                <details><summary>70. Экмановская спираль</summary><p>Ветер с высотой закручивается из-за трения.</p></details>
+                <details><summary>71. Альбедо</summary><p>Отражательная способность поверхности.</p></details>
+                <details><summary>72. Парниковый эффект</summary><p>Газы задерживают тепло у Земли.</p></details>
+                <details><summary>73. Климат</summary><p>Средняя погода за много лет.</p></details>
+                <details><summary>74. Поле геопотенциала</summary><p>«Рельеф» атмосферы на высотах.</p></details>
+                <details><summary>75. Наковальня</summary><p>Плоская вершина грозового облака.</p></details>
+                <details><summary>76. Анафронт</summary><p>Холодный фронт с очень быстрым подъёмом тёплого воздуха.</p></details>
+                <details><summary>77. Катафронт</summary><p>Тёплый фронт, который движется очень быстро.</p></details>
+                <details><summary>78. Шкваловая линия</summary><p>Цепочка гроз, движущаяся с большой скоростью.</p></details>
+                <details><summary>79. Холодный бассейн</summary><p>Запертый холодный воздух в долине.</p></details>
+                <details><summary>80. Термическая депрессия</summary><p>Область низкого давления над прогретой сушей.</p></details>
+                <details><summary>81. Орографическая блокировка</summary><p>Горы не пускают циклон дальше.</p></details>
+                <details><summary>82. Фёновый эффект</summary><p>Тёплый сухой ветер, спускающийся с гор.</p></details>
+                <details><summary>83. Бора</summary><p>Сильный холодный ветер с гор к морю.</p></details>
+                <details><summary>84. Атмосферная река</summary><p>Узкий длинный коридор влаги из тропиков.</p></details>
+                <details><summary>85. Бомбогенез</summary><p>Взрывное углубление циклона.</p></details>
+                <details><summary>86. Атмосферный блок</summary><p>Антициклон, который стоит на месте неделями.</p></details>
+                <details><summary>87. Волны Россби</summary><p>Гигантские волны в атмосфере, управляющие погодой.</p></details>
+                <details><summary>88. Струйное течение</summary><p>Сильный поток воздуха на высоте 10 км.</p></details>
+                <details><summary>89. Внезапное стратосферное потепление</summary><p>Резкий нагрев стратосферы над полюсом.</p></details>
+                <details><summary>90. Полярный вихрь</summary><p>Огромный циклон в стратосфере над полюсом.</p></details>
+                <details><summary>91. Микроклимат</summary><p>Погода на маленьком участке.</p></details>
+                <details><summary>92. Городской остров тепла</summary><p>В городе теплее, чем в деревне.</p></details>
+                <details><summary>93. Смог</summary><p>Смесь дыма и тумана, вредна для здоровья.</p></details>
+                <details><summary>94. Пыльная буря</summary><p>Сильный ветер поднимает пыль и песок.</p></details>
+                <details><summary>95. Северное сияние</summary><p>Свечение атмосферы от солнечных частиц.</p></details>
+                <details><summary>96. Гало</summary><p>Кольцо вокруг Солнца или Луны из-за кристаллов льда.</p></details>
+                <details><summary>97. Радуга</summary><p>Оптическое явление из-за преломления света в каплях.</p></details>
+                <details><summary>98. Зарница</summary><p>Вспышки от далёких гроз без грома.</p></details>
+                <details><summary>99. Вирга</summary><p>Осадки, которые испаряются, не долетев до земли.</p></details>
+                <details><summary>100. Облачная система</summary><p>Группа облаков, связанных общим движением.</p></details>
+
+            </div>
+
+            <div class="card">
+                <h2>ℹ️ О проекте</h2>
+                <p>Сайт создан для жителей Азиатской части России и метеолюбителей.</p>
+                <p><b>Автор:</b> Турзай Максим</p>
+                <p><b>Источник данных:</b> Meteoblue</p>
+                <p><b>Технологии:</b> HTML, CSS, GitHub Pages.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p style="color: var(--accent); font-weight: 900; margin-bottom: 8px; letter-spacing: 2px; font-size: 13px;">MMSR ASIAN RUSSIA</p>
+        <p>© 2026. Автор: Турзай Максим.</p>
+    </footer>
+
+</body>
+</html>
