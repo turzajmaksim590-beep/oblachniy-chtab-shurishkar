@@ -1,114 +1,153 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>MMSR ASIAN RUSSIA — Метеомониторинг</title>
+    <title>MMSR ASIAN RUSSIA — Scientific Meteorology</title>
 
     <!-- Твой код Google -->
     <meta name="google-site-verification" content="U_5Z_mJM4WUaxDQPNpMZsO3CUpyvYiKs6YUr8jOOphE" />
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
         :root {
-            --card-bg: rgba(16, 24, 40, 0.7);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --accent: #00e5ff;
-            --accent2: #a78bfa;
-            --text-main: #f8fafc;
-            --text-muted: #8b9bb4;
+            --bg: #0b0e13;
+            --bg2: #11161d;
+            --card: #141a22;
+            --border: #232c38;
+            --line: #1c232d;
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-dim: rgba(88, 166, 255, 0.12);
         }
+
+        * { box-sizing: border-box; }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background: #03070f;
-            background-image:
-                radial-gradient(circle at 20% 0%, rgba(0,229,255,0.18), transparent 45%),
-                radial-gradient(circle at 80% 100%, rgba(167,139,250,0.15), transparent 45%);
-            background-attachment: fixed;
-            color: var(--text-main);
             margin: 0; padding: 0; min-height: 100vh;
+            font-family: 'IBM Plex Sans', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(88, 166, 255, 0.07), transparent 55%),
+                linear-gradient(180deg, var(--bg2), var(--bg) 70%);
+            background-attachment: fixed;
         }
 
-        .header { padding: 40px 15px 25px; text-align: center; }
+        .header { padding: 40px 16px 22px; text-align: center; border-bottom: 1px solid var(--border); }
         .header h1 {
-            margin: 0; font-size: 30px; font-weight: 900;
-            background: linear-gradient(90deg, #fff, var(--accent), var(--accent2), #fff);
-            background-size: 200% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmer 6s linear infinite;
+            margin: 0; font-size: 24px; font-weight: 500; letter-spacing: 2.5px;
         }
-        @keyframes shimmer { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
-        .header p { margin: 10px 0 0 0; font-size: 13px; color: var(--text-muted); }
+        .header h1 span { color: var(--accent); }
+        .header .subtitle {
+            margin-top: 10px; font-size: 11px; color: var(--muted);
+            letter-spacing: 1.5px; text-transform: uppercase;
+            font-family: 'IBM Plex Mono', monospace;
+        }
 
         .tab-menu {
-            display: flex; flex-wrap: wrap; justify-content: center;
-            background: rgba(10, 15, 25, 0.8); backdrop-filter: blur(20px);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 25px; position: sticky; top: 0; z-index: 100; padding: 10px;
+            display: flex; justify-content: center; gap: 0;
+            background: #10151c; border-bottom: 1px solid var(--border);
+            margin-bottom: 28px; position: sticky; top: 0; z-index: 100;
+            flex-wrap: wrap;
         }
         .tab-btn {
-            background: none; border: none; color: var(--text-muted);
-            padding: 12px 22px; font-weight: 700; font-size: 13px; font-family: inherit;
-            cursor: pointer; border-radius: 12px; margin: 3px; transition: .3s;
+            padding: 14px 24px; background: transparent; border: none;
+            border-bottom: 2px solid transparent; color: var(--muted);
+            font-family: 'IBM Plex Mono', monospace; font-weight: 500;
+            font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+            cursor: pointer; transition: all 0.2s ease;
         }
+        .tab-btn:hover { color: var(--text); }
         input[type="radio"] { display: none; }
 
         #tab1:checked ~ .tab-menu label[for="tab1"],
         #tab2:checked ~ .tab-menu label[for="tab2"],
-        #tab3:checked ~ .tab-menu label[for="tab3"] {
-            color: #000; background: var(--accent);
-            box-shadow: 0 0 20px rgba(0,229,255,0.5); font-weight: 900;
+        #tab3:checked ~ .tab-menu label[for="tab3"],
+        #tab4:checked ~ .tab-menu label[for="tab4"] {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: var(--accent-dim);
         }
 
-        .wrapper { max-width: 620px; margin: 0 auto; padding: 0 15px 50px; }
+        .wrapper { max-width: 720px; margin: 0 auto; padding: 0 16px 60px; }
         .tab-content { display: none; }
         #tab1:checked ~ .wrapper #content1,
         #tab2:checked ~ .wrapper #content2,
-        #tab3:checked ~ .wrapper #content3 { display: block; }
+        #tab3:checked ~ .wrapper #content3,
+        #tab4:checked ~ .wrapper #content4 { display: block; }
 
         .card {
-            background: var(--card-bg); backdrop-filter: blur(18px);
-            border: 1px solid var(--border-color); border-radius: 24px;
-            padding: 25px; margin-bottom: 22px;
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 6px; padding: 26px 24px; margin-bottom: 18px;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 24px; right: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
         }
         .card h2 {
-            margin: 0 0 18px 0; font-size: 15px; font-weight: 900;
-            text-align: center; text-transform: uppercase; letter-spacing: 1px;
+            margin: 0 0 18px; font-size: 12px; font-weight: 600;
+            letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+            font-family: 'IBM Plex Mono', monospace;
+            border-bottom: 1px solid var(--line); padding-bottom: 10px;
         }
-        .card p { font-size: 14px; line-height: 1.8; color: #cbd5e1; }
-        .date-edit { color: var(--accent); font-weight: 800; }
+        .card p { font-size: 14px; line-height: 1.9; color: #c9d1d9; margin: 0; }
+        .date-edit { color: var(--accent); font-weight: 600; }
 
         .search-input {
-            width: 100%; padding: 12px 16px; border-radius: 12px;
-            border: 1px solid var(--border-color); background: rgba(0,0,0,0.3);
-            color: #fff; font-family: inherit; font-size: 14px; margin-bottom: 18px; outline: none;
+            width: 100%; padding: 11px 14px; border-radius: 4px;
+            border: 1px solid var(--border); background: #0d1117;
+            color: var(--text); font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 13px; outline: none; margin-bottom: 20px;
         }
         .search-input:focus { border-color: var(--accent); }
 
-        details {
-            margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;
-        }
-        summary {
-            color: var(--accent); font-size: 14px; font-weight: 800;
-            cursor: pointer; list-style: none; display: flex; justify-content: space-between;
-            align-items: center; padding: 6px 0;
-        }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '→'; color: var(--text-muted); font-size: 12px; }
-        details[open] summary::after { content: '↓'; }
-        details p { font-size: 13px; line-height: 1.7; color: #cbd5e1; margin: 6px 0 0; }
-
         .section-title {
-            text-align: center; font-size: 14px; font-weight: 900;
-            color: var(--accent2); margin: 25px 0 15px; letter-spacing: 1px;
+            font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+            color: var(--muted); font-family: 'IBM Plex Mono', monospace;
+            margin: 24px 0 12px; padding-bottom: 8px;
+            border-bottom: 1px solid var(--line); text-transform: uppercase;
         }
 
-        .footer { text-align: center; padding: 40px 20px; font-size: 12px; color: var(--text-muted); }
-        iframe { width: 100%; height: 350px; border: none; border-radius: 18px; }
+        details { border-bottom: 1px solid var(--line); padding: 9px 0; }
+        summary {
+            list-style: none; display: flex; justify-content: space-between;
+            align-items: center; cursor: pointer; color: #d0d7de;
+            font-size: 14px; font-weight: 400;
+        }
+        summary:hover { color: var(--accent); }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: '+'; font-family: 'IBM Plex Mono', monospace;
+            color: var(--muted); font-size: 14px;
+        }
+        details[open] summary { color: var(--accent); }
+        details[open] summary::after { content: '−'; color: var(--accent); }
+        details p {
+            margin: 8px 0 0; font-size: 13px; line-height: 1.75;
+            color: var(--muted); padding-left: 12px; border-left: 2px solid var(--line);
+        }
+
+        .footer {
+            text-align: center; padding: 36px 20px; font-size: 11px;
+            color: var(--muted); font-family: 'IBM Plex Mono', monospace;
+            letter-spacing: 1px; border-top: 1px solid var(--border);
+        }
+        .footer .brand { color: var(--text); font-weight: 500; margin-bottom: 6px; }
+
+        iframe { width: 100%; height: 360px; border: 1px solid var(--border); border-radius: 6px; }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 18px; letter-spacing: 1.5px; }
+            .tab-btn { padding: 12px 12px; font-size: 10px; }
+            .card { padding: 20px 16px; }
+            .header .subtitle { font-size: 9px; }
+        }
     </style>
 </head>
 <body>
@@ -116,29 +155,30 @@
     <input type="radio" name="tabs" id="tab1" checked>
     <input type="radio" name="tabs" id="tab2">
     <input type="radio" name="tabs" id="tab3">
+    <input type="radio" name="tabs" id="tab4">
 
     <header class="header">
-        <div style="font-size: 52px; margin-bottom: 10px; filter: drop-shadow(0 0 25px #00e5ff);">❄️</div>
-        <h1>MMSR ASIAN RUSSIA</h1>
-        <p>Синоптический мониторинг Азиатской части России</p>
+        <h1>MMSR <span>ASIAN RUSSIA</span></h1>
+        <div class="subtitle">Scientific Meteorology · Synoptic Monitoring</div>
     </header>
 
     <div class="tab-menu">
         <label for="tab1" class="tab-btn">Синоптика</label>
         <label for="tab2" class="tab-btn">Радар</label>
         <label for="tab3" class="tab-btn">Инфо</label>
+        <label for="tab4" class="tab-btn">О проекте</label>
     </div>
 
     <div class="wrapper">
 
-        <!-- ВКЛАДКА 1: СИНОПТИКА (ЕДИНЫЙ ТЕКСТ) -->
+        <!-- ВКЛАДКА 1: СИНОПТИКА -->
         <div id="content1" class="tab-content">
             <div class="card">
-                <h2>Синоптическая ситуация на <span class="date-edit" id="report-date">27.12</span></h2>
+                <h2>Синоптическая ситуация на <span class="date-edit">27.12</span></h2>
                 <p>
                     Погодную обстановку в Азиатской части России в ближайшие дни определяют два сменяющих друг друга процесса. Пока 27.12 большая часть территории остаётся под влиянием циклона, 28.12 приближается антициклон — он будет образовываться прямо на самом севере. К 29.12 он сместится в Дальний Восток, принеся ясную погоду. В Западной Сибири (Омск, Новосибирск, Томск, Кемерово, Алтай) 27.12 преимущественно облачно, ночью до -10 °C, а 28.12 ожидается влияние циклона, температура от -6 °C до -9 °C, ветер южный до 1 м/с в среднем. В Восточной Сибири (Красноярск, Иркутск, Забайкалье) 27.12 облачно, местами осадки, -22 °C; 28.12 позёмка в северных местах, температура от -20 °C до -30 °C, в Новосибирске также возможна позёмка. В Якутии и на севере 27.12 преимущественно ясно, ночью до -40 °C; 28.12 сохранится мороз, в Якутске до -41 °C, осадки маловероятны. На Дальнем Востоке (Приморье, Хабаровский край, Сахалин) 27.12 ясно без осадков, кроме Камчатки, -36 °C; 28.12 на Камчатке циклон принесёт осадки и ветер, температура от -40 °C до -42 °C. На Камчатке сейчас возможны метели в связи с сильным ветром и рыхлым снегом из-за низких температур — ситуация сохранится до завтра. В северных районах одевайтесь теплее, на дорогах возможна метель, отложите дальние поездки. А какая погода у вас за окном?
                 </p>
-                <p style="margin-top:18px; font-size:12px; color: var(--text-muted); text-align:center;">
+                <p style="margin-top:18px; font-size:11px; color:var(--muted); font-family:'IBM Plex Mono',monospace;">
                     Данные: Meteoblue и открытые источники. Любительский обзор MMSR Weather Team, не официальный прогноз. При реальной угрозе ориентируйтесь на сводки МЧС.
                 </p>
             </div>
@@ -147,21 +187,21 @@
         <!-- ВКЛАДКА 2: РАДАР -->
         <div id="content2" class="tab-content">
             <div class="card">
-                <h2>📡 Радар осадков</h2>
+                <h2>Радар осадков</h2>
                 <iframe src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&detailLat=65.900&detailLon=65.350&width=650&height=450&zoom=7&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" allowfullscreen></iframe>
-                <p style="text-align:center; font-size:12px; color: var(--text-muted); margin-top:10px;">
-                    Данные радара: Meteoblue
+                <p style="text-align:center; font-size:11px; color: var(--muted); margin-top:12px; font-family:'IBM Plex Mono',monospace;">
+                    Источник: Meteoblue
                 </p>
             </div>
         </div>
 
-        <!-- ВКЛАДКА 3: ИНФО -->
+        <!-- ВКЛАДКА 3: ИНФО (БОЛЬШЕ ГЛАВ) -->
         <div id="content3" class="tab-content">
             <div class="card">
-                <h2>📖 Книга погоды: 100 глав</h2>
+                <h2>Книга погоды — 140 глав</h2>
                 <input type="text" class="search-input" id="searchInput" placeholder="Поиск по главам..." oninput="filterChapters()">
 
-                <div class="section-title">🌤 ЛЁГКИЕ (простые)</div>
+                <div class="section-title">Лёгкие (простые) — 1–50</div>
 
                 <details><summary>1. Атмосфера</summary><p>Воздушная оболочка Земли. В нижнем слое живёт вся погода.</p></details>
                 <details><summary>2. Тропосфера</summary><p>Нижний слой до 10–12 км. Здесь облака, дождь, ветер.</p></details>
@@ -203,62 +243,51 @@
                 <details><summary>38. Прогноз погоды</summary><p>Расчёт будущей погоды по моделям и картам.</p></details>
                 <details><summary>39. Синоптическая карта</summary><p>Карта с изобарами, фронтами и центрами давления.</p></details>
                 <details><summary>40. Радар осадков</summary><p>Показывает, где идут дождь или снег в реальном времени.</p></details>
+                <details><summary>41. Морось</summary><p>Мелкие капли, как пыль. Видимость ухудшается.</p></details>
+                <details><summary>42. Позёмка</summary><p>Снег «ползёт» по земле при ветре.</p></details>
+                <details><summary>43. Гололёд</summary><p>Лёд на поверхности после дождя или мороси.</p></details>
+                <details><summary>44. Гололедица</summary><p>Лёд на дорогах из-за замерзшей воды.</p></details>
+                <details><summary>45. Иней</summary><p>Кристаллы льда на траве и ветвях.</p></details>
+                <details><summary>46. Роса</summary><p>Капли воды утром на поверхности.</p></details>
+                <details><summary>47. Заморозок</summary><p>Кратковременное понижение температуры ниже 0 °C.</p></details>
+                <details><summary>48. Мгла</summary><p>Помутнение воздуха из-за пыли или дыма.</p></details>
+                <details><summary>49. Пыльная буря</summary><p>Сильный ветер поднимает пыль и песок.</p></details>
+                <details><summary>50. Смерч</summary><p>Вихрь под грозой, касающийся земли.</p></details>
 
-                <div class="section-title">🔬 СЛОЖНЫЕ (профессиональные)</div>
+                <div class="section-title">Сложные (профессиональные) — 51–140</div>
 
-                <details><summary>41. CAPE</summary><p>Энергия конвекции — «топливо» для гроз.</p></details>
-                <details><summary>42. CIN</summary><p>Торможение конвекции — «крышка» для воздуха.</p></details>
-                <details><summary>43. Триггер</summary><p>Спусковой крючок для грозы: фронт, гора, outflow.</p></details>
-                <details><summary>44. Сдвиг ветра</summary><p>Изменение ветра с высотой. Важен для суперячеек.</p></details>
-                <details><summary>45. Суперячейка</summary><p>Самая мощная гроза с вращением.</p></details>
-                <details><summary>46. Мезоциклон</summary><p>Вращающийся восходящий поток внутри суперячейки.</p></details>
-                <details><summary>47. Торнадо (смерч)</summary><p>Сильный вихрь под грозой, касающийся земли.</p></details>
-                <details><summary>48. Холодная воронка</summary><p>Слабый вихрь под облаком без мезоциклона.</p></details>
-                <details><summary>49. Лендспаут</summary><p>Смерч, который «растёт» от земли вверх.</p></details>
-                <details><summary>50. Водяной смерч</summary><p>Вихрь над водой.</p></details>
-                <details><summary>51. Микропорыв</summary><p>Сильный нисходящий поток от грозы, бьёт в землю.</p></details>
-                <details><summary>52. Шкваловый ворот</summary><p>Облако-вал на переднем крае грозы.</p></details>
-                <details><summary>53. Outflow</summary><p>Холодный воздух, растекающийся от грозы по земле.</p></details>
-                <details><summary>54. МКК</summary><p>«Поезд» из гроз, живёт 6–12 часов.</p></details>
-                <details><summary>55. Сухая линия</summary><p>Граница между сухим и влажным воздухом.</p></details>
-                <details><summary>56. Ледяной дождь</summary><p>Капли замерзают при ударе о поверхность.</p></details>
-                <details><summary>57. Тропический циклон</summary><p>Ураган/тайфун. Питается тёплой водой.</p></details>
-                <details><summary>58. Глаз циклона</summary><p>Спокойная зона в центре урагана.</p></details>
-                <details><summary>59. Стена глаза</summary><p>Кольцо самых сильных ветров вокруг глаза.</p></details>
-                <details><summary>60. Обратная связь циклона и океана</summary><p>Ветер поднимает холодную воду, и циклон ослабляет себя.</p></details>
-                <details><summary>61. Эффект Фудзивара</summary><p>Два циклона рядом влияют друг на друга.</p></details>
-                <details><summary>62. Тропический переход</summary><p>Обычный циклон превращается в тропический ураган.</p></details>
-                <details><summary>63. Гравитационные волны</summary><p>Колебания воздуха в атмосфере. Причина турбулентности.</p></details>
-                <details><summary>64. Дивергенция</summary><p>Расхождение потоков наверху. «Насос» для циклона.</p></details>
-                <details><summary>65. Конвергенция</summary><p>Сходимость потоков. Воздух поднимается.</p></details>
-                <details><summary>66. Адвекция</summary><p>Перенос тепла или холода ветром.</p></details>
-                <details><summary>67. Бароклинная неустойчивость</summary><p>Механизм роста внетропических циклонов.</p></details>
-                <details><summary>68. Тропопауза</summary><p>Граница между тропосферой и стратосферой.</p></details>
-                <details><summary>69. Тропопаузный разрыв</summary><p>Тропопауза складывается, сухой воздух падает вниз.</p></details>
-                <details><summary>70. Экмановская спираль</summary><p>Ветер с высотой закручивается из-за трения.</p></details>
-                <details><summary>71. Альбедо</summary><p>Отражательная способность поверхности.</p></details>
-                <details><summary>72. Парниковый эффект</summary><p>Газы задерживают тепло у Земли.</p></details>
-                <details><summary>73. Климат</summary><p>Средняя погода за много лет.</p></details>
-                <details><summary>74. Поле геопотенциала</summary><p>«Рельеф» атмосферы на высотах.</p></details>
-                <details><summary>75. Наковальня</summary><p>Плоская вершина грозового облака.</p></details>
-                <details><summary>76. Анафронт</summary><p>Холодный фронт с очень быстрым подъёмом тёплого воздуха.</p></details>
-                <details><summary>77. Катафронт</summary><p>Тёплый фронт, который движется очень быстро.</p></details>
-                <details><summary>78. Шкваловая линия</summary><p>Цепочка гроз, движущаяся с большой скоростью.</p></details>
-                <details><summary>79. Холодный бассейн</summary><p>Запертый холодный воздух в долине.</p></details>
-                <details><summary>80. Термическая депрессия</summary><p>Область низкого давления над прогретой сушей.</p></details>
-                <details><summary>81. Орографическая блокировка</summary><p>Горы не пускают циклон дальше.</p></details>
-                <details><summary>82. Фёновый эффект</summary><p>Тёплый сухой ветер, спускающийся с гор.</p></details>
-                <details><summary>83. Бора</summary><p>Сильный холодный ветер с гор к морю.</p></details>
-                <details><summary>84. Атмосферная река</summary><p>Узкий длинный коридор влаги из тропиков.</p></details>
-                <details><summary>85. Бомбогенез</summary><p>Взрывное углубление циклона.</p></details>
-                <details><summary>86. Атмосферный блок</summary><p>Антициклон, который стоит на месте неделями.</p></details>
-                <details><summary>87. Волны Россби</summary><p>Гигантские волны в атмосфере, управляющие погодой.</p></details>
-                <details><summary>88. Струйное течение</summary><p>Сильный поток воздуха на высоте 10 км.</p></details>
-                <details><summary>89. Внезапное стратосферное потепление</summary><p>Резкий нагрев стратосферы над полюсом.</p></details>
-                <details><summary>90. Полярный вихрь</summary><p>Огромный циклон в стратосфере над полюсом.</p></details>
-                <details><summary>91. Микроклимат</summary><p>Погода на маленьком участке.</p></details>
-                <details><summary>92. Городской остров тепла</summary><p>В городе теплее, чем в деревне.</p></details>
-                <details><summary>93. Смог</summary><p>Смесь дыма и тумана, вредна для здоровья.</p></details>
-                <details><summary>94. Пыльная буря</summary><p>Сильный ветер поднимает пыль и песок.</p></details>
-                <details><summary>95. Северное сияние</summary><p>Свечение атмосферы от солнечных частиц.</p></details>
-                <details><summary>96. Гало</summary><p>Кольцо вокруг Солнца или Луны из-за криста              
+                <details><summary>51. CAPE</summary><p>Энергия конвекции — «топливо» для гроз.</p></details>
+                <details><summary>52. CIN</summary><p>Торможение конвекции — «крышка» для воздуха.</p></details>
+                <details><summary>53. Триггер</summary><p>Спусковой крючок для грозы: фронт, гора, outflow.</p></details>
+                <details><summary>54. Сдвиг ветра</summary><p>Изменение ветра с высотой. Важен для суперячеек.</p></details>
+                <details><summary>55. Суперячейка</summary><p>Самая мощная гроза с вращением.</p></details>
+                <details><summary>56. Мезоциклон</summary><p>Вращающийся восходящий поток внутри суперячейки.</p></details>
+                <details><summary>57. Торнадо</summary><p>Сильный вихрь под грозой, касающийся земли.</p></details>
+                <details><summary>58. Холодная воронка</summary><p>Слабый вихрь под облаком без мезоциклона.</p></details>
+                <details><summary>59. Лендспаут</summary><p>Смерч, который «растёт» от земли вверх.</p></details>
+                <details><summary>60. Водяной смерч</summary><p>Вихрь над водой.</p></details>
+                <details><summary>61. Микропорыв</summary><p>Сильный нисходящий поток от грозы, бьёт в землю.</p></details>
+                <details><summary>62. Шкваловый ворот</summary><p>Облако-вал на переднем крае грозы.</p></details>
+                <details><summary>63. Outflow</summary><p>Холодный воздух, растекающийся от грозы по земле.</p></details>
+                <details><summary>64. МКК</summary><p>«Поезд» из гроз, живёт 6–12 часов.</p></details>
+                <details><summary>65. Сухая линия</summary><p>Граница между сухим и влажным воздухом.</p></details>
+                <details><summary>66. Ледяной дождь</summary><p>Капли замерзают при ударе о поверхность.</p></details>
+                <details><summary>67. Тропический циклон</summary><p>Ураган/тайфун. Питается тёплой водой.</p></details>
+                <details><summary>68. Глаз циклона</summary><p>Спокойная зона в центре урагана.</p></details>
+                <details><summary>69. Стена глаза</summary><p>Кольцо самых сильных ветров вокруг глаза.</p></details>
+                <details><summary>70. Обратная связь циклона и океана</summary><p>Ветер поднимает холодную воду, и циклон ослабляет себя.</p></details>
+                <details><summary>71. Эффект Фудзивара</summary><p>Два циклона рядом влияют друг на друга.</p></details>
+                <details><summary>72. Тропический переход</summary><p>Обычный циклон превращается в тропический ураган.</p></details>
+                <details><summary>73. Гравитационные волны</summary><p>Колебания воздуха в атмосфере. Причина турбулентности.</p></details>
+                <details><summary>74. Дивергенция</summary><p>Расхождение потоков наверху. «Насос» для циклона.</p></details>
+                <details><summary>75. Конвергенция</summary><p>Сходимость потоков. Воздух поднимается.</p></details>
+                <details><summary>76. Адвекция</summary><p>Перенос тепла или холода ветром.</p></details>
+                <details><summary>77. Бароклинная неустойчивость</summary><p>Механизм роста внетропических циклонов.</p></details>
+                <details><summary>78. Тропопауза</summary><p>Граница между тропосферой и стратосферой.</p></details>
+                <details><summary>79. Тропопаузный разрыв</summary><p>Тропопауза складывается, сухой воздух падает вниз.</p></details>
+                <details><summary>80. Экмановская спираль</summary><p>Ветер с высотой закручивается из-за трения.</p></details>
+                <details><summary>81. Альбедо</summary><p>Отражательная способность поверхности.</p></details>
+                <details><summary>82. Парниковый эффект</summary><p>Газы задерживают тепло у Земли.</p></details>
+                <details><summary>83. Климат</summary><p>Средняя погода за много лет.</p></details>
+                <details><summary>84. Поле геопотенциала</summary><p>«Рельеф» атмосферы на высотах.</p></details>
+                <details><summary>85.
