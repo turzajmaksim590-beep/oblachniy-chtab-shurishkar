@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+                                  <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -37,14 +37,16 @@
         }
 
         .header { padding: 40px 16px 22px; text-align: center; border-bottom: 1px solid var(--border); }
-        .header h1 {
-            margin: 0; font-size: 24px; font-weight: 500; letter-spacing: 2.5px;
-        }
+        .header h1 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: 2.5px; }
         .header h1 span { color: var(--accent); }
         .header .subtitle {
             margin-top: 10px; font-size: 11px; color: var(--muted);
             letter-spacing: 1.5px; text-transform: uppercase;
             font-family: 'IBM Plex Mono', monospace;
+        }
+        .header .tg {
+            margin-top: 8px; font-size: 11px; color: var(--accent);
+            font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px;
         }
 
         .tab-menu {
@@ -72,7 +74,7 @@
             background: var(--accent-dim);
         }
 
-        .wrapper { max-width: 720px; margin: 0 auto; padding: 0 16px 60px; }
+        .wrapper { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
         .tab-content { display: none; }
         #tab1:checked ~ .wrapper #content1,
         #tab2:checked ~ .wrapper #content2,
@@ -110,7 +112,7 @@
         .section-title {
             font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
             color: var(--muted); font-family: 'IBM Plex Mono', monospace;
-            margin: 24px 0 12px; padding-bottom: 8px;
+            margin: 26px 0 12px; padding-bottom: 8px;
             border-bottom: 1px solid var(--line); text-transform: uppercase;
         }
 
@@ -133,18 +135,28 @@
             color: var(--muted); padding-left: 12px; border-left: 2px solid var(--line);
         }
 
+        .tg-block {
+            margin-top: 14px; padding: 12px 14px;
+            border: 1px solid var(--border); border-radius: 4px;
+            background: #0d1117;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px; color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+
         .footer {
             text-align: center; padding: 36px 20px; font-size: 11px;
             color: var(--muted); font-family: 'IBM Plex Mono', monospace;
             letter-spacing: 1px; border-top: 1px solid var(--border);
         }
         .footer .brand { color: var(--text); font-weight: 500; margin-bottom: 6px; }
+        .footer .tg { color: var(--accent); margin-top: 4px; }
 
         iframe { width: 100%; height: 360px; border: 1px solid var(--border); border-radius: 6px; }
 
         @media (max-width: 480px) {
             .header h1 { font-size: 18px; letter-spacing: 1.5px; }
-            .tab-btn { padding: 12px 12px; font-size: 10px; }
+            .tab-btn { padding: 12px 10px; font-size: 10px; }
             .card { padding: 20px 16px; }
             .header .subtitle { font-size: 9px; }
         }
@@ -160,6 +172,7 @@
     <header class="header">
         <h1>MMSR <span>ASIAN RUSSIA</span></h1>
         <div class="subtitle">Scientific Meteorology · Synoptic Monitoring</div>
+        <div class="tg">Telegram: MMSR ASIAN RUSSIA</div>
     </header>
 
     <div class="tab-menu">
@@ -181,6 +194,7 @@
                 <p style="margin-top:18px; font-size:11px; color:var(--muted); font-family:'IBM Plex Mono',monospace;">
                     Данные: Meteoblue и открытые источники. Любительский обзор MMSR Weather Team, не официальный прогноз. При реальной угрозе ориентируйтесь на сводки МЧС.
                 </p>
+                <div class="tg-block">Telegram-канал: MMSR ASIAN RUSSIA</div>
             </div>
         </div>
 
@@ -195,99 +209,93 @@
             </div>
         </div>
 
-        <!-- ВКЛАДКА 3: ИНФО (БОЛЬШЕ ГЛАВ) -->
+        <!-- ВКЛАДКА 3: ИНФО -->
         <div id="content3" class="tab-content">
             <div class="card">
-                <h2>Книга погоды — 140 глав</h2>
-                <input type="text" class="search-input" id="searchInput" placeholder="Поиск по главам..." oninput="filterChapters()">
+                <h2>Метеорологический словарь — более 200 терминов</h2>
+                <input type="text" class="search-input" id="searchInput" placeholder="Поиск по терминам..." oninput="filterChapters()">
 
-                <div class="section-title">Лёгкие (простые) — 1–50</div>
+                <div class="section-title">Основы атмосферы</div>
+                <details><summary>Атмосфера</summary><p>Воздушная оболочка Земли, удерживаемая гравитацией.</p></details>
+                <details><summary>Тропосфера</summary><p>Нижний слой атмосферы до 10–12 км, где развивается погода.</p></details>
+                <details><summary>Стратосфера</summary><p>Слой выше тропосферы, содержит озоновый слой.</p></details>
+                <details><summary>Мезосфера</summary><p>Средний слой атмосферы, где сгорают метеоры.</p></details>
+                <details><summary>Термосфера</summary><p>Верхний слой атмосферы, где возникают полярные сияния.</p></details>
+                <details><summary>Тропопауза</summary><p>Граница между тропосферой и стратосферой.</p></details>
+                <details><summary>Атмосферное давление</summary><p>Вес воздуха. Норма около 1013 гПа.</p></details>
+                <details><summary>Изобара</summary><p>Линия равного давления на карте.</p></details>
+                <details><summary>Изотерма</summary><p>Линия равной температуры.</p></details>
+                <details><summary>Изогипса</summary><p>Линия равной высоты геопотенциала.</p></details>
+                <details><summary>Барическая ступень</summary><p>Высота, на которую нужно подняться, чтобы давление упало на 1 гПа.</p></details>
+                <details><summary>Градиент давления</summary><p>Разница давления на расстояние; чем больше, тем сильнее ветер.</p></details>
+                <details><summary>Барическая тенденция</summary><p>Изменение давления за последние 3 часа.</p></details>
+                <details><summary>Геопотенциал</summary><p>Потенциальная энергия единицы массы на высоте.</p></details>
+                <details><summary>Поле геопотенциала</summary><p>Распределение высот изобарических поверхностей.</p></details>
+                <details><summary>Вертикальный градиент температуры</summary><p>Скорость падения температуры с высотой.</p></details>
+                <details><summary>Инверсия температуры</summary><p>Рост температуры с высотой вместо падения.</p></details>
+                <details><summary>Термобарическое поле</summary><p>Совместное распределение температуры и давления.</p></details>
+                <details><summary>Стандартная атмосфера</summary><p>Модель распределения давления и температуры по высоте.</p></details>
+                <details><summary>Атмосферная циркуляция</summary><p>Система переноса воздуха по земному шару.</p></details>
 
-                <details><summary>1. Атмосфера</summary><p>Воздушная оболочка Земли. В нижнем слое живёт вся погода.</p></details>
-                <details><summary>2. Тропосфера</summary><p>Нижний слой до 10–12 км. Здесь облака, дождь, ветер.</p></details>
-                <details><summary>3. Стратосфера</summary><p>Слой выше тропосферы. Там сухо и озоновый слой.</p></details>
-                <details><summary>4. Атмосферное давление</summary><p>Вес воздуха. Норма ~1013 гПа. Падает — к непогоде.</p></details>
-                <details><summary>5. Изобара</summary><p>Линия на карте с одинаковым давлением.</p></details>
-                <details><summary>6. Ветер</summary><p>Движение воздуха из зоны высокого давления в зону низкого.</p></details>
-                <details><summary>7. Циклон</summary><p>Область низкого давления. Жди ветер, облака и осадки.</p></details>
-                <details><summary>8. Антициклон</summary><p>Область высокого давления. Ясно, сухо, часто морозно.</p></details>
-                <details><summary>9. Ложбина</summary><p>Вытянутая зона низкого давления. Там часто проходят фронты.</p></details>
-                <details><summary>10. Гребень</summary><p>Вытянутая зона высокого давления. Погода ясная.</p></details>
-                <details><summary>11. Атмосферный фронт</summary><p>Граница между тёплой и холодной массой.</p></details>
-                <details><summary>12. Тёплый фронт</summary><p>Плавное потепление, слоистые облака, обложной дождь.</p></details>
-                <details><summary>13. Холодный фронт</summary><p>Резкая смена погоды: ливень, шквал, похолодание.</p></details>
-                <details><summary>14. Фронт окклюзии</summary><p>Холодный фронт догнал тёплый. Сложная погода.</p></details>
-                <details><summary>15. Облако</summary><p>Скопление капель воды или льда в воздухе.</p></details>
-                <details><summary>16. Кучевые облака</summary><p>Белые «барашки» хорошей погоды.</p></details>
-                <details><summary>17. Кучево-дождевые (КДО)</summary><p>Мощные башни с наковальней. Ливни, грозы, град.</p></details>
-                <details><summary>18. Слоистые облака</summary><p>Серое «одеяло». Морось, туман.</p></details>
-                <details><summary>19. Перистые облака</summary><p>Тонкие «перья» из льда на высоте 6–12 км.</p></details>
-                <details><summary>20. Туман</summary><p>Облако у земли. Видимость меньше 1 км.</p></details>
-                <details><summary>21. Дымка</summary><p>Лёгкое помутнение воздуха, видимость 1–10 км.</p></details>
-                <details><summary>22. Дождь</summary><p>Капли воды, падающие из облака.</p></details>
-                <details><summary>23. Ливень</summary><p>Сильный кратковременный дождь.</p></details>
-                <details><summary>24. Снег</summary><p>Кристаллы льда, падающие из облака.</p></details>
-                <details><summary>25. Мокрый снег</summary><p>Смесь снега и дождя.</p></details>
-                <details><summary>26. Град</summary><p>Ледяные шарики из мощных гроз.</p></details>
-                <details><summary>27. Метель</summary><p>Сильный ветер поднимает снег, видимость падает.</p></details>
-                <details><summary>28. Гроза</summary><p>Молнии, гром и ливень.</p></details>
-                <details><summary>29. Молния</summary><p>Электрический разряд в атмосфере.</p></details>
-                <details><summary>30. Гром</summary><p>Звук от расширения воздуха при молнии.</p></details>
-                <details><summary>31. Влажность</summary><p>Сколько водяного пара в воздухе.</p></details>
-                <details><summary>32. Точка росы</summary><p>Температура начала конденсации.</p></details>
-                <details><summary>33. Конденсация</summary><p>Пар превращается в капли воды.</p></details>
-                <details><summary>34. Испарение</summary><p>Вода превращается в пар. Забирает тепло.</p></details>
-                <details><summary>35. Порыв</summary><p>Кратковременное усиление ветра.</p></details>
-                <details><summary>36. Шквал</summary><p>Резкое сильное усиление ветра.</p></details>
-                <details><summary>37. Направление ветра</summary><p>Откуда дует ветер.</p></details>
-                <details><summary>38. Прогноз погоды</summary><p>Расчёт будущей погоды по моделям и картам.</p></details>
-                <details><summary>39. Синоптическая карта</summary><p>Карта с изобарами, фронтами и центрами давления.</p></details>
-                <details><summary>40. Радар осадков</summary><p>Показывает, где идут дождь или снег в реальном времени.</p></details>
-                <details><summary>41. Морось</summary><p>Мелкие капли, как пыль. Видимость ухудшается.</p></details>
-                <details><summary>42. Позёмка</summary><p>Снег «ползёт» по земле при ветре.</p></details>
-                <details><summary>43. Гололёд</summary><p>Лёд на поверхности после дождя или мороси.</p></details>
-                <details><summary>44. Гололедица</summary><p>Лёд на дорогах из-за замерзшей воды.</p></details>
-                <details><summary>45. Иней</summary><p>Кристаллы льда на траве и ветвях.</p></details>
-                <details><summary>46. Роса</summary><p>Капли воды утром на поверхности.</p></details>
-                <details><summary>47. Заморозок</summary><p>Кратковременное понижение температуры ниже 0 °C.</p></details>
-                <details><summary>48. Мгла</summary><p>Помутнение воздуха из-за пыли или дыма.</p></details>
-                <details><summary>49. Пыльная буря</summary><p>Сильный ветер поднимает пыль и песок.</p></details>
-                <details><summary>50. Смерч</summary><p>Вихрь под грозой, касающийся земли.</p></details>
+                <div class="section-title">Ветер и динамика</div>
+                <details><summary>Ветер</summary><p>Движение воздуха из зоны высокого давления в зону низкого.</p></details>
+                <details><summary>Порыв</summary><p>Кратковременное резкое усиление ветра.</p></details>
+                <details><summary>Шквал</summary><p>Сильное кратковременное усиление ветра, часто с грозой.</p></details>
+                <details><summary>Направление ветра</summary><p>Сторона, откуда дует ветер.</p></details>
+                <details><summary>Скорость ветра</summary><p>Расстояние, которое воздух проходит за единицу времени.</p></details>
+                <details><summary>Роза ветров</summary><p>Диаграмма повторяемости направлений и скорости ветра.</p></details>
+                <details><summary>Сила Кориолиса</summary><p>Отклонение ветра из-за вращения Земли.</p></details>
+                <details><summary>Геострофический ветер</summary><p>Ветер, дующий параллельно изобарам без трения.</p></details>
+                <details><summary>Градиентный ветер</summary><p>Ветер с учётом кривизны изобар.</p></details>
+                <details><summary>Сдвиг ветра</summary><p>Изменение скорости и направления ветра с высотой.</p></details>
+                <details><summary>Вертикальный сдвиг</summary><p>Изменение ветра по высоте.</p></details>
+                <details><summary>Горизонтальный сдвиг</summary><p>Изменение ветра по горизонтали.</p></details>
+                <details><summary>Турбулентность</summary><p>Беспорядочные вихри в воздухе, «болтанка».</p></details>
+                <details><summary>Пограничный слой</summary><p>Нижний слой атмосферы, где влияет трение о землю.</p></details>
+                <details><summary>Струйное течение</summary><p>Сильный узкий поток воздуха на высоте 10 км.</p></details>
+                <details><summary>Экмановская спираль</summary><p>Закручивание ветра с высотой из-за трения.</p></details>
+                <details><summary>Адвекция</summary><p>Горизонтальный перенос тепла или холода ветром.</p></details>
+                <details><summary>Конвергенция</summary><p>Сходимость воздушных потоков.</p></details>
+                <details><summary>Дивергенция</summary><p>Расхождение воздушных потоков.</p></details>
+                <details><summary>Орографический ветер</summary><p>Ветер, усиленный рельефом (фён, бора).</p></details>
 
-                <div class="section-title">Сложные (профессиональные) — 51–140</div>
+                <div class="section-title">Циклоны, антициклоны, фронты</div>
+                <details><summary>Циклон</summary><p>Область низкого давления с восходящими потоками.</p></details>
+                <details><summary>Антициклон</summary><p>Область высокого давления с нисходящими потоками.</p></details>
+                <details><summary>Ложбина</summary><p>Вытянутая зона низкого давления.</p></details>
+                <details><summary>Гребень</summary><p>Вытянутая зона высокого давления.</p></details>
+                <details><summary>Седловина</summary><p>Зона между двумя циклонами и двумя антициклонами.</p></details>
+                <details><summary>Атмосферный фронт</summary><p>Граница между тёплой и холодной воздушной массой.</p></details>
+                <details><summary>Тёплый фронт</summary><p>Плавное наступление тепла, слоистые облака, обложные осадки.</p></details>
+                <details><summary>Холодный фронт</summary><p>Резкое наступление холода, ливни, шквалы.</p></details>
+                <details><summary>Фронт окклюзии</summary><p>Холодный фронт догнал тёплый.</p></details>
+                <details><summary>Стационарный фронт</summary><p>Фронт, который почти не движется.</p></details>
+                <details><summary>Сухая линия</summary><p>Граница между сухим и влажным воздухом.</p></details>
+                <details><summary>Воздушная масса</summary><p>Огромный объём воздуха с одинаковыми свойствами.</p></details>
+                <details><summary>Арктическая воздушная масса</summary><p>Холодный сухой воздух из Арктики.</p></details>
+                <details><summary>Тропическая воздушная масса</summary><p>Тёплый влажный воздух из тропиков.</p></details>
+                <details><summary>Континентальный воздух</summary><p>Сухой воздух, сформировавшийся над сушей.</p></details>
+                <details><summary>Морской воздух</summary><p>Влажный воздух, сформировавшийся над океаном.</p></details>
+                <details><summary>Циклогенез</summary><p>Процесс зарождения и усиления циклона.</p></details>
+                <details><summary>Бомбогенез</summary><p>Взрывное углубление циклона (24 гПа за 24 часа).</p></details>
+                <details><summary>Атмосферный блок</summary><p>Антициклон, который стоит на месте неделями.</p></details>
+                <details><summary>Окклюзия</summary><p>Стадия циклона, когда тёплый воздух вытеснен вверх.</p></details>
 
-                <details><summary>51. CAPE</summary><p>Энергия конвекции — «топливо» для гроз.</p></details>
-                <details><summary>52. CIN</summary><p>Торможение конвекции — «крышка» для воздуха.</p></details>
-                <details><summary>53. Триггер</summary><p>Спусковой крючок для грозы: фронт, гора, outflow.</p></details>
-                <details><summary>54. Сдвиг ветра</summary><p>Изменение ветра с высотой. Важен для суперячеек.</p></details>
-                <details><summary>55. Суперячейка</summary><p>Самая мощная гроза с вращением.</p></details>
-                <details><summary>56. Мезоциклон</summary><p>Вращающийся восходящий поток внутри суперячейки.</p></details>
-                <details><summary>57. Торнадо</summary><p>Сильный вихрь под грозой, касающийся земли.</p></details>
-                <details><summary>58. Холодная воронка</summary><p>Слабый вихрь под облаком без мезоциклона.</p></details>
-                <details><summary>59. Лендспаут</summary><p>Смерч, который «растёт» от земли вверх.</p></details>
-                <details><summary>60. Водяной смерч</summary><p>Вихрь над водой.</p></details>
-                <details><summary>61. Микропорыв</summary><p>Сильный нисходящий поток от грозы, бьёт в землю.</p></details>
-                <details><summary>62. Шкваловый ворот</summary><p>Облако-вал на переднем крае грозы.</p></details>
-                <details><summary>63. Outflow</summary><p>Холодный воздух, растекающийся от грозы по земле.</p></details>
-                <details><summary>64. МКК</summary><p>«Поезд» из гроз, живёт 6–12 часов.</p></details>
-                <details><summary>65. Сухая линия</summary><p>Граница между сухим и влажным воздухом.</p></details>
-                <details><summary>66. Ледяной дождь</summary><p>Капли замерзают при ударе о поверхность.</p></details>
-                <details><summary>67. Тропический циклон</summary><p>Ураган/тайфун. Питается тёплой водой.</p></details>
-                <details><summary>68. Глаз циклона</summary><p>Спокойная зона в центре урагана.</p></details>
-                <details><summary>69. Стена глаза</summary><p>Кольцо самых сильных ветров вокруг глаза.</p></details>
-                <details><summary>70. Обратная связь циклона и океана</summary><p>Ветер поднимает холодную воду, и циклон ослабляет себя.</p></details>
-                <details><summary>71. Эффект Фудзивара</summary><p>Два циклона рядом влияют друг на друга.</p></details>
-                <details><summary>72. Тропический переход</summary><p>Обычный циклон превращается в тропический ураган.</p></details>
-                <details><summary>73. Гравитационные волны</summary><p>Колебания воздуха в атмосфере. Причина турбулентности.</p></details>
-                <details><summary>74. Дивергенция</summary><p>Расхождение потоков наверху. «Насос» для циклона.</p></details>
-                <details><summary>75. Конвергенция</summary><p>Сходимость потоков. Воздух поднимается.</p></details>
-                <details><summary>76. Адвекция</summary><p>Перенос тепла или холода ветром.</p></details>
-                <details><summary>77. Бароклинная неустойчивость</summary><p>Механизм роста внетропических циклонов.</p></details>
-                <details><summary>78. Тропопауза</summary><p>Граница между тропосферой и стратосферой.</p></details>
-                <details><summary>79. Тропопаузный разрыв</summary><p>Тропопауза складывается, сухой воздух падает вниз.</p></details>
-                <details><summary>80. Экмановская спираль</summary><p>Ветер с высотой закручивается из-за трения.</p></details>
-                <details><summary>81. Альбедо</summary><p>Отражательная способность поверхности.</p></details>
-                <details><summary>82. Парниковый эффект</summary><p>Газы задерживают тепло у Земли.</p></details>
-                <details><summary>83. Климат</summary><p>Средняя погода за много лет.</p></details>
-                <details><summary>84. Поле геопотенциала</summary><p>«Рельеф» атмосферы на высотах.</p></details>
-                <details><summary>85.
+                <div class="section-title">Облака</div>
+                <details><summary>Облако</summary><p>Скопление капель воды или кристаллов льда.</p></details>
+                <details><summary>Кучевые облака</summary><p>Белые «барашки» хорошей погоды.</p></details>
+                <details><summary>Кучево-дождевые (КДО)</summary><p>Мощные башни с наковальней, ливни и град.</p></details>
+                <details><summary>Слоистые облака</summary><p>Серое однородное «одеяло», морось.</p></details>
+                <details><summary>Слоисто-кучевые</summary><p>Серые блоки или плиты, обычно без осадков.</p></details>
+                <details><summary>Слоисто-дождевые</summary><p>Тёмные облака, дающие обложные осадки.</p></details>
+                <details><summary>Перистые</summary><p>Тонкие белые «перья» из льда на высоте 6–12 км.</p></details>
+                <details><summary>Перисто-кучевые</summary><p>Мелкие белые хлопья или рябь.</p></details>
+                <details><summary>Перисто-слоистые</summary><p>Прозрачная белесая пелена, гало.</p></details>
+                <details><summary>Высококучевые</summary><p>Сероватые или белые хлопья среднего яруса.</p></details>
+                <details><summary>Высокослоистые</summary><p>Серое покрывало, солнце как сквозь матовое стекло.</p></details>
+                <details><summary>Наковальня</summary><p>Плоская вершина грозового облака.</p></details>
+                <details><summary>Вирга</summary><p>Осадки, испаряющиеся, не долетев до земли.</p></details>
+                <details><summary>Облачная система</summary><p>Группа облаков, связанных общим движением.</p></details>
+                <details><summary>Ядра конденсации</summary><p>Частицы пыли, на которых оседает влага.</p></details>
+                <details><summary>Коагуляция</summary><p>Слияние капель в более крупные.</p></details>
+                <details><summary>Кристаллизация</summary><p>Превращение в
