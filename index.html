@@ -1,8 +1,8 @@
-                 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>MMSR ASIAN RUSSIA — Метеомониторинг</title>
 
     <!-- Твой код Google -->
@@ -52,14 +52,15 @@
         }
         .tab-btn {
             background: none; border: none; color: var(--text-muted);
-            padding: 12px 24px; font-weight: 700; font-size: 13px; font-family: inherit;
+            padding: 12px 20px; font-weight: 700; font-size: 13px; font-family: inherit;
             cursor: pointer; border-radius: 12px; margin: 3px; transition: .3s;
         }
         input[type="radio"] { display: none; }
 
         #tab1:checked ~ .tab-menu label[for="tab1"],
         #tab2:checked ~ .tab-menu label[for="tab2"],
-        #tab3:checked ~ .tab-menu label[for="tab3"] {
+        #tab3:checked ~ .tab-menu label[for="tab3"],
+        #tab4:checked ~ .tab-menu label[for="tab4"] {
             color: #000; background: var(--accent);
             box-shadow: 0 0 20px rgba(0,229,255,0.5); font-weight: 900;
         }
@@ -68,7 +69,8 @@
         .tab-content { display: none; }
         #tab1:checked ~ .wrapper #content1,
         #tab2:checked ~ .wrapper #content2,
-        #tab3:checked ~ .wrapper #content3 { display: block; }
+        #tab3:checked ~ .wrapper #content3,
+        #tab4:checked ~ .wrapper #content4 { display: block; }
 
         .card {
             background: var(--card-bg); backdrop-filter: blur(18px);
@@ -82,7 +84,53 @@
         .card p { font-size: 14px; line-height: 1.8; color: #cbd5e1; }
         .date-edit { color: var(--accent); font-weight: 800; }
 
-        /* ГЛАВЫ НА DETAILS */
+        .synoptic-text b { color: #fff; }
+        .synoptic-region {
+            background: rgba(0,0,0,0.25); border-radius: 12px;
+            padding: 12px 15px; margin: 10px 0;
+            border-left: 3px solid var(--accent);
+            font-size: 13px; line-height: 1.6;
+        }
+
+        /* Карта + таблица */
+        .synoptic-map-wrap {
+            background: rgba(0,0,0,0.28); border-radius: 16px; padding: 12px;
+            border: 1px solid var(--border-color); cursor: zoom-in;
+            transition: 0.3s; margin-bottom: 18px;
+        }
+        .synoptic-map-wrap:hover { border-color: var(--accent); }
+        .synoptic-map-wrap img { width: 100%; border-radius: 10px; display: block; }
+        .map-hint {
+            text-align: center; font-size: 12px; color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Модальное окно */
+        .map-modal {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 10000;
+            justify-content: center; align-items: center;
+            overflow: auto;
+            touch-action: pinch-zoom;
+        }
+        .map-modal.open { display: flex; }
+        .map-modal img {
+            max-width: 100%; max-height: 100%;
+            width: auto; height: auto;
+            cursor: zoom-out;
+            touch-action: pinch-zoom;
+        }
+        .map-close {
+            position: fixed; top: 15px; right: 15px;
+            background: rgba(248,81,73,0.9); color: #fff;
+            border: none; width: 44px; height: 44px;
+            border-radius: 50%; font-size: 22px; font-weight: 900;
+            cursor: pointer; z-index: 10001;
+        }
+
+        /* Главы */
         details {
             margin-bottom: 12px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -90,40 +138,19 @@
         }
         summary {
             color: var(--accent);
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 6px 0;
+            font-size: 14px; font-weight: 800;
+            cursor: pointer; list-style: none;
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 6px 0;
         }
         summary::-webkit-details-marker { display: none; }
-        summary::after {
-            content: '→';
-            color: var(--text-muted);
-            font-size: 12px;
-            transition: transform .2s;
-        }
-        details[open] summary::after {
-            content: '↓';
-            transform: rotate(0deg);
-        }
-        details p {
-            font-size: 13px;
-            line-height: 1.7;
-            color: #cbd5e1;
-            margin: 6px 0 0;
-        }
+        summary::after { content: '→'; color: var(--text-muted); font-size: 12px; }
+        details[open] summary::after { content: '↓'; }
+        details p { font-size: 13px; line-height: 1.7; color: #cbd5e1; margin: 6px 0 0; }
 
         .section-title {
-            text-align: center;
-            font-size: 14px;
-            font-weight: 900;
-            color: var(--accent2);
-            margin: 25px 0 15px;
-            letter-spacing: 1px;
+            text-align: center; font-size: 14px; font-weight: 900;
+            color: var(--accent2); margin: 25px 0 15px; letter-spacing: 1px;
         }
 
         .footer { text-align: center; padding: 40px 20px; font-size: 12px; color: var(--text-muted); }
@@ -135,6 +162,7 @@
     <input type="radio" name="tabs" id="tab1" checked>
     <input type="radio" name="tabs" id="tab2">
     <input type="radio" name="tabs" id="tab3">
+    <input type="radio" name="tabs" id="tab4">
 
     <header class="header">
         <div style="font-size: 52px; margin-bottom: 10px; filter: drop-shadow(0 0 25px #00e5ff);">❄️</div>
@@ -144,40 +172,77 @@
 
     <div class="tab-menu">
         <label for="tab1" class="tab-btn">Синоптика</label>
-        <label for="tab2" class="tab-btn">Радар</label>
-        <label for="tab3" class="tab-btn">Инфо</label>
+        <label for="tab2" class="tab-btn">Карта</label>
+        <label for="tab3" class="tab-btn">Радар</label>
+        <label for="tab4" class="tab-btn">Инфо</label>
     </div>
 
     <div class="wrapper">
 
-        <!-- ВКЛАДКА 1: СИНОПТИКА -->
+        <!-- ВКЛАДКА 1: СИНОПТИКА (ТВОЙ ТЕКСТ) -->
         <div id="content1" class="tab-content">
             <div class="card">
-                <h2>Синоптический разбор на <span class="date-edit">27 декабря 2026</span></h2>
-                <p>
-                    
-                    Синоптическая ситуация по Азиатской части России на 27.12 🗺️
+                <h2>Синоптическая ситуация на <span class="date-edit">27.12</span> 🗺️</h2>
 
-Погодную обстановку в Азиатской части России в ближайшие дни определяют два сменяющих друг друга процесса. Пока 27.12 большая часть территории остаётся под влиянием циклона, 28.12 приближается антициклон, он будет оброзаваться прям на самом севере. К 29.12 он сместится в Дальний Восток, принеся ясную погоду. 
-
- Западная Сибирь (Омск, Новосибирск, Томск, Кемерово, Алтай) — 27.12 преимущественно облачно, ночью до -10 °C. 28.12 ожидается от циклона, температура от -6 °C до -9 °C, ветер южный до 1 м/с в среднем.
-
-▪️ Восточная Сибирь (Красноярск, Иркутск, Забайкалье) — 27.12 облачная, местами осадки, -22 °C. 28.12 позёмка в северных местах, температура от -20 °С до -30 °С. В Новосибирске возможна поземка.
-
-▪️Якутия и север — 27.12 преимущественно в большой части региона ясно, ночью до -40 °C. 28.12 сохранится мороз, в Якутске до -41 °C. Осадки маловероятны.
-
-▪️ Дальний Восток (Приморье, Хабаровский край, Сахалин) — 27.12 Ясно без осадков кроме Камчатки, -36 °C. 28.12 на Камчатке циклон принесёт осадки и ветер, температура от -40 °С до -42 °C.
-
-Главное: На Камчатке сейчас возможны метели связи с сильным ветром и рыхлым снегом иза низких температур. Ситуация сохранится до завтра.
+                <p class="synoptic-text">
+                    Погодную обстановку в Азиатской части России в ближайшие дни определяют два сменяющих друг друга процесса. Пока 27.12 большая часть территории остаётся под влиянием циклона, 28.12 приближается антициклон, он будет образовываться прямо на самом севере. К 29.12 он сместится в Дальний Восток, принеся ясную погоду.
                 </p>
-                <p style="margin-top:14px; font-size:12px; color: var(--text-muted); text-align:center;">
-                    Источник: Meteoblue • Обновлено 26.12.2026
+
+                <div class="synoptic-region">
+                    <b>Западная Сибирь</b> (Омск, Новосибирск, Томск, Кемерово, Алтай) — 27.12 преимущественно облачно, ночью до -10 °C. 28.12 ожидается от циклона, температура от -6 °C до -9 °C, ветер южный до 1 м/с в среднем.
+                </div>
+
+                <div class="synoptic-region">
+                    <b>Восточная Сибирь</b> (Красноярск, Иркутск, Забайкалье) — 27.12 облачно, местами осадки, -22 °C. 28.12 позёмка в северных местах, температура от -20 °C до -30 °C. В Новосибирске возможна позёмка.
+                </div>
+
+                <div class="synoptic-region">
+                    <b>Якутия и север</b> — 27.12 преимущественно в большой части региона ясно, ночью до -40 °C. 28.12 сохранится мороз, в Якутске до -41 °C. Осадки маловероятны.
+                </div>
+
+                <div class="synoptic-region">
+                    <b>Дальний Восток</b> (Приморье, Хабаровский край, Сахалин) — 27.12 ясно без осадков, кроме Камчатки, -36 °C. 28.12 на Камчатке циклон принесёт осадки и ветер, температура от -40 °C до -42 °C.
+                </div>
+
+                <p class="synoptic-text" style="margin-top:15px;">
+                    <b>Главное:</b> на Камчатке сейчас возможны метели в связи с сильным ветром и рыхлым снегом из-за низких температур. Ситуация сохранится до завтра.
+                </p>
+
+                <p class="synoptic-text" style="margin-top:10px;">
+                    <b>Рекомендация:</b> в северных районах одевайтесь теплее, на дорогах возможна метель, отложите дальние поездки, особых мер не требуется.
+                </p>
+
+                <p class="synoptic-text" style="margin-top:10px;">
+                    <b>А какая погода у вас за окном? 👇</b>
+                </p>
+
+                <p style="margin-top:18px; font-size:12px; color: var(--text-muted); text-align:center;">
+                    Данные: Meteoblue и открытые источники. Любительский обзор MMSR Weather Team, не официальный прогноз. При реальной угрозе ориентируйтесь на сводки МЧС.
                 </p>
             </div>
         </div>
 
-        <!-- ВКЛАДКА 2: РАДАР -->
+        <!-- ВКЛАДКА 2: КАРТА + ТАБЛИЦА ОБОЗНАЧЕНИЙ -->
         <div id="content2" class="tab-content">
+            <div class="card">
+                <h2>🗺️ Синоптическая карта</h2>
+                <div class="synoptic-map-wrap" onclick="openMap('mapImg')">
+                    <!-- Сюда вставь свою карту (map.jpg) -->
+                    <img id="mapImg" src="..." alt="Синоптическая карта">
+                </div>
+                <p class="map-hint">Нажми на карту, чтобы увеличить.</p>
+
+                <h2 style="margin-top:25px;">Условные обозначения</h2>
+                <div class="synoptic-map-wrap" onclick="openMap('signsImg')">
+                    <!-- Сюда вставь свою таблицу обозначений (signs.jpg) -->
+                    <img id="signsImg" src="https://images.unsplash.com/..." alt="Условные обозначения">
+                </div>
+                <p class="map-hint">Нажми на таблицу, чтобы увеличить.</p>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 3: РАДАР -->
+        <div id="content3" class="tab-content">
             <div class="card">
                 <h2>📡 Радар осадков</h2>
                 <iframe src="https://embed.windy.com/embed2.html?lat=65.900&lon=65.350&detailLat=65.900&detailLon=65.350&width=650&height=450&zoom=7&level=surface&overlay=rain&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1" allowfullscreen></iframe>
@@ -187,8 +252,8 @@
             </div>
         </div>
 
-        <!-- ВКЛАДКА 3: ИНФО -->
-        <div id="content3" class="tab-content">
+        <!-- ВКЛАДКА 4: ИНФО (100 ГЛАВ) -->
+        <div id="content4" class="tab-content">
             <div class="card">
                 <h2>📖 Книга погоды: 100 глав</h2>
 
@@ -263,59 +328,5 @@
                 <details><summary>64. Дивергенция</summary><p>Расхождение потоков наверху. «Насос» для циклона.</p></details>
                 <details><summary>65. Конвергенция</summary><p>Сходимость потоков. Воздух поднимается.</p></details>
                 <details><summary>66. Адвекция</summary><p>Перенос тепла или холода ветром.</p></details>
-                <details><summary>67. Бароклинная неустойчивость</summary><p>Механизм роста внетропических циклонов.</p></details>
-                <details><summary>68. Тропопауза</summary><p>Граница между тропосферой и стратосферой.</p></details>
-                <details><summary>69. Тропопаузный разрыв</summary><p>Тропопауза складывается, сухой воздух падает вниз.</p></details>
-                <details><summary>70. Экмановская спираль</summary><p>Ветер с высотой закручивается из-за трения.</p></details>
-                <details><summary>71. Альбедо</summary><p>Отражательная способность поверхности.</p></details>
-                <details><summary>72. Парниковый эффект</summary><p>Газы задерживают тепло у Земли.</p></details>
-                <details><summary>73. Климат</summary><p>Средняя погода за много лет.</p></details>
-                <details><summary>74. Поле геопотенциала</summary><p>«Рельеф» атмосферы на высотах.</p></details>
-                <details><summary>75. Наковальня</summary><p>Плоская вершина грозового облака.</p></details>
-                <details><summary>76. Анафронт</summary><p>Холодный фронт с очень быстрым подъёмом тёплого воздуха.</p></details>
-                <details><summary>77. Катафронт</summary><p>Тёплый фронт, который движется очень быстро.</p></details>
-                <details><summary>78. Шкваловая линия</summary><p>Цепочка гроз, движущаяся с большой скоростью.</p></details>
-                <details><summary>79. Холодный бассейн</summary><p>Запертый холодный воздух в долине.</p></details>
-                <details><summary>80. Термическая депрессия</summary><p>Область низкого давления над прогретой сушей.</p></details>
-                <details><summary>81. Орографическая блокировка</summary><p>Горы не пускают циклон дальше.</p></details>
-                <details><summary>82. Фёновый эффект</summary><p>Тёплый сухой ветер, спускающийся с гор.</p></details>
-                <details><summary>83. Бора</summary><p>Сильный холодный ветер с гор к морю.</p></details>
-                <details><summary>84. Атмосферная река</summary><p>Узкий длинный коридор влаги из тропиков.</p></details>
-                <details><summary>85. Бомбогенез</summary><p>Взрывное углубление циклона.</p></details>
-                <details><summary>86. Атмосферный блок</summary><p>Антициклон, который стоит на месте неделями.</p></details>
-                <details><summary>87. Волны Россби</summary><p>Гигантские волны в атмосфере, управляющие погодой.</p></details>
-                <details><summary>88. Струйное течение</summary><p>Сильный поток воздуха на высоте 10 км.</p></details>
-                <details><summary>89. Внезапное стратосферное потепление</summary><p>Резкий нагрев стратосферы над полюсом.</p></details>
-                <details><summary>90. Полярный вихрь</summary><p>Огромный циклон в стратосфере над полюсом.</p></details>
-                <details><summary>91. Микроклимат</summary><p>Погода на маленьком участке.</p></details>
-                <details><summary>92. Городской остров тепла</summary><p>В городе теплее, чем в деревне.</p></details>
-                <details><summary>93. Смог</summary><p>Смесь дыма и тумана, вредна для здоровья.</p></details>
-                <details><summary>94. Пыльная буря</summary><p>Сильный ветер поднимает пыль и песок.</p></details>
-                <details><summary>95. Северное сияние</summary><p>Свечение атмосферы от солнечных частиц.</p></details>
-                <details><summary>96. Гало</summary><p>Кольцо вокруг Солнца или Луны из-за кристаллов льда.</p></details>
-                <details><summary>97. Радуга</summary><p>Оптическое явление из-за преломления света в каплях.</p></details>
-                <details><summary>98. Зарница</summary><p>Вспышки от далёких гроз без грома.</p></details>
-                <details><summary>99. Вирга</summary><p>Осадки, которые испаряются, не долетев до земли.</p></details>
-                <details><summary>100. Облачная система</summary><p>Группа облаков, связанных общим движением.</p></details>
-
-            </div>
-
-            <div class="card">
-                <h2>ℹ️ О проекте</h2>
-                <p>Сайт создан для жителей Азиатской части России и метеолюбителей.</p>
-                <p><b>Автор:</b> Турзай Максим</p>
-                <p><b>Источник данных:</b> Meteoblue</p>
-                <p><b>Технологии:</b> HTML, CSS, GitHub Pages.</p>
-            </div>
-        </div>
-
-    </div>
-
-    <footer class="footer">
-        <p style="color: var(--accent); font-weight: 900; margin-bottom: 8px; letter-spacing: 2px; font-size: 13px;">MMSR ASIAN RUSSIA</p>
-        <p>© 2026. Автор: Турзай Максим.</p>
-    </footer>
-
-</body>
-</html>
-                                        
+                <details><summary>67. Бароклинная неустойчивость</summary><p>Механизм роста внетропических ци
+                
